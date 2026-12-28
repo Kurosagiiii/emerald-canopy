@@ -1,0 +1,17 @@
+Create ONE square sprite sheet (1:1 aspect ratio) containing exactly 4 poses of ONE jump action of the SAME character arranged in a clean invisible grid of 2 rows x 2 columns, read left to right, top row first.
+
+Reference role: The attached image is the approved master still of this exact character. Reproduce the exact same compact elf adventurer about four and a half heads tall with very long uncovered pointed ears swept backward, warm golden-blonde hair in a tidy half-up tail, fair warm skin, bright amber-hazel eyes, wearing a rich forest-green adventurer robe with the hood down behind the shoulders, moss-green trim, dark-brown leather belt with a small antique-brass buckle, brown leather wrist cuffs, mid-calf split hem, dark charcoal-brown leggings, and sturdy laced chestnut-brown knee-high boots with folded cuffs and dark umber soles, unarmed. Match the attached image's exact HD 2D hand-painted game sprite style, crisp sharp edges, dark outline weight, cel shading, colours, and proportions in every pose.
+
+No weapons, no effects, no motion blur, no dust, no wind lines, no text, no numbers, no labels, no watermark, no signature, no UI, no grid lines, no cell borders, no separator lines, no boxes, no ground line, no ground shadow, no pink, no purple, no magenta on the character.
+
+Facing and limb rule: SIDE VIEW facing RIGHT in all 4 poses. NEAR limbs (viewer side) at normal brightness in front; FAR limbs (away side) one shade darker behind. Keep head size, robe length, ear length, and body proportions identical across all 4 poses.
+
+The 4 key poses of ONE platformer JUMP (left to right, top row first):
+1 (top-left) - Rise / Launch: athletic explosive push upward off the toes, body stretched tall and tilted slightly forward-right, NEAR knee bent driving slightly up in front, FAR leg (darker) extended straight down-back pushing off, NEAR arm thrust up-forward with open hand, FAR arm swung back-down; golden hair tail and split robe hem swept downward by upward launch.
+2 (top-right) - Apex / Tuck: weightless peak of jump; body compact and balanced mid-air, BOTH knees tucked up neatly toward the waist (NEAR knee slightly higher/brighter in front, FAR darker behind), torso upright-slightly-forward, both arms bent loosely outward for balance, golden hair tail and robe hem floating almost horizontally behind.
+3 (bottom-left) - Fall / Descent: descending cleanly; body elongating downward, NEAR leg extended slightly down-forward with boot toe angling down to meet the ground, FAR leg (darker) slightly behind and bent, arms lifted slightly up-outward at shoulder height for balance; golden hair tail and split robe hem fluttering UPWARD above the shoulders from falling air resistance.
+4 (bottom-right) - Land / Squash: solid grounded landing absorbing impact; BOTH boots flat on the ground, knees deeply bent in a compact athletic crouch, hips lowered, torso leaned forward-right, arms spread low slightly forward/back for balance, golden hair tail and robe hem whipping slightly forward/downward from the stop.
+
+Cell containment: 4 equal invisible square cells (2 rows x 2 columns). Place ONE complete character centred inside each invisible cell at identical anatomical scale with at least 15 percent empty solid magenta margin on EVERY side of EVERY cell. Nothing touches or crosses any cell boundary or canvas edge. Solid fully opaque pixels inside the character.
+
+Background: solid flat pure magenta #FF00FF everywhere outside the 4 poses, no gradients, no checkerboard, no shadows.

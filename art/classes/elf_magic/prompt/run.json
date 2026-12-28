@@ -1,0 +1,37 @@
+{
+  "schema": "generate2dsprite.master_run.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "command": "prompt",
+  "created": "2026-12-28T18:12:55.268Z",
+  "name": "elf_magic",
+  "class": "hero",
+  "finish": "hd",
+  "facing": "right",
+  "key": "#FF00FF",
+  "prompt": {
+    "path": "prompt.txt",
+    "sha256": "788012b6fdb2d109041001bd8ebd839d8be2434715aa778220c39597a9b41c53",
+    "bytes": 3386
+  },
+  "spec": {
+    "path": "spec.json",
+    "sha256": "72f1a7467a126575666fd9947f630eaffcc1805538edcd00806fd7ef12e375e6",
+    "bytes": 2988
+  },
+  "references": [
+    {
+      "role": "identity",
+      "ordinal": "FIRST",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619
+    }
+  ],
+  "media": null,
+  "takes": [],
+  "status": "ok",
+  "warnings": []
+}

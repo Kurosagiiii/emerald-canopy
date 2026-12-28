@@ -1,0 +1,3398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d1514">
+<title>Emerald Canopy — Playable Sprite Test Stage</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    background: #0d1514;
+    color: #e8f1eb;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    overscroll-behavior: none;
+    touch-action: none;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .shell {
+    position: relative;
+    width: min(100vw, 1280px, calc(100dvh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    max-height: 100dvh;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(122, 186, 142, 0.22);
+    background: #0f1b19;
+    touch-action: none;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+  .toolbar {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 5px;
+    z-index: 8;
+    max-width: 68%;
+  }
+  .btn {
+    background: rgba(13, 24, 22, 0.78);
+    border: 1px solid rgba(138, 206, 156, 0.35);
+    color: #dff2e4;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: background 0.15s, border-color 0.15s;
+    touch-action: manipulation;
+    white-space: nowrap;
+  }
+  .btn:hover { background: rgba(34, 64, 52, 0.9); border-color: rgba(176, 236, 184, 0.7); }
+  .btn.active { background: rgba(58, 124, 86, 0.9); border-color: #9be8b0; }
+  .controls-bar {
+    position: absolute;
+    bottom: 8px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    pointer-events: none;
+    font-size: 11.5px;
+    color: rgba(220, 238, 226, 0.86);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  }
+  .kbd {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(14, 24, 22, 0.82);
+    border: 1px solid rgba(154, 212, 168, 0.4);
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 11px;
+    margin: 0 1px;
+    color: #b8f2c8;
+  }
+  /* ---- Mobile / Touch Controls Deck ---- */
+  .touch-deck {
+    display: none;
+    pointer-events: none;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    gap: 12px;
+    z-index: 10;
+    touch-action: none;
+  }
+  body.touch-on .touch-deck { display: flex; }
+  body.touch-on .controls-bar { display: none; }
+  /* Landscape / wide touch: translucent floating thumb overlays over bottom corners */
+  .shell .touch-deck {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+  }
+  .move-pad {
+    pointer-events: auto;
+    display: flex;
+    gap: 10px;
+    touch-action: none;
+  }
+  .t-btn {
+    pointer-events: auto;
+    touch-action: none;
+    border: 2px solid rgba(142, 230, 174, 0.46);
+    background: rgba(12, 26, 22, 0.56);
+    color: #ecfff2;
+    font-weight: 800;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+    transition: transform 0.06s, background 0.08s, border-color 0.08s, opacity 0.12s;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .t-btn.pressed {
+    transform: scale(0.92);
+    background: rgba(74, 176, 112, 0.72);
+    border-color: #c8ffe0;
+  }
+  .t-btn.cooling { opacity: 0.52; }
+  .t-dir {
+    width: 66px;
+    height: 66px;
+    border-radius: 18px;
+    font-size: 26px;
+    line-height: 1;
+  }
+  .action-cluster {
+    pointer-events: none;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    touch-action: none;
+  }
+  .action-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+  .t-atk {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    border-color: rgba(255, 220, 120, 0.65);
+    background: rgba(46, 38, 16, 0.62);
+    color: #fff2c2;
+  }
+  .t-atk.pressed { background: rgba(214, 158, 38, 0.80); border-color: #fff7cf; }
+  .t-atk .sub-badge { font-size: 10px; opacity: 0.92; margin-top: 2px; font-family: ui-monospace, Consolas, monospace; color: #ffe07c; }
+  .t-jump {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    font-size: 11px;
+    border-color: rgba(141, 232, 242, 0.58);
+    background: rgba(16, 38, 42, 0.60);
+    color: #d6fbff;
+  }
+  .t-jump.pressed { background: rgba(62, 168, 184, 0.78); border-color: #e2ffff; }
+  .t-dash {
+    width: 56px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 11px;
+    border-color: rgba(158, 242, 141, 0.52);
+  }
+  .rotate-hint {
+    display: none;
+    font-size: 11px;
+    color: #9ec8ae;
+    opacity: 0.85;
+    text-align: center;
+    padding: 4px 10px;
+  }
+  .portrait-tray {
+    display: none;
+    width: 100%;
+    flex: 1 1 auto;
+    max-height: 260px;
+    background: linear-gradient(180deg, #0b1413, #09100f);
+    border-top: 1px solid rgba(132, 206, 152, 0.22);
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 8px 14px calc(14px + env(safe-area-inset-bottom));
+  }
+  .portrait-state {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 11px;
+    color: #a7e4b9;
+    text-align: center;
+    padding: 2px 0;
+  }
+  /* (Responsive @media overrides live at the bottom of <style> so cascade order wins cleanly) */
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(6, 14, 13, 0.80);
+    backdrop-filter: blur(8px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-title {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #ffe28a;
+    text-shadow: 0 2px 14px rgba(255, 190, 60, 0.45);
+    margin-bottom: 4px;
+  }
+  .modal-sub {
+    font-size: 14px;
+    color: #cfe8d6;
+    margin-bottom: 22px;
+  }
+  .path-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    width: min(92%, 960px);
+  }
+  .path-card {
+    background: linear-gradient(180deg, rgba(22, 42, 36, 0.94), rgba(12, 24, 21, 0.96));
+    border: 2px solid rgba(132, 206, 152, 0.35);
+    border-radius: 14px;
+    padding: 16px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .path-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: #ffe07c;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 22px rgba(248, 204, 88, 0.32);
+  }
+  .path-card.selected {
+    border-color: #7bf0a4;
+    box-shadow: 0 0 24px rgba(100, 232, 150, 0.38);
+  }
+  .path-card img {
+    height: 175px;
+    width: auto;
+    object-fit: contain;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,0.55));
+  }
+  .path-name { font-size: 18px; font-weight: 800; color: #f2f9f4; letter-spacing: 0.02em; }
+  .path-role { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin: 2px 0 8px; }
+  .path-stats { font-size: 12px; color: #c4decb; line-height: 1.45; margin-bottom: 12px; }
+  .path-cta {
+    width: 100%;
+    padding: 8px 0;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    background: rgba(74, 156, 102, 0.9);
+    color: #fff;
+    border: 1px solid rgba(186, 248, 198, 0.5);
+  }
+  .path-card:hover .path-cta { background: linear-gradient(90deg, #e0a62e, #f2c852); color: #16221b; border-color: #fff0b4; }
+  .modal-close {
+    margin-top: 16px;
+    background: transparent;
+    border: 1px solid rgba(170, 210, 182, 0.35);
+    color: #c2decb;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .modal-close:hover { border-color: #fff; color: #fff; }
+  /* ---- Detailed Art Zoom Inspector ---- */
+  .inspector-panel {
+    position: absolute;
+    inset: 22px;
+    background: rgba(8, 17, 16, 0.94);
+    border: 1px solid rgba(141, 232, 242, 0.42);
+    border-radius: 14px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(12px);
+    display: none;
+    flex-direction: column;
+    z-index: 30;
+    overflow: hidden;
+  }
+  .inspector-panel.open { display: flex; }
+  .insp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: rgba(14, 28, 25, 0.9);
+    border-bottom: 1px solid rgba(138, 206, 156, 0.25);
+  }
+  .insp-meta { display: flex; align-items: center; gap: 10px; }
+  .insp-badge {
+    font-size: 10px; font-weight: 800; letter-spacing: 0.08em;
+    padding: 3px 8px; border-radius: 99px;
+    background: rgba(141, 232, 242, 0.16); color: #8de8f2;
+    border: 1px solid rgba(141, 232, 242, 0.45);
+  }
+  .insp-title { font-size: 16px; font-weight: 800; color: #f2f9f4; }
+  .insp-sub { font-size: 12px; color: #a8d4b8; font-family: ui-monospace, Consolas, monospace; }
+  .insp-body {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, rgba(32, 58, 48, 0.55), rgba(8, 16, 14, 0.98));
+    overflow: hidden;
+  }
+  #detailCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+  }
+  #detailCanvas:active { cursor: grabbing; }
+  .insp-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 16px;
+    background: rgba(12, 24, 22, 0.94);
+    border-top: 1px solid rgba(138, 206, 156, 0.22);
+    font-size: 12px;
+    color: #cfe8d6;
+  }
+  .insp-controls { display: flex; align-items: center; gap: 10px; }
+  .insp-controls input[type="range"] { width: 160px; accent-color: #7bf0a4; }
+  .zoom-pill {
+    display: none;
+    background: rgba(34, 68, 56, 0.92);
+    border-color: #8de8f2;
+    color: #c8faff;
+  }
+  .zoom-pill.visible { display: inline-block; }
+  .btn-zoom-accent { border-color: rgba(141, 232, 242, 0.72); color: #ccfaff; }
+  .insp-gallery {
+    display: flex;
+    gap: 6px;
+    padding: 7px 14px;
+    background: rgba(9, 19, 17, 0.95);
+    border-top: 1px solid rgba(138, 206, 156, 0.16);
+    overflow-x: auto;
+    touch-action: pan-x;
+    scrollbar-width: thin;
+  }
+  .insp-chip {
+    flex: 0 0 auto;
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(20, 40, 34, 0.85);
+    border: 1px solid rgba(138, 206, 156, 0.28);
+    color: #cfe8d6;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .insp-chip:hover { border-color: #8de8f2; color: #fff; }
+  .insp-chip.active { background: rgba(62, 134, 112, 0.92); border-color: #ffe07c; color: #fff7d6; }
+
+  /* ---- Mobile Portrait: top bar ABOVE canvas + touch deck BELOW canvas (100% unobstructed view!) ---- */
+  @media (max-width: 760px) and (orientation: portrait) {
+    body { justify-content: flex-start; padding-top: max(6px, env(safe-area-inset-top)); }
+    .shell { display: contents; }
+    .toolbar {
+      position: static;
+      order: 1;
+      width: 100vw;
+      max-width: 100vw;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 6px 8px;
+      background: #0b1413;
+      border-bottom: 1px solid rgba(132, 206, 152, 0.2);
+    }
+    #game {
+      order: 2;
+      width: 100vw;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      flex-shrink: 0;
+    }
+    .shell .touch-deck { display: none !important; }
+    body.touch-on .portrait-tray { display: flex; order: 3; }
+    .portrait-tray .touch-deck { display: flex; position: static; padding: 8px 4px 4px; align-items: center; }
+    body.touch-on .rotate-hint { display: block; }
+    .btn { padding: 5px 8px; font-size: 11px; }
+    .controls-bar { display: none; }
+    .t-dir { width: 70px; height: 70px; font-size: 28px; }
+    .t-atk { width: 84px; height: 84px; font-size: 14px; }
+    .t-jump { width: 68px; height: 68px; }
+    /* Use position:fixed so modals escape the 219px-tall 16:9 .shell cleanly! */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      padding: max(16px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+      justify-content: flex-start;
+      overflow-y: auto;
+      touch-action: pan-y;
+    }
+    .modal-title { font-size: 22px; text-align: center; margin-top: 6px; }
+    .modal-sub { font-size: 12.5px; text-align: center; margin-bottom: 14px; }
+    .path-grid { grid-template-columns: 1fr; gap: 12px; width: 100%; }
+    .path-card {
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      grid-template-rows: auto auto auto auto;
+      column-gap: 12px;
+      row-gap: 2px;
+      align-items: center;
+      text-align: left;
+      padding: 12px;
+    }
+    .path-card img { grid-row: 1 / span 4; height: 104px; width: 78px; margin-bottom: 0; object-fit: contain; }
+    .path-name { font-size: 16px; }
+    .path-role { margin: 0 0 2px; font-size: 11px; }
+    .path-stats { font-size: 11.5px; margin-bottom: 6px; }
+    .path-cta { justify-self: start; width: auto; padding: 6px 14px; font-size: 12px; }
+    .inspector-panel {
+      position: fixed;
+      inset: max(8px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+      z-index: 65;
+      border-radius: 12px;
+    }
+    .insp-head { padding: 10px 12px; flex-wrap: wrap; gap: 8px; }
+    .insp-title { font-size: 14px; }
+    .insp-sub { font-size: 10.5px; }
+    .insp-foot { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 12px; font-size: 11.5px; }
+    .insp-controls input[type="range"] { flex: 1; width: auto; height: 28px; }
+  }
+  /* ---- Mobile Landscape: compact full-height fit ---- */
+  @media (max-height: 540px) and (orientation: landscape) {
+    .shell { width: min(100vw, calc(100dvh * 16 / 9)); height: 100dvh; border-radius: 0; box-shadow: none; }
+    .toolbar { top: 5px; right: 6px; gap: 4px; max-width: 72%; }
+    .btn { padding: 3px 7px; font-size: 10.5px; }
+    .t-dir { width: 58px; height: 58px; font-size: 22px; }
+    .t-atk { width: 68px; height: 68px; font-size: 12px; }
+    .t-jump { width: 56px; height: 56px; font-size: 10px; }
+    .t-dash { width: 50px; height: 38px; font-size: 10px; }
+    .controls-bar { display: none; }
+    .modal-backdrop { padding: 10px 14px; overflow-y: auto; touch-action: pan-y; }
+    .modal-title { font-size: 19px; }
+    .modal-sub { font-size: 11px; margin-bottom: 8px; }
+    .path-grid { gap: 10px; width: 98%; }
+    .path-card { padding: 8px; }
+    .path-card img { height: 76px; margin-bottom: 4px; }
+    .path-name { font-size: 13.5px; }
+    .path-role { font-size: 10px; margin: 1px 0 4px; }
+    .path-stats { font-size: 10px; margin-bottom: 6px; line-height: 1.3; }
+    .path-cta { padding: 5px 0; font-size: 11px; }
+    .modal-close { margin-top: 8px; padding: 4px 12px; font-size: 11px; }
+    .inspector-panel { inset: 6px; }
+    .insp-head { padding: 6px 10px; }
+    .insp-foot { padding: 6px 10px; font-size: 10.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div class="toolbar">
+    <button class="btn zoom-pill" id="btnZoomHd" title="Open native HD/2K detail shot of current center">HD Detail</button>
+    <button class="btn zoom-pill" id="btnZoomReset" title="Reset live camera zoom (0)">1.0×</button>
+    <button class="btn" id="btnTouch" title="Toggle Touch Controls (T)">[T] Touch</button>
+    <button class="btn btn-zoom-accent" id="btnInspect" title="Zoom & Inspect ANY art — Player, Mob, Boss, or 5× 2K Biomes (Z)">[Z] Zoom Art</button>
+    <button class="btn" id="btnClass" title="Choose or Preview Evolved Class (C)">[C] Class: BASE</button>
+    <button class="btn" id="btnBoss" title="Warp to Thornhorn Boss Arena (B)">[B] Boss Arena</button>
+    <button class="btn" id="btnHitbox" title="Toggle Hitboxes & Root Anchors (H)">[H] Debug</button>
+    <button class="btn" id="btnMute" title="Toggle SFX (M)">[M] SFX On</button>
+    <button class="btn" id="btnReset" title="Reset Stage (R)">[R] Reset</button>
+  </div>
+  <div class="inspector-panel" id="artInspector">
+    <div class="insp-head">
+      <div class="insp-meta">
+        <span class="insp-badge" id="inspBadge">ART</span>
+        <div>
+          <div class="insp-title" id="inspTitle">Detailed Art Shot</div>
+          <div class="insp-sub" id="inspSub">Source: 1024×1024 HD</div>
+        </div>
+      </div>
+      <div class="insp-controls">
+        <button class="btn" id="btnInspFull">Fit Full</button>
+        <button class="btn" id="btnInspClose">[Esc] Close</button>
+      </div>
+    </div>
+    <div class="insp-body">
+      <canvas id="detailCanvas" width="1200" height="560"></canvas>
+    </div>
+    <div class="insp-gallery" id="inspGallery"></div>
+    <div class="insp-foot">
+      <div>Drag image to pan · Scroll wheel or slider to zoom into fine brushwork &amp; details · Click another character or map spot anytime</div>
+      <div class="insp-controls">
+        <span id="inspZoomLabel" style="font-family: ui-monospace, Consolas, monospace; color: #8de8f2; min-width: 44px; text-align: right;">2.5×</span>
+        <input type="range" id="inspZoomSlider" min="1" max="6" step="0.1" value="2.5">
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="pathModal">
+    <div class="modal-title" id="modalTitle">CHOOSE YOUR PATH</div>
+    <div class="modal-sub" id="modalSub">Thornhorn defeated — pick an elven evolution to transform your gear &amp; combat style!</div>
+    <div class="path-grid">
+      <div class="path-card" data-path="sword">
+        <img src="assets/elf_sword.png" alt="Bladewarden">
+        <div class="path-name">Bladewarden</div>
+        <div class="path-role" style="color:#8de8f2;">Sword Path</div>
+        <div class="path-stats">+1 Max HP (7) · Fixed Forward 4-Auto Combo<br>Cleave · Uppercut · Lunge · Tempest Slam</div>
+        <div class="path-cta">Equip Sword Path</div>
+      </div>
+      <div class="path-card" data-path="archer">
+        <img src="assets/elf_archer.png" alt="Windbow Ranger">
+        <div class="path-name">Windbow Ranger</div>
+        <div class="path-role" style="color:#9ef28d;">Archer Path</div>
+        <div class="path-stats">+15% Sprint · 360° Mouse-Aimed 4-Auto Combo<br>Quick · Snipe · Twin Fan · Gale Vault</div>
+        <div class="path-cta">Equip Archer Path</div>
+      </div>
+      <div class="path-card" data-path="magic">
+        <img src="assets/elf_magic.png" alt="Grove Arcanist">
+        <div class="path-name">Grove Arcanist</div>
+        <div class="path-role" style="color:#ffd86b;">Magic Path</div>
+        <div class="path-stats">Higher Leap · Mouse-Targeted 4-Auto Combo<br>Pulse · Twin Bolts · Sky Call · Cataclysm</div>
+        <div class="path-cta">Equip Magic Path</div>
+      </div>
+    </div>
+    <button class="modal-close" id="btnModalClose">Keep Playing / Close</button>
+  </div>
+  <div class="controls-bar">
+    <div style="white-space: nowrap;">
+      <span class="kbd">A</span><span class="kbd">D</span>/<span class="kbd">←</span><span class="kbd">→</span> Move &nbsp;
+      <span class="kbd">Space</span> Jump &nbsp;
+      <span class="kbd">J</span>/Click Attack &nbsp;
+      <span class="kbd">Shift</span> Dash &nbsp;
+      <span class="kbd">Z</span>/Wheel Zoom Art &nbsp;
+      <span style="color:#c8f0d8;">Bow/Staff: Mouse · Sword: Forward</span>
+    </div>
+    <div id="stateHint" style="font-family: ui-monospace, Consolas, monospace; font-size: 11px; color: #a7e4b9; white-space: nowrap;">Loading sprites…</div>
+  </div>
+  <!-- Floating Touch Controls (shown in landscape / desktop preview when [T] Touch is active) -->
+  <div class="touch-deck" id="floatDeck">
+    <div class="move-pad" data-role="movepad">
+      <button class="t-btn t-dir" data-role="left" aria-label="Move Left">◀</button>
+      <button class="t-btn t-dir" data-role="right" aria-label="Move Right">▶</button>
+    </div>
+    <div class="action-cluster">
+      <div class="action-col">
+        <button class="t-btn t-dash" data-role="dash" aria-label="Dash">DASH</button>
+        <button class="t-btn t-jump" data-role="jump" aria-label="Jump">▲<span style="font-size:9px;opacity:.85;">JUMP</span></button>
+      </div>
+      <button class="t-btn t-atk" data-role="atk" aria-label="Attack">ATK<span class="sub-badge" data-role="atkbadge">1/4</span></button>
+    </div>
+  </div>
+</div>
+<!-- Dedicated Portrait Controller Tray (below canvas — zero gameplay overlap on phones!) -->
+<div class="portrait-tray" id="portraitTray">
+  <div class="portrait-state" id="portraitHint">Tap &amp; drag screen to aim Bow/Staff · Pinch to zoom</div>
+  <div class="touch-deck">
+    <div class="move-pad" data-role="movepad">
+      <button class="t-btn t-dir" data-role="left" aria-label="Move Left">◀</button>
+      <button class="t-btn t-dir" data-role="right" aria-label="Move Right">▶</button>
+    </div>
+    <div class="action-cluster">
+      <div class="action-col">
+        <button class="t-btn t-dash" data-role="dash" aria-label="Dash">DASH</button>
+        <button class="t-btn t-jump" data-role="jump" aria-label="Jump">▲<span style="font-size:9px;opacity:.85;">JUMP</span></button>
+      </div>
+      <button class="t-btn t-atk" data-role="atk" aria-label="Attack">ATK<span class="sub-badge" data-role="atkbadge">1/4</span></button>
+    </div>
+  </div>
+  <div class="rotate-hint">↻ Rotate phone sideways for widescreen landscape play · Hold 2 fingers to pinch-zoom any art</div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ---- Exported Aseprite JSON metadata (exact frames, rects, durations, pivots) ----
+  const HERO_ATLAS = {
+    anchor: [135, 274],
+    frameSize: [292, 290],
+    frames: [
+      {x:3,y:3,w:292,h:290,d:200},{x:299,y:3,w:292,h:290,d:167},{x:595,y:3,w:292,h:290,d:200},{x:891,y:3,w:292,h:290,d:166},
+      {x:1187,y:3,w:292,h:290,d:67},{x:3,y:297,w:292,h:290,d:66},{x:299,y:297,w:292,h:290,d:67},{x:595,y:297,w:292,h:290,d:67},
+      {x:891,y:297,w:292,h:290,d:133},{x:1187,y:297,w:292,h:290,d:134},{x:3,y:591,w:292,h:290,d:133},{x:299,y:591,w:292,h:290,d:167},
+      {x:595,y:591,w:292,h:290,d:100},{x:891,y:591,w:292,h:290,d:133},{x:1187,y:591,w:292,h:290,d:150},{x:3,y:885,w:292,h:290,d:134},
+      {x:299,y:885,w:292,h:290,d:100},{x:595,y:885,w:292,h:290,d:133},{x:891,y:885,w:292,h:290,d:50},{x:1187,y:885,w:292,h:290,d:117},{x:3,y:1179,w:292,h:290,d:100},{x:299,y:1179,w:292,h:290,d:100}
+    ],
+    tags: {
+      idle:      { from: 0,  to: 3,  loop: true  },
+      ninja_run: { from: 4,  to: 7,  loop: true  },
+      jump:      { from: 8,  to: 11, loop: false },
+      hurt:      { from: 12, to: 15, loop: false },
+      attack:    { from: 16, to: 21, loop: false }
+    }
+  };
+
+  const FX_ATLAS = {
+    anchor: [128, 128],
+    frames: [
+      {x:3,y:3,w:256,h:256,d:33},{x:263,y:3,w:256,h:256,d:34},
+      {x:3,y:263,w:256,h:256,d:50},{x:263,y:263,w:256,h:256,d:66}
+    ]
+  };
+
+  // ---- Exported enemy attack strips (4 frames each, facing LEFT, bottom-stance anchored) ----
+  const ENEMY_STRIPS = {
+    briar_slime:    { url: 'assets/briar_slime_attack.png',    fw: 153, fh: 121, ax: 76,  ay: 104 },
+    bark_goblin:    { url: 'assets/bark_goblin_attack.png',    fw: 257, fh: 216, ax: 182, ay: 208 },
+    thorn_archer:   { url: 'assets/thorn_archer_attack.png',   fw: 195, fh: 243, ax: 110, ay: 234 },
+    moss_golem:     { url: 'assets/moss_golem_attack.png',     fw: 306, fh: 290, ax: 168, ay: 276 },
+    thornhorn_boss: { url: 'assets/thornhorn_boss_attack.png', fw: 550, fh: 542, ax: 295, ay: 532 }
+  };
+
+  // ---- Exported evolved Elf weapon attack strips (4 frames each, facing RIGHT, bottom-stance anchored) ----
+  const CLASS_STRIPS = {
+    sword:  { url: 'assets/elf_sword_attack.png',  fw: 317, fh: 285, ax: 106, ay: 275, range: 205 },
+    archer: { url: 'assets/elf_archer_attack.png', fw: 249, fh: 296, ax: 122, ay: 285, range: 640 },
+    magic:  { url: 'assets/elf_magic_attack.png',  fw: 318, fh: 285, ax: 114, ay: 275, range: 540, splash: 115 }
+  };
+  // ---- Exported evolved Elf weapon RUN strips (4 frames each, head/torso-X locked, facing RIGHT) ----
+  const CLASS_RUN_STRIPS = {
+    sword:  { url: 'assets/elf_sword_run.png',  fw: 210, fh: 279, ax: 130, ay: 269 },
+    archer: { url: 'assets/elf_archer_run.png', fw: 256, fh: 280, ax: 142, ay: 270 },
+    magic:  { url: 'assets/elf_magic_run.png',  fw: 223, fh: 263, ax: 111, ay: 253 }
+  };
+  // ---- Exported evolved Elf 4-auto COMBO key-pose strips (4 distinct poses each, head-X locked, facing RIGHT) ----
+  const CLASS_COMBO_STRIPS = {
+    sword:  { url: 'assets/elf_sword_combo.png',  fw: 326, fh: 284, ax: 171, ay: 274 },
+    archer: { url: 'assets/elf_archer_combo.png', fw: 269, fh: 296, ax: 139, ay: 286 },
+    magic:  { url: 'assets/elf_magic_combo.png',  fw: 288, fh: 288, ax: 144, ay: 278 }
+  };
+  // ---- Exported MID-AIR jump attack strips (all 4 classes, 4 frames each, head-X locked, facing RIGHT) ----
+  const CLASS_AIR_STRIPS = {
+    base:   { url: 'assets/elf_base_air.png',   fw: 239, fh: 277, ax: 149, ay: 267 },
+    sword:  { url: 'assets/elf_sword_air.png',  fw: 245, fh: 292, ax: 118, ay: 282 },
+    archer: { url: 'assets/elf_archer_air.png', fw: 258, fh: 291, ax: 134, ay: 281 },
+    magic:  { url: 'assets/elf_magic_air.png',  fw: 233, fh: 270, ax: 101, ay: 260 }
+  };
+  // ---- Mid-air attack timings & stats (gentle hangtime + pogo / recoil!) ----
+  const AIR_DEFS = {
+    base:   { dur: 0.36, hitAt: 0.13, cd: 0.24, dmg: 2, range: 165, hh: 146, fx: 'air_slash', fxScale: 0.88 },
+    sword:  { dur: 0.36, hitAt: 0.12, cd: 0.24, dmg: 3, range: 215, hh: 168, fx: 'air_cleave', fxScale: 1.12 },
+    archer: { dur: 0.34, hitAt: 0.12, cd: 0.26, dmg: 2, range: 660, speed: 980, style: 'air' },
+    magic:  { dur: 0.38, hitAt: 0.14, cd: 0.28, dmg: 2, range: 560, splash: 115, style: 'orb' }
+  };
+
+  // ---- 4-Auto Combo definitions (distinct move, range, damage, delay & finisher cooldown — NO spam!) ----
+  const COMBO_DEFS = {
+    sword: [
+      { name: 'Cleave',    dur: 0.36, hitAt: 0.14, cd: 0.22, dmg: 3, range: 205, hh: 156, lunge: 220, fx: 'cleave',   fxScale: 1.00 },
+      { name: 'Uppercut',  dur: 0.38, hitAt: 0.15, cd: 0.22, dmg: 3, range: 215, hh: 192, lunge: 240, fx: 'uppercut', fxScale: 1.08 },
+      { name: 'Thrust',    dur: 0.42, hitAt: 0.15, cd: 0.26, dmg: 4, range: 255, hh: 116, lunge: 470, fx: 'thrust',   fxScale: 1.12 },
+      { name: 'Tempest',   dur: 0.54, hitAt: 0.21, cd: 0.62, dmg: 6, range: 280, hh: 205, lunge: 320, fx: 'slam',     fxScale: 1.38 }
+    ],
+    archer: [
+      { name: 'Quick',     dur: 0.32, hitAt: 0.13, cd: 0.20, dmg: 2, range: 640, shots: 1, speed: 920,  style: 'quick' },
+      { name: 'Snipe',     dur: 0.40, hitAt: 0.17, cd: 0.24, dmg: 3, range: 720, shots: 1, speed: 1220, style: 'snipe' },
+      { name: 'Twin Fan',  dur: 0.42, hitAt: 0.16, cd: 0.26, dmg: 2, range: 640, shots: 2, speed: 940,  spread: 0.10, style: 'twin' },
+      { name: 'Gale Vault',dur: 0.54, hitAt: 0.22, cd: 0.62, dmg: 4, range: 740, shots: 1, speed: 1120, splash: 88,   style: 'gale' }
+    ],
+    magic: [
+      { name: 'Pulse',     dur: 0.38, hitAt: 0.14, cd: 0.24, dmg: 2, range: 540, splash: 115, style: 'orb' },
+      { name: 'Twin Bolts',dur: 0.42, hitAt: 0.16, cd: 0.26, dmg: 2, range: 560, splash: 75,  style: 'twin_orb' },
+      { name: 'Sky Call',  dur: 0.48, hitAt: 0.20, cd: 0.30, dmg: 4, range: 580, splash: 100, style: 'sky_pillar' },
+      { name: 'Cataclysm', dur: 0.58, hitAt: 0.25, cd: 0.68, dmg: 5, range: 600, splash: 160, style: 'cataclysm' }
+    ]
+  };
+
+  // ---- Load images ----
+  const ASSET_URLS = {
+    hero: 'assets/elf_platformer_v2.png',
+    fx: 'assets/elf_slash_fx.png',
+    briar_slime: 'assets/briar_slime.png',
+    bark_goblin: 'assets/bark_goblin.png',
+    thorn_archer: 'assets/thorn_archer.png',
+    moss_golem: 'assets/moss_golem.png',
+    thornhorn_boss: 'assets/thornhorn_boss.png',
+    briar_slime_atk: ENEMY_STRIPS.briar_slime.url,
+    bark_goblin_atk: ENEMY_STRIPS.bark_goblin.url,
+    thorn_archer_atk: ENEMY_STRIPS.thorn_archer.url,
+    moss_golem_atk: ENEMY_STRIPS.moss_golem.url,
+    thornhorn_boss_atk: ENEMY_STRIPS.thornhorn_boss.url,
+    elf_sword: 'assets/elf_sword.png',
+    elf_archer: 'assets/elf_archer.png',
+    elf_magic: 'assets/elf_magic.png',
+    elf_sword_atk: CLASS_STRIPS.sword.url,
+    elf_archer_atk: CLASS_STRIPS.archer.url,
+    elf_magic_atk: CLASS_STRIPS.magic.url,
+    elf_sword_run: CLASS_RUN_STRIPS.sword.url,
+    elf_archer_run: CLASS_RUN_STRIPS.archer.url,
+    elf_magic_run: CLASS_RUN_STRIPS.magic.url,
+    elf_sword_combo: CLASS_COMBO_STRIPS.sword.url,
+    elf_archer_combo: CLASS_COMBO_STRIPS.archer.url,
+    elf_magic_combo: CLASS_COMBO_STRIPS.magic.url,
+    elf_base_air: CLASS_AIR_STRIPS.base.url,
+    elf_sword_air: CLASS_AIR_STRIPS.sword.url,
+    elf_archer_air: CLASS_AIR_STRIPS.archer.url,
+    elf_magic_air: CLASS_AIR_STRIPS.magic.url,
+    bg_jungle: 'assets/bg_elven_jungle.jpg',
+    bg_boughs: 'assets/bg_zone2_boughs.jpg',
+    bg_temple: 'assets/bg_zone3_temple.jpg',
+    bg_roots:  'assets/bg_zone4_roots.jpg',
+    bg_shrine: 'assets/bg_boss_shrine.jpg'
+  };
+
+  // ---- Class evolution metadata ----
+  const CLASS_INFO = {
+    base:   { label: 'BASE',   title: 'Adventurer',     maxHp: 6, speed: 430, jumpVy: -760, dmg: 2, reach: 158, fxScale: 0.74, color: '#8fe8a8', airKey: 'elf_base_air' },
+    sword:  { label: 'SWORD',  title: 'Bladewarden',    maxHp: 7, speed: 455, jumpVy: -780, dmg: 3, reach: 205, fxScale: 1.05, color: '#8de8f2', imgKey: 'elf_sword',  stripKey: 'elf_sword_atk',  runKey: 'elf_sword_run',  comboKey: 'elf_sword_combo',  airKey: 'elf_sword_air',  ax: 51, ay: 256 },
+    archer: { label: 'ARCHER', title: 'Windbow Ranger', maxHp: 6, speed: 495, jumpVy: -790, dmg: 2, reach: 640, fxScale: 0.74, color: '#9ef28d', imgKey: 'elf_archer', stripKey: 'elf_archer_atk', runKey: 'elf_archer_run', comboKey: 'elf_archer_combo', airKey: 'elf_archer_air', ax: 91, ay: 256 },
+    magic:  { label: 'MAGIC',  title: 'Grove Arcanist', maxHp: 6, speed: 440, jumpVy: -835, dmg: 2, reach: 540, splash: 115, fxScale: 0.90, color: '#ffd86b', imgKey: 'elf_magic', stripKey: 'elf_magic_atk', runKey: 'elf_magic_run', comboKey: 'elf_magic_combo', airKey: 'elf_magic_air', ax: 70, ay: 256 }
+  };
+  let heroClass = 'base';
+  let pathsUnlocked = false;
+  const imgs = {};
+  let loadedCount = 0;
+  const totalAssets = Object.keys(ASSET_URLS).length;
+  for (const [k, url] of Object.entries(ASSET_URLS)) {
+    const im = new Image();
+    im.onload = () => { loadedCount++; if (loadedCount === totalAssets) onAllLoaded(); };
+    im.onerror = () => { console.error('Failed to load', url); loadedCount++; if (loadedCount === totalAssets) onAllLoaded(); };
+    im.src = url;
+    imgs[k] = im;
+  }
+
+  // ---- Canvas & constants ----
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const VIEW_W = 1280, VIEW_H = 720;
+  const WORLD_W = 8400;
+  const BOSS_ZONE_X = 6750;
+  const BOSS_SPAWN_X = 7620;
+  const GROUND_Y = 604;
+  const SPRITE_SCALE = 0.72; // Elf ~184px tall, Boss ~368px tall on 1280x720
+  const STEP_DT = 1 / 60;
+  const GRAVITY = 1950;
+  const HERO_HALF_W = 20;
+  const HERO_HEAD_H = 126;
+  const COYOTE_TIME = 0.13;   // 130ms grace window after walking off a ledge
+  const JUMP_BUFFER = 0.14;   // 140ms pre-landing jump input buffer
+  const CORNER_PAD_X = 18;    // Upward head-bonk corner correction tolerance (px)
+  const CORNER_PAD_Y = 16;    // Side-step ledge-lip corner correction tolerance (px)
+  const debugStats = { fps: 60, dtMs: 16.7, cornerFixes: 0, coyoteJumps: 0 };
+
+  // ---- Web Audio synth SFX ----
+  let audioCtx = null;
+  let muted = false;
+  function ensureAudio() {
+    if (!audioCtx && !muted) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+  function sfx(type) {
+    if (muted || !audioCtx) return;
+    const t = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.connect(g); g.connect(audioCtx.destination);
+    if (type === 'slash') {
+      osc.type = 'sawtooth'; osc.frequency.setValueAtTime(620, t); osc.frequency.exponentialRampToValueAtTime(140, t + 0.13);
+      g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+      osc.start(t); osc.stop(t + 0.15);
+    } else if (type === 'hit') {
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(190, t); osc.frequency.exponentialRampToValueAtTime(52, t + 0.11);
+      g.gain.setValueAtTime(0.18, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+      osc.start(t); osc.stop(t + 0.13);
+    } else if (type === 'jump') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(240, t); osc.frequency.exponentialRampToValueAtTime(520, t + 0.11);
+      g.gain.setValueAtTime(0.07, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+      osc.start(t); osc.stop(t + 0.13);
+    } else if (type === 'hurt') {
+      osc.type = 'square'; osc.frequency.setValueAtTime(160, t); osc.frequency.exponentialRampToValueAtTime(55, t + 0.18);
+      g.gain.setValueAtTime(0.11, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+      osc.start(t); osc.stop(t + 0.21);
+    } else if (type === 'slam') {
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(95, t); osc.frequency.exponentialRampToValueAtTime(28, t + 0.3);
+      g.gain.setValueAtTime(0.24, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
+      osc.start(t); osc.stop(t + 0.34);
+    } else if (type === 'arrow') {
+      osc.type = 'triangle'; osc.frequency.setValueAtTime(760, t); osc.frequency.exponentialRampToValueAtTime(260, t + 0.08);
+      g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+      osc.start(t); osc.stop(t + 0.1);
+    } else if (type === 'win') {
+      [523, 659, 784, 1046].forEach((hz, i) => {
+        const o = audioCtx.createOscillator(), gn = audioCtx.createGain();
+        o.type = 'triangle'; o.connect(gn); gn.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(hz, t + i * 0.09);
+        gn.gain.setValueAtTime(0.09, t + i * 0.09); gn.gain.exponentialRampToValueAtTime(0.001, t + i * 0.09 + 0.32);
+        o.start(t + i * 0.09); o.stop(t + i * 0.09 + 0.34);
+      });
+    }
+  }
+
+  // ---- Live Camera Zoom & Lazy-Loaded HD Art Inspector ----
+  const BIOME_LIST = [
+    { key: 'bg_jungle', name: 'Zone 1 · Sunlit Outer Canopy',     short: 'Z1 Canopy',  startX: 0 },
+    { key: 'bg_boughs', name: 'Zone 2 · High Bough Bridges',      short: 'Z2 Bridges', startX: 1700 },
+    { key: 'bg_temple', name: 'Zone 3 · Sunken Waterfall Temple', short: 'Z3 Temple',  startX: 3400 },
+    { key: 'bg_roots',  name: 'Zone 4 · Whispering Roots',        short: 'Z4 Roots',   startX: 5100 },
+    { key: 'bg_shrine', name: 'Zone 5 · Corrupted Elven Shrine',  short: 'Z5 Shrine',  startX: BOSS_ZONE_X }
+  ];
+  const HD_ART_URLS = {
+    elf_base:       'assets/hd/elf_base.png',
+    elf_sword:      'assets/hd/elf_sword.png',
+    elf_archer:     'assets/hd/elf_archer.png',
+    elf_magic:      'assets/hd/elf_magic.png',
+    briar_slime:    'assets/hd/briar_slime.png',
+    bark_goblin:    'assets/hd/bark_goblin.png',
+    thorn_archer:   'assets/hd/thorn_archer.png',
+    moss_golem:     'assets/hd/moss_golem.png',
+    thornhorn_boss: 'assets/hd/thornhorn_boss.png',
+    bg_jungle:      'assets/bg_elven_jungle.jpg',
+    bg_boughs:      'assets/bg_zone2_boughs.jpg',
+    bg_temple:      'assets/bg_zone3_temple.jpg',
+    bg_roots:       'assets/bg_zone4_roots.jpg',
+    bg_shrine:      'assets/bg_boss_shrine.jpg'
+  };
+  const GALLERY_ITEMS = [
+    { key: 'elf_base',       cat: 'HERO',    label: 'Elf Base',    title: 'Base Elf — Detail Shot' },
+    { key: 'elf_sword',      cat: 'HERO',    label: 'Bladewarden', title: 'Bladewarden — Elf Detail Shot' },
+    { key: 'elf_archer',     cat: 'HERO',    label: 'Windbow',     title: 'Windbow Ranger — Elf Detail Shot' },
+    { key: 'elf_magic',      cat: 'HERO',    label: 'Arcanist',    title: 'Grove Arcanist — Elf Detail Shot' },
+    { key: 'briar_slime',    cat: 'MOB',     label: 'Slime',       title: 'Briar Slime — Detail Shot' },
+    { key: 'bark_goblin',    cat: 'MOB',     label: 'Goblin',      title: 'Bark Goblin — Detail Shot' },
+    { key: 'thorn_archer',   cat: 'MOB',     label: 'Thorn Archer',title: 'Thorn Archer — Detail Shot' },
+    { key: 'moss_golem',     cat: 'MOB',     label: 'Moss Golem',  title: 'Moss Golem — Detail Shot' },
+    { key: 'thornhorn_boss', cat: 'BOSS',    label: 'Thornhorn',   title: 'THORNHORN — Boss Detail Shot' },
+    { key: 'bg_jungle',      cat: 'MAP ART', label: 'Z1 Canopy',   title: 'Sunlit Outer Canopy — 2K Map', isMap: true },
+    { key: 'bg_boughs',      cat: 'MAP ART', label: 'Z2 Bridges',  title: 'High Bough Bridges — 2K Map', isMap: true },
+    { key: 'bg_temple',      cat: 'MAP ART', label: 'Z3 Temple',   title: 'Sunken Waterfall Temple — 2K Map', isMap: true },
+    { key: 'bg_roots',       cat: 'MAP ART', label: 'Z4 Roots',    title: 'Whispering Roots — 2K Map', isMap: true },
+    { key: 'bg_shrine',      cat: 'MAP ART', label: 'Z5 Shrine',   title: 'Corrupted Elven Shrine — 2K Map', isMap: true }
+  ];
+  const hdImgs = {};
+  function getHdImage(key) {
+    if (key.startsWith('bg_') && imgs[key]) return imgs[key];
+    if (!hdImgs[key]) {
+      const im = new Image();
+      im.onload = () => { if (inspState.open && inspState.key === key) renderInspector(); };
+      im.src = HD_ART_URLS[key];
+      hdImgs[key] = im;
+    }
+    return hdImgs[key];
+  }
+  function getActiveBiomeIdx(wx = camX + VIEW_W * 0.45) {
+    for (let i = BIOME_LIST.length - 1; i >= 0; i--) {
+      if (wx >= BIOME_LIST[i].startX) return i;
+    }
+    return 0;
+  }
+  let lastZoneIdx = -1, zoneBannerT = 0, zoneBannerTxt = '';
+  let camZoom = 1, targetZoom = 1, zoomFocusX = VIEW_W * 0.5, zoomFocusY = VIEW_H * 0.5;
+  let inspectMode = false;
+  const inspState = {
+    open: false, key: 'elf_base', category: 'HERO', title: '', sub: '',
+    u: 0.5, v: 0.5, zoom: 2.5, dragging: false, lastX: 0, lastY: 0,
+    facing: 1, isMap: false
+  };
+  const detailCanvas = document.getElementById('detailCanvas');
+  const dctx = detailCanvas.getContext('2d');
+
+  // ---- Input & mouse aim ----
+  const keys = Object.create(null);
+  let jumpBuffer = 0;
+  let attackBuffer = 0;
+  let dashBuffer = 0;
+  let debugMode = false;
+  let mouseScreenX = VIEW_W * 0.65;
+  let mouseScreenY = GROUND_Y - 120;
+  let mouseActive = false;
+
+  function updateMouseFromEvent(e) {
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    mouseScreenX = Math.max(0, Math.min(VIEW_W, (e.clientX - rect.left) * (VIEW_W / rect.width)));
+    mouseScreenY = Math.max(0, Math.min(VIEW_H, (e.clientY - rect.top) * (VIEW_H / rect.height)));
+    mouseActive = true;
+  }
+  function screenToWorld(sx, sy) {
+    // Inverse of ctx.translate(zoomFocusX, zoomFocusY); scale(camZoom); translate(-zoomFocusX, -zoomFocusY)
+    const unzoomX = (sx - zoomFocusX) / camZoom + zoomFocusX;
+    const unzoomY = (sy - zoomFocusY) / camZoom + zoomFocusY;
+    return { x: unzoomX + camX, y: unzoomY };
+  }
+  function getMouseWorld() {
+    return screenToWorld(mouseScreenX, mouseScreenY);
+  }
+  function getAimData(comboIdx = null) {
+    if (heroClass === 'archer' || heroClass === 'magic') {
+      const idx = comboIdx !== null ? comboIdx : hero.comboStep;
+      const def = COMBO_DEFS[heroClass][idx];
+      const maxRange = def.range;
+      const mw = getMouseWorld();
+      const aimFacing = mouseActive ? (mw.x >= hero.x ? 1 : -1) : hero.facing;
+      const ox = hero.x + aimFacing * (heroClass === 'archer' ? 30 : 48);
+      const oy = hero.y - (heroClass === 'archer' ? 102 : 122);
+      const rawDx = mouseActive ? (mw.x - ox) : hero.facing * (heroClass === 'archer' ? 420 : 320);
+      const rawDy = mouseActive ? (mw.y - oy) : 0;
+      const rawDist = Math.hypot(rawDx, rawDy);
+      const ang = rawDist < 6 ? (aimFacing > 0 ? 0 : Math.PI) : Math.atan2(rawDy, rawDx);
+      const clampedDist = rawDist < 6 ? (heroClass === 'archer' ? 420 : 280) : Math.min(rawDist, maxRange);
+      const tx = ox + Math.cos(ang) * clampedDist;
+      const ty = oy + Math.sin(ang) * clampedDist;
+      return { ox, oy, tx, ty, rawX: mw.x, rawY: mw.y, ang, rawDist, clampedDist, maxRange, aimFacing, outOfRange: mouseActive && rawDist > maxRange, splash: def.splash || 0, def };
+    }
+    const idx = comboIdx !== null ? comboIdx : hero.comboStep;
+    const def = heroClass === 'sword' ? COMBO_DEFS.sword[idx] : { range: CLASS_INFO.base.reach };
+    return { ox: hero.x + hero.facing * 20, oy: hero.y - 98, maxRange: def.range, aimFacing: hero.facing, splash: 0, def };
+  }
+  function setLiveZoom(nextZ, sx = VIEW_W * 0.5, sy = VIEW_H * 0.5) {
+    const clamped = Math.max(1, Math.min(4, Math.round(nextZ * 20) / 20));
+    targetZoom = clamped;
+    if (clamped > 1.01) {
+      zoomFocusX = Math.max(0, Math.min(VIEW_W, sx));
+      zoomFocusY = Math.max(0, Math.min(VIEW_H, sy));
+    }
+    const pill = document.getElementById('btnZoomReset');
+    const hdPill = document.getElementById('btnZoomHd');
+    pill.textContent = `${clamped.toFixed(1)}×`;
+    pill.classList.toggle('visible', clamped > 1.02);
+    if (hdPill) hdPill.classList.toggle('visible', clamped > 1.02);
+  }
+  function pickInspectTarget(sx, sy) {
+    const w = screenToWorld(sx, sy);
+    // 1. Check Hero first (if cursor is over hero sprite bounds)
+    const hLeft = hero.x - 56, hRight = hero.x + 56, hTop = hero.y - 190, hBot = hero.y + 8;
+    if (w.x >= hLeft && w.x <= hRight && w.y >= hTop && w.y <= hBot) {
+      const uRaw = (w.x - (hero.x - 56)) / 112;
+      const u = hero.facing > 0 ? uRaw : (1 - uRaw);
+      const v = (w.y - hTop) / (hBot - hTop);
+      const cName = CLASS_INFO[heroClass].title;
+      return {
+        key: heroClass === 'base' ? 'elf_base' : `elf_${heroClass}`,
+        category: 'HERO', title: `${cName} — Elf Detail Shot`,
+        sub: `1024×1024 HD Master · Region (${Math.round(u*100)}%, ${Math.round(v*100)}%)`,
+        u: Math.max(0.12, Math.min(0.88, 0.25 + u * 0.5)),
+        v: Math.max(0.12, Math.min(0.88, 0.14 + v * 0.74)),
+        zoom: 2.6, facing: hero.facing, isMap: false
+      };
+    }
+    // 2. Check all live enemies & Thornhorn Boss (topmost/closest)
+    for (let i = enemies.length - 1; i >= 0; i--) {
+      const e = enemies[i];
+      if (e.dead && e.alpha <= 0.05) continue;
+      const pad = e.kind === 'thornhorn_boss' ? 40 : 20;
+      if (w.x >= e.x - e.w * 0.6 - pad && w.x <= e.x + e.w * 0.6 + pad && w.y >= e.y - e.h - pad && w.y <= e.y + 8) {
+        const uRaw = (w.x - (e.x - e.w * 0.6 - pad)) / (e.w * 1.2 + pad * 2);
+        const u = e.facing === -1 ? uRaw : (1 - uRaw);
+        const v = (w.y - (e.y - e.h - pad)) / (e.h + pad + 8);
+        return {
+          key: e.kind,
+          category: e.kind === 'thornhorn_boss' ? 'BOSS' : 'MOB',
+          title: `${e.name} — Detail Shot`,
+          sub: `1024×1024 HD Master · Region (${Math.round(u*100)}%, ${Math.round(v*100)}%)`,
+          u: Math.max(0.10, Math.min(0.90, 0.16 + u * 0.68)),
+          v: Math.max(0.10, Math.min(0.90, 0.14 + v * 0.74)),
+          zoom: e.kind === 'thornhorn_boss' ? 2.4 : 2.8, facing: e.facing, isMap: false
+        };
+      }
+    }
+    // 3. Otherwise inspect the exact painted 2K MAP background spot (supports ALL 5 biomes!)
+    const bIdx = getActiveBiomeIdx(camX + VIEW_W * 0.45);
+    const biome = BIOME_LIST[bIdx];
+    const bgImg = imgs[biome.key] || imgs.bg_jungle;
+    const sxUn = (sx - zoomFocusX) / camZoom + zoomFocusX;
+    const syUn = (sy - zoomFocusY) / camZoom + zoomFocusY;
+    const dh = VIEW_H;
+    const dw = bgImg && bgImg.naturalWidth ? bgImg.naturalWidth * (dh / bgImg.naturalHeight) : VIEW_W;
+    let u = 0.5;
+    if (biome.key === 'bg_shrine') {
+      const bx = Math.min(0, Math.max(VIEW_W - dw, (VIEW_W - dw) * 0.5 - (camX - BOSS_ZONE_X) * 0.14));
+      u = (sxUn - bx) / dw;
+    } else {
+      const scroll = 0.36;
+      const raw = ((camX * scroll + sxUn) % (dw * 2) + dw * 2) % (dw * 2);
+      u = raw <= dw ? raw / dw : 2 - raw / dw;
+    }
+    const v = syUn / dh;
+    return {
+      key: biome.key,
+      category: 'MAP ART',
+      title: `${biome.name} — 2K Map Detail`,
+      sub: `2720×1530 Native 2K · Region (${Math.round(u*100)}%, ${Math.round(v*100)}%)`,
+      u: Math.max(0.05, Math.min(0.95, u)),
+      v: Math.max(0.05, Math.min(0.95, v)),
+      zoom: 2.8, facing: 1, isMap: true
+    };
+  }
+  function buildInspGallery() {
+    const host = document.getElementById('inspGallery');
+    if (!host || host.children.length) return;
+    GALLERY_ITEMS.forEach(item => {
+      const b = document.createElement('button');
+      b.className = 'insp-chip';
+      b.dataset.key = item.key;
+      b.textContent = item.label;
+      b.onclick = () => {
+        openArtInspector({
+          key: item.key, category: item.cat, title: item.title,
+          sub: item.isMap ? '2720×1530 Native 2K · Drag to pan' : '1024×1024 HD Master · Drag to pan',
+          u: 0.5, v: item.isMap ? 0.5 : 0.42, zoom: item.isMap ? 1.8 : 2.2, facing: 1, isMap: !!item.isMap
+        });
+      };
+      host.appendChild(b);
+    });
+  }
+  function openArtInspector(target) {
+    buildInspGallery();
+    Object.assign(inspState, target, { open: true, dragging: false });
+    document.getElementById('inspBadge').textContent = target.category;
+    document.getElementById('inspTitle').textContent = target.title;
+    document.getElementById('inspSub').textContent = target.sub;
+    document.getElementById('inspZoomSlider').value = String(target.zoom);
+    document.getElementById('inspZoomLabel').textContent = `${target.zoom.toFixed(1)}×`;
+    document.querySelectorAll('.insp-chip').forEach(ch => ch.classList.toggle('active', ch.dataset.key === target.key));
+    document.getElementById('artInspector').classList.add('open');
+    getHdImage(target.key);
+    renderInspector();
+  }
+  function closeArtInspector() {
+    inspState.open = false;
+    document.getElementById('artInspector').classList.remove('open');
+  }
+  function toggleInspectMode() {
+    if (inspState.open) { closeArtInspector(); return; }
+    inspectMode = !inspectMode;
+    document.getElementById('btnInspect').classList.toggle('active', inspectMode);
+    canvas.style.cursor = inspectMode ? 'zoom-in' : ((heroClass === 'archer' || heroClass === 'magic') ? 'crosshair' : 'default');
+  }
+  function renderInspector() {
+    if (!inspState.open) return;
+    const im = getHdImage(inspState.key);
+    const W = detailCanvas.width, H = detailCanvas.height;
+    dctx.clearRect(0, 0, W, H);
+    // Subtle dark studio backdrop grid for transparent sprites
+    if (!inspState.isMap) {
+      const sz = 28;
+      for (let y = 0; y < H; y += sz) {
+        for (let x = 0; x < W; x += sz) {
+          dctx.fillStyle = ((x / sz + y / sz) & 1) ? '#13211e' : '#0f1b19';
+          dctx.fillRect(x, y, sz, sz);
+        }
+      }
+    } else {
+      dctx.fillStyle = '#091311'; dctx.fillRect(0, 0, W, H);
+    }
+    if (!im || !im.complete || !im.naturalWidth) {
+      dctx.fillStyle = '#9be8b0'; dctx.font = '700 18px "Segoe UI", sans-serif'; dctx.textAlign = 'center';
+      dctx.fillText('Loading HD master art…', W / 2, H / 2);
+      return;
+    }
+    const iw = im.naturalWidth, ih = im.naturalHeight;
+    const baseScale = Math.min(W / iw, H / ih) * 0.96;
+    const drawScale = baseScale * inspState.zoom;
+    const viewW = W / drawScale, viewH = H / drawScale;
+    const cx = inspState.u * iw, cy = inspState.v * ih;
+    const sx = cx - viewW / 2, sy = cy - viewH / 2;
+
+    dctx.save();
+    dctx.imageSmoothingEnabled = true;
+    dctx.imageSmoothingQuality = 'high';
+    dctx.drawImage(im, sx, sy, viewW, viewH, 0, 0, W, H);
+    dctx.restore();
+
+    // Mini overview inset (shows exact zoomed box on the full character/map!)
+    const miniMax = 148;
+    const mScale = Math.min(miniMax / iw, miniMax / ih);
+    const mw = iw * mScale, mh = ih * mScale;
+    const mx = W - mw - 16, my = 16;
+    dctx.fillStyle = 'rgba(7, 15, 14, 0.86)';
+    dctx.fillRect(mx - 6, my - 6, mw + 12, mh + 12);
+    dctx.strokeStyle = 'rgba(141, 232, 242, 0.55)'; dctx.lineWidth = 1.5;
+    dctx.strokeRect(mx - 6, my - 6, mw + 12, mh + 12);
+    dctx.drawImage(im, mx, my, mw, mh);
+    const bx = mx + Math.max(0, sx) * mScale;
+    const by = my + Math.max(0, sy) * mScale;
+    const bw = Math.min(iw, sx + viewW) * mScale - Math.max(0, sx) * mScale;
+    const bh = Math.min(ih, sy + viewH) * mScale - Math.max(0, sy) * mScale;
+    dctx.strokeStyle = '#ffe07c'; dctx.lineWidth = 2;
+    dctx.strokeRect(bx, by, Math.max(4, bw), Math.max(4, bh));
+  }
+
+  document.getElementById('btnInspect').onclick = () => { ensureAudio(); toggleInspectMode(); };
+  document.getElementById('btnZoomHd').onclick = () => { ensureAudio(); openArtInspector(pickInspectTarget(zoomFocusX, zoomFocusY)); };
+  document.getElementById('btnZoomReset').onclick = () => { setLiveZoom(1); };
+  document.getElementById('btnInspClose').onclick = closeArtInspector;
+  document.getElementById('btnInspFull').onclick = () => {
+    inspState.u = 0.5; inspState.v = 0.5; inspState.zoom = 1;
+    document.getElementById('inspZoomSlider').value = '1';
+    document.getElementById('inspZoomLabel').textContent = '1.0×';
+    renderInspector();
+  };
+  document.getElementById('inspZoomSlider').addEventListener('input', (e) => {
+    inspState.zoom = parseFloat(e.target.value);
+    document.getElementById('inspZoomLabel').textContent = `${inspState.zoom.toFixed(1)}×`;
+    renderInspector();
+  });
+  let lastPointerType = 'mouse';
+  const detailPointers = new Map();
+  let detailPinchDist = 0, detailPinchStartZoom = 1;
+  detailCanvas.addEventListener('pointerdown', (e) => {
+    lastPointerType = e.pointerType || 'mouse';
+    detailPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    detailCanvas.setPointerCapture(e.pointerId);
+    if (detailPointers.size === 1) {
+      inspState.dragging = true; inspState.lastX = e.clientX; inspState.lastY = e.clientY;
+    } else if (detailPointers.size === 2) {
+      inspState.dragging = false;
+      const pts = [...detailPointers.values()];
+      detailPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      detailPinchStartZoom = inspState.zoom;
+    }
+  });
+  detailCanvas.addEventListener('pointermove', (e) => {
+    if (!detailPointers.has(e.pointerId)) return;
+    detailPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (detailPointers.size === 2 && detailPinchDist > 8) {
+      const pts = [...detailPointers.values()];
+      const d = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      inspState.zoom = Math.max(1, Math.min(6, Math.round(detailPinchStartZoom * (d / detailPinchDist) * 10) / 10));
+      document.getElementById('inspZoomSlider').value = String(inspState.zoom);
+      document.getElementById('inspZoomLabel').textContent = `${inspState.zoom.toFixed(1)}×`;
+      renderInspector();
+      return;
+    }
+    if (!inspState.dragging) return;
+    const im = getHdImage(inspState.key);
+    if (!im || !im.naturalWidth) return;
+    const rect = detailCanvas.getBoundingClientRect();
+    const scaleX = detailCanvas.width / rect.width;
+    const baseScale = Math.min(detailCanvas.width / im.naturalWidth, detailCanvas.height / im.naturalHeight) * 0.96;
+    const drawScale = baseScale * inspState.zoom;
+    const dx = (e.clientX - inspState.lastX) * scaleX;
+    const dy = (e.clientY - inspState.lastY) * scaleX;
+    inspState.lastX = e.clientX; inspState.lastY = e.clientY;
+    inspState.u = Math.max(0.02, Math.min(0.98, inspState.u - dx / (drawScale * im.naturalWidth)));
+    inspState.v = Math.max(0.02, Math.min(0.98, inspState.v - dy / (drawScale * im.naturalHeight)));
+    document.getElementById('inspSub').textContent = `${im.naturalWidth}×${im.naturalHeight} ${inspState.isMap ? '2K Map' : 'HD Master'} · Region (${Math.round(inspState.u*100)}%, ${Math.round(inspState.v*100)}%)`;
+    renderInspector();
+  });
+  function endDetailPtr(e) { detailPointers.delete(e.pointerId); if (detailPointers.size < 2) detailPinchDist = 0; if (detailPointers.size === 0) inspState.dragging = false; }
+  detailCanvas.addEventListener('pointerup', endDetailPtr);
+  detailCanvas.addEventListener('pointercancel', endDetailPtr);
+  detailCanvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const next = Math.max(1, Math.min(6, inspState.zoom + (e.deltaY < 0 ? 0.35 : -0.35)));
+    inspState.zoom = Math.round(next * 10) / 10;
+    document.getElementById('inspZoomSlider').value = String(inspState.zoom);
+    document.getElementById('inspZoomLabel').textContent = `${inspState.zoom.toFixed(1)}×`;
+    renderInspector();
+  }, { passive: false });
+
+  window.addEventListener('keydown', (e) => {
+    const code = e.code;
+    if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(code)) e.preventDefault();
+    ensureAudio();
+    if (!keys[code]) {
+      if (code === 'Escape') {
+        if (inspState.open) { closeArtInspector(); keys[code] = true; return; }
+        if (inspectMode) { toggleInspectMode(); keys[code] = true; return; }
+        closePathModal();
+      }
+      if (code === 'KeyZ' || code === 'KeyI') toggleInspectMode();
+      if (code === 'KeyT') toggleTouchControls();
+      if (code === 'Digit0') setLiveZoom(1);
+      if (inspState.open || inspectMode) { keys[code] = true; return; }
+      if (code === 'Space' || code === 'KeyW' || code === 'ArrowUp') jumpBuffer = JUMP_BUFFER;
+      if (code === 'KeyJ' || code === 'Enter') attackBuffer = 0.10;
+      if (code === 'ShiftLeft' || code === 'ShiftRight' || code === 'KeyK' || code === 'KeyX') dashBuffer = 0.12;
+      if (code === 'KeyH') toggleDebug();
+      if (code === 'KeyM') toggleMute();
+      if (code === 'KeyR') resetGame();
+      if (code === 'KeyB') warpToBoss();
+      if (code === 'KeyC') togglePathModal();
+    }
+    keys[code] = true;
+  });
+  window.addEventListener('keyup', (e) => {
+    keys[e.code] = false;
+    if ((e.code === 'Space' || e.code === 'KeyW' || e.code === 'ArrowUp') && hero.vy < -280) {
+      hero.vy *= 0.52; // Variable jump height
+    }
+  });
+  // ---- Multi-touch Canvas Aim + 2-Finger Pinch Zoom ----
+  const canvasPointers = new Map();
+  let canvasPinchDist = 0, canvasPinchStartZoom = 1, touchWasPinching = false;
+
+  canvas.addEventListener('pointermove', (e) => {
+    lastPointerType = e.pointerType || 'mouse';
+    updateMouseFromEvent(e);
+    if (canvasPointers.has(e.pointerId)) {
+      canvasPointers.set(e.pointerId, { x: mouseScreenX, y: mouseScreenY });
+      if (canvasPointers.size === 2 && canvasPinchDist > 8) {
+        const pts = [...canvasPointers.values()];
+        const d = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        const mx = 0.5 * (pts[0].x + pts[1].x), my = 0.5 * (pts[0].y + pts[1].y);
+        setLiveZoom(canvasPinchStartZoom * (d / canvasPinchDist), mx, my);
+        touchWasPinching = true;
+      }
+    }
+  });
+  canvas.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    updateMouseFromEvent(e);
+    openArtInspector(pickInspectTarget(mouseScreenX, mouseScreenY));
+  });
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    updateMouseFromEvent(e);
+    const delta = e.deltaY < 0 ? 0.35 : -0.35;
+    setLiveZoom(targetZoom + delta, mouseScreenX, mouseScreenY);
+  }, { passive: false });
+  canvas.addEventListener('pointerdown', (e) => {
+    lastPointerType = e.pointerType || 'mouse';
+    ensureAudio();
+    updateMouseFromEvent(e);
+    if (e.button === 2) return;
+    canvasPointers.set(e.pointerId, { x: mouseScreenX, y: mouseScreenY });
+    if (canvasPointers.size === 2) {
+      const pts = [...canvasPointers.values()];
+      canvasPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+      canvasPinchStartZoom = targetZoom;
+      touchWasPinching = true;
+      return;
+    }
+    if (pathModalOpen() || inspState.open) return;
+    if (inspectMode) {
+      if (e.pointerType !== 'touch') openArtInspector(pickInspectTarget(mouseScreenX, mouseScreenY));
+      return;
+    }
+    if (gameState === 'lose') { resetGame(); return; }
+    if (gameState === 'win') { openPathModal(true); return; }
+    if (e.pointerType !== 'touch') attackBuffer = 0.10;
+  });
+  function endCanvasPtr(e) {
+    const wasSingleTouch = e.pointerType === 'touch' && canvasPointers.size === 1 && !touchWasPinching;
+    canvasPointers.delete(e.pointerId);
+    if (canvasPointers.size < 2) canvasPinchDist = 0;
+    if (canvasPointers.size === 0) {
+      if (wasSingleTouch && !pathModalOpen() && !inspState.open && gameState === 'play') {
+        updateMouseFromEvent(e);
+        if (inspectMode) openArtInspector(pickInspectTarget(mouseScreenX, mouseScreenY));
+        else attackBuffer = 0.10; // Aimed cleanly during drag, fires on release (or tap)!
+      }
+      touchWasPinching = false;
+    }
+  }
+  canvas.addEventListener('pointerup', endCanvasPtr);
+  canvas.addEventListener('pointercancel', endCanvasPtr);
+
+  // ---- Responsive Multi-Touch Gamepad (works simultaneously: run + jump + attack!) ----
+  let touchEnabled = window.matchMedia && (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(hover: none)').matches);
+  function applyTouchUI() {
+    document.body.classList.toggle('touch-on', touchEnabled);
+    document.getElementById('btnTouch').classList.toggle('active', touchEnabled);
+    document.getElementById('btnTouch').textContent = touchEnabled ? '[T] Touch On' : '[T] Touch';
+  }
+  function toggleTouchControls() {
+    touchEnabled = !touchEnabled;
+    applyTouchUI();
+  }
+  document.getElementById('btnTouch').onclick = () => { ensureAudio(); toggleTouchControls(); };
+  window.addEventListener('touchstart', () => {
+    if (!touchEnabled) { touchEnabled = true; applyTouchUI(); }
+  }, { passive: true, once: true });
+
+  // Bind BOTH floating landscape deck & portrait tray cleanly!
+  document.querySelectorAll('[data-role="movepad"]').forEach(pad => {
+    const leftBtn = pad.querySelector('[data-role="left"]');
+    const rightBtn = pad.querySelector('[data-role="right"]');
+    let padPtrId = null;
+    function updateDirFromX(clientX) {
+      const r = pad.getBoundingClientRect();
+      const mid = r.left + r.width * 0.5;
+      const goL = clientX < mid;
+      keys.ArrowLeft = goL;
+      keys.ArrowRight = !goL;
+      leftBtn.classList.toggle('pressed', goL);
+      rightBtn.classList.toggle('pressed', !goL);
+    }
+    function releasePad() {
+      padPtrId = null;
+      keys.ArrowLeft = false; keys.ArrowRight = false;
+      leftBtn.classList.remove('pressed'); rightBtn.classList.remove('pressed');
+    }
+    pad.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); e.stopPropagation(); ensureAudio();
+      if (padPtrId !== null) return;
+      padPtrId = e.pointerId;
+      pad.setPointerCapture(e.pointerId);
+      updateDirFromX(e.clientX);
+    });
+    pad.addEventListener('pointermove', (e) => {
+      if (e.pointerId !== padPtrId) return;
+      e.preventDefault();
+      updateDirFromX(e.clientX);
+    });
+    pad.addEventListener('pointerup', (e) => { if (e.pointerId === padPtrId) releasePad(); });
+    pad.addEventListener('pointercancel', (e) => { if (e.pointerId === padPtrId) releasePad(); });
+  });
+
+  document.querySelectorAll('[data-role="jump"]').forEach(btn => {
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); e.stopPropagation(); ensureAudio();
+      btn.setPointerCapture(e.pointerId);
+      btn.classList.add('pressed');
+      jumpBuffer = JUMP_BUFFER;
+    });
+    const rel = () => {
+      btn.classList.remove('pressed');
+      if (hero && hero.vy < -280) hero.vy *= 0.52; // Variable jump height!
+    };
+    btn.addEventListener('pointerup', rel);
+    btn.addEventListener('pointercancel', rel);
+  });
+
+  document.querySelectorAll('[data-role="atk"]').forEach(btn => {
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); e.stopPropagation(); ensureAudio();
+      btn.setPointerCapture(e.pointerId);
+      btn.classList.add('pressed');
+      if (gameState === 'lose') { resetGame(); return; }
+      if (gameState === 'win') { openPathModal(true); return; }
+      attackBuffer = 0.10;
+    });
+    const rel = () => btn.classList.remove('pressed');
+    btn.addEventListener('pointerup', rel);
+    btn.addEventListener('pointercancel', rel);
+  });
+
+  document.querySelectorAll('[data-role="dash"]').forEach(btn => {
+    btn.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); e.stopPropagation(); ensureAudio();
+      btn.setPointerCapture(e.pointerId);
+      btn.classList.add('pressed');
+      dashBuffer = 0.12;
+    });
+    const rel = () => btn.classList.remove('pressed');
+    btn.addEventListener('pointerup', rel);
+    btn.addEventListener('pointercancel', rel);
+  });
+
+  function syncTouchHud() {
+    if (!touchEnabled || !hero) return;
+    const isAir = !hero.onGround;
+    const badge = hero.attackCooldownT > 0 ? `${hero.attackCooldownT.toFixed(1)}s`
+                : isAir ? 'AIR'
+                : heroClass === 'base' ? 'HIT'
+                : `${(hero.attackT >= 0 ? hero.activeCombo : hero.comboStep) + 1}/4`;
+    document.querySelectorAll('[data-role="atkbadge"]').forEach(el => { el.textContent = badge; });
+    document.querySelectorAll('[data-role="atk"]').forEach(el => { el.classList.toggle('cooling', hero.attackCooldownT > 0); });
+    document.querySelectorAll('[data-role="dash"]').forEach(el => { el.classList.toggle('cooling', hero.dashCd > 0); });
+    const ph = document.getElementById('portraitHint');
+    if (ph) {
+      ph.textContent = `${heroClass.toUpperCase()} · x=${Math.round(hero.x)}/${WORLD_W}` + (camZoom > 1.02 ? ` · ${camZoom.toFixed(1)}×` : ' · Drag canvas to aim · Pinch to zoom');
+    }
+  }
+  applyTouchUI();
+
+  function pathModalOpen() { return document.getElementById('pathModal').classList.contains('open'); }
+  function openPathModal(fromBossWin = false) {
+    document.getElementById('modalTitle').textContent = fromBossWin ? 'BOSS VANQUISHED — CHOOSE YOUR PATH' : 'SELECT ELVEN PATH';
+    document.getElementById('modalSub').textContent = fromBossWin
+      ? 'Reward unlocked! Pick Sword, Archer, or Magic to transform your Elf &amp; rematch with new powers.'
+      : (pathsUnlocked ? 'Switch between your unlocked evolved Elf outfits &amp; powers anytime.' : 'Preview all 3 evolved paths unlocked after defeating Thornhorn!');
+    document.querySelectorAll('.path-card').forEach(c => c.classList.toggle('selected', c.dataset.path === heroClass));
+    document.getElementById('pathModal').classList.add('open');
+  }
+  function closePathModal() { document.getElementById('pathModal').classList.remove('open'); }
+  function togglePathModal() { if (pathModalOpen()) closePathModal(); else openPathModal(false); }
+
+  function selectClass(cls, restartIfWon = true) {
+    heroClass = cls;
+    const info = CLASS_INFO[cls];
+    document.getElementById('btnClass').textContent = `[C] Class: ${info.label}`;
+    document.getElementById('btnClass').classList.toggle('active', cls !== 'base');
+    canvas.style.cursor = (cls === 'archer' || cls === 'magic') ? 'crosshair' : 'default';
+    hero.maxHp = info.maxHp;
+    hero.hp = info.maxHp;
+    hero.attackT = -1; hero.isAirAttack = false; hero.attackCooldownT = 0; hero.maxComboCooldown = 0;
+    hero.comboStep = 0; hero.activeCombo = 0; hero.comboResetT = 0;
+    hero.invulnT = Math.max(hero.invulnT, 0.8);
+    spawnParticles(hero.x, hero.y - 80, info.color, 36, 300, 190);
+    spawnParticles(hero.x, hero.y - 80, '#fff2b0', 18, 220, 150);
+    addText(hero.x, hero.y - 195, `EVOLVED: ${info.title.toUpperCase()}!`, info.color, 26);
+    shake(0.22, 8); sfx('win');
+    closePathModal();
+    if (gameState === 'win' && restartIfWon) {
+      resetGame(true); // Keep chosen class & unlocked state for New Game+ rematch!
+    }
+  }
+  document.getElementById('btnClass').onclick = () => { ensureAudio(); togglePathModal(); };
+  document.getElementById('btnModalClose').onclick = closePathModal;
+  document.querySelectorAll('.path-card').forEach(card => {
+    card.onclick = () => { ensureAudio(); selectClass(card.dataset.path, true); };
+  });
+
+  function toggleDebug() {
+    debugMode = !debugMode;
+    document.getElementById('btnHitbox').classList.toggle('active', debugMode);
+  }
+  function toggleMute() {
+    muted = !muted;
+    document.getElementById('btnMute').textContent = muted ? '[M] SFX Off' : '[M] SFX On';
+    document.getElementById('btnMute').classList.toggle('active', muted);
+  }
+  document.getElementById('btnHitbox').onclick = toggleDebug;
+  document.getElementById('btnMute').onclick = toggleMute;
+  document.getElementById('btnReset').onclick = () => { ensureAudio(); resetGame(); };
+  document.getElementById('btnBoss').onclick = () => { ensureAudio(); warpToBoss(); };
+
+  // ---- Platforms, Solid Ruin Blocks (for Corner Correction!), Healing Blooms & 6-Layer Parallax ----
+  const platforms = [
+    // Zone 1: Sunlit Outer Canopy (0 - 1700)
+    { x: 380,  y: 486, w: 190, h: 20 },
+    { x: 760,  y: 432, w: 175, h: 20 },
+    { x: 1120, y: 472, w: 220, h: 20 },
+    { x: 1440, y: 420, w: 185, h: 20 },
+    // Zone 2: High Bough Bridges (1700 - 3400)
+    { x: 1760, y: 410, w: 210, h: 20 }, // Thorn Archer perch
+    { x: 2130, y: 468, w: 185, h: 20 },
+    { x: 2490, y: 432, w: 180, h: 20 }, // Healing Bloom #1 ledge
+    { x: 2860, y: 400, w: 210, h: 20 },
+    { x: 3180, y: 464, w: 180, h: 20 },
+    // Zone 3: Sunken Temple Crossing (3400 - 5100)
+    { x: 3540, y: 466, w: 200, h: 20 },
+    { x: 3890, y: 404, w: 210, h: 20 }, // Thorn Archer perch #2
+    { x: 4260, y: 470, w: 185, h: 20 }, // Healing Bloom #2 ledge
+    { x: 4610, y: 420, w: 200, h: 20 },
+    { x: 4910, y: 462, w: 180, h: 20 },
+    // Zone 4: Whispering Roots Gauntlet (5100 - 6750)
+    { x: 5260, y: 418, w: 200, h: 20 }, // Thorn Archer perch #3
+    { x: 5620, y: 466, w: 190, h: 20 },
+    { x: 5980, y: 428, w: 190, h: 20 }, // Healing Bloom #3 ledge
+    { x: 6330, y: 454, w: 210, h: 20 },
+    // Zone 5: Corrupted Elven Shrine Boss Arena (6750 - 8400)
+    { x: 7070, y: 454, w: 185, h: 20 },
+    { x: 7490, y: 454, w: 185, h: 20 }
+  ];
+
+  // Solid stone ruin blocks — real floor/ceiling/wall collisions with Celeste-style Corner Correction!
+  const solidBlocks = [
+    { x: 615,  y: 344, w: 112, h: 36 }, // Zone 1 overhead lintel (head-bonk corner fix!)
+    { x: 985,  y: 540, w: 92,  h: 64 }, // Zone 1 stepping ruin block (side-lip corner fix!)
+    { x: 1985, y: 318, w: 120, h: 38 }, // Zone 2 mossy overhang arch
+    { x: 2705, y: 536, w: 96,  h: 68 }, // Zone 2 stone step
+    { x: 3755, y: 332, w: 108, h: 38 }, // Zone 3 overhead ruin beam
+    { x: 4095, y: 538, w: 94,  h: 66 }, // Zone 3 stone step
+    { x: 4815, y: 326, w: 110, h: 36 }, // Zone 3 high lintel
+    { x: 5495, y: 536, w: 92,  h: 68 }, // Zone 4 stone step
+    { x: 5830, y: 334, w: 116, h: 38 }, // Zone 4 mossy overhang
+    { x: 6535, y: 536, w: 88,  h: 68 }  // Pre-boss stone step
+  ];
+
+  let blooms = [];
+
+  // Deterministic 6-layer parallax scenery
+  const bgTrunks = [], bgCanopy = [], bgLanterns = [], fgFerns = [], spores = [];
+  for (let i = 0; i < 28; i++) {
+    bgTrunks.push({ x: i * 160 + ((i * 37) % 48), w: 42 + ((i * 19) % 48), h: 460 + ((i * 53) % 190), sway: i * 0.9 });
+  }
+  for (let i = 0; i < 28; i++) {
+    bgCanopy.push({ x: i * 180 + ((i * 61) % 60), w: 58 + ((i * 29) % 52), vineLen: 90 + ((i * 43) % 175), p: i * 1.1 });
+  }
+  for (let i = 0; i < 16; i++) {
+    bgLanterns.push({ x: i * 240 + ((i * 97) % 90), y: 180 + ((i * 59) % 210), r: 4 + (i % 3) * 1.5, p: i * 1.3 });
+  }
+  for (let i = 0; i < 22; i++) {
+    fgFerns.push({ x: i * 260 + ((i * 73) % 90), w: 110 + ((i * 31) % 85), h: 66 + ((i * 17) % 42), side: i % 2 });
+  }
+  for (let i = 0; i < 96; i++) {
+    spores.push({ x: (i * 211) % WORLD_W, y: 110 + ((i * 89) % (GROUND_Y - 130)), r: 1.5 + (i % 3) * 0.9, p: i * 0.7, spd: 8 + (i % 5) * 3 });
+  }
+
+  // ---- Entities & state ----
+  let hero, enemies, projectiles, fxList, shockwaves, beamFxList, particles, floatTexts;
+  let camX = 0, shakeT = 0, shakeMag = 0, hitstopT = 0, worldTime = 0, simTicks = 0;
+  let gameState = 'play'; // play | win | lose
+  let bossEngaged = false;
+
+  function makeEnemy(kind, x, y, patrolMin, patrolMax) {
+    const cfg = {
+      briar_slime:    { name: 'Briar Slime', hp: 2,  w: 68,  h: 62,  speed: 62,  tellS: 0.50, dmg: 1, cd: 1.5 },
+      bark_goblin:    { name: 'Bark Goblin', hp: 4,  w: 60,  h: 122, speed: 125, tellS: 0.50, dmg: 1, cd: 1.4 },
+      thorn_archer:   { name: 'Thorn Archer',hp: 3,  w: 58,  h: 138, speed: 0,   tellS: 0.58, dmg: 1, cd: 2.3 },
+      moss_golem:     { name: 'Moss Golem',  hp: 10, w: 118, h: 162, speed: 52,  tellS: 0.68, dmg: 1, cd: 2.5 },
+      thornhorn_boss: { name: 'THORNHORN, Warden of the Blighted Grove', hp: 42, w: 150, h: 280, speed: 78, tellS: 0.70, dmg: 1, cd: 1.9 }
+    }[kind];
+    return {
+      kind, ...cfg, maxHp: cfg.hp, x, y, homeX: x, vx: 0, vy: 0,
+      patrolMin, patrolMax, facing: -1, onGround: true,
+      state: 'idle', stateT: 0, cdT: 0.8 + (x % 3) * 0.2,
+      hitFlash: 0, alpha: 1, dead: false, attackType: 'slam', phase: 1,
+      bobP: (x * 0.03) % 6.28, sqX: 1, sqY: 1, hitApplied: false
+    };
+  }
+
+  function resetGame(keepClass = false) {
+    if (!keepClass) {
+      heroClass = 'base';
+      document.getElementById('btnClass').textContent = '[C] Class: BASE';
+      document.getElementById('btnClass').classList.remove('active');
+    }
+    canvas.style.cursor = (heroClass === 'archer' || heroClass === 'magic') ? 'crosshair' : 'default';
+    const cInfo = CLASS_INFO[heroClass];
+    closePathModal();
+    hero = {
+      x: 160, y: GROUND_Y, vx: 0, vy: 0, facing: 1,
+      w: 50, h: 148, onGround: true,
+      hp: cInfo.maxHp, maxHp: cInfo.maxHp, invulnT: 0, hurtT: 0,
+      coyoteT: 0, landT: 0,
+      dashT: 0, dashCd: 0,
+      attackT: -1, attackHitDone: false, isAirAttack: false,
+      attackCooldownT: 0, maxComboCooldown: 0,
+      comboStep: 0, activeCombo: 0, comboResetT: 0,
+      anim: 'idle', animMs: 0, runPhaseMs: 0,
+      comboFlash: 0
+    };
+    blooms = [
+      { x: 2580, y: 402, taken: false, p: 0.4 },
+      { x: 4350, y: 440, taken: false, p: 2.1 },
+      { x: 6075, y: 398, taken: false, p: 3.7 }
+    ];
+    enemies = [
+      // Zone 1: Sunlit Outer Canopy
+      makeEnemy('briar_slime', 520, GROUND_Y, 340, 740),
+      makeEnemy('briar_slime', 830, GROUND_Y, 660, 960),
+      makeEnemy('bark_goblin', 1220, GROUND_Y, 1090, 1480),
+      // Zone 2: High Bough Bridges
+      makeEnemy('bark_goblin', 1840, GROUND_Y, 1620, 2100),
+      makeEnemy('thorn_archer', 1865, 410, 1790, 1940),
+      makeEnemy('moss_golem', 2380, GROUND_Y, 2140, 2660),
+      makeEnemy('briar_slime', 2980, GROUND_Y, 2820, 3180),
+      // Zone 3: Sunken Temple Crossing
+      makeEnemy('bark_goblin', 3620, GROUND_Y, 3420, 3860),
+      makeEnemy('thorn_archer', 3995, 404, 3915, 4075),
+      makeEnemy('moss_golem', 4320, GROUND_Y, 4210, 4660),
+      makeEnemy('briar_slime', 4880, GROUND_Y, 4710, 5060),
+      // Zone 4: Whispering Roots Gauntlet
+      makeEnemy('thorn_archer', 5360, 418, 5285, 5435),
+      makeEnemy('bark_goblin', 5720, GROUND_Y, 5605, 5940),
+      makeEnemy('moss_golem', 6180, GROUND_Y, 5960, 6480),
+      makeEnemy('briar_slime', 6420, GROUND_Y, 6280, 6510),
+      // Zone 5: Corrupted Elven Shrine Boss Arena
+      makeEnemy('thornhorn_boss', BOSS_SPAWN_X, GROUND_Y, 6880, 7960)
+    ];
+    debugStats.cornerFixes = 0; debugStats.coyoteJumps = 0;
+    projectiles = [];
+    fxList = [];
+    shockwaves = [];
+    beamFxList = [];
+    particles = [];
+    floatTexts = [];
+    camX = 0; camZoom = 1; targetZoom = 1; shakeT = 0; hitstopT = 0; simTicks = 0;
+    document.getElementById('btnZoomReset').classList.remove('visible');
+    gameState = 'play'; bossEngaged = false;
+  }
+
+  function warpToBoss() {
+    if (!hero) resetGame();
+    hero.x = 6980; hero.y = GROUND_Y; hero.vx = 0; hero.vy = 0; hero.facing = 1;
+    hero.hp = hero.maxHp; hero.invulnT = 0.6;
+    camX = Math.max(BOSS_ZONE_X, Math.min(WORLD_W - VIEW_W, hero.x - VIEW_W * 0.34));
+    bossEngaged = true;
+    gameState = 'play';
+    const boss = enemies.find(e => e.kind === 'thornhorn_boss');
+    if (boss && boss.dead) {
+      const idx = enemies.indexOf(boss);
+      enemies[idx] = makeEnemy('thornhorn_boss', BOSS_SPAWN_X, GROUND_Y, 6880, 7960);
+    }
+    sfx('slam'); shake(0.25, 7);
+  }
+
+  function shake(dur, mag) { shakeT = Math.max(shakeT, dur); shakeMag = Math.max(shakeMag, mag); }
+
+  function spawnParticles(x, y, color, count, spd = 190, up = 120) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const v = (0.35 + Math.random() * 0.75) * spd;
+      particles.push({
+        x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - up * Math.random(),
+        r: 2.5 + Math.random() * 4, color, life: 0.25 + Math.random() * 0.35, maxLife: 0.6
+      });
+    }
+  }
+  function addText(x, y, txt, color = '#ffe590', size = 22) {
+    floatTexts.push({ x, y, txt, color, size, vy: -85, life: 0.72, maxLife: 0.72 });
+  }
+
+  function rectOverlap(ax, ay, aw, ah, bx, by, bw, bh) {
+    return ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
+  }
+
+  // ---- Simulation step (60 Hz fixed) ----
+  function stepSim(dt) {
+    simTicks++;
+    if (gameState !== 'play' || pathModalOpen() || inspState.open || inspectMode) return;
+    const cInfo = CLASS_INFO[heroClass];
+
+    // Input vectors
+    const moveL = keys.KeyA || keys.ArrowLeft;
+    const moveR = keys.KeyD || keys.ArrowRight;
+    const dir = (moveR ? 1 : 0) - (moveL ? 1 : 0);
+
+    // Timers
+    if (hero.invulnT > 0) hero.invulnT = Math.max(0, hero.invulnT - dt);
+    if (hero.hurtT > 0) hero.hurtT = Math.max(0, hero.hurtT - dt);
+    if (hero.dashCd > 0) hero.dashCd = Math.max(0, hero.dashCd - dt);
+    if (hero.landT > 0) hero.landT = Math.max(0, hero.landT - dt);
+    if (jumpBuffer > 0) jumpBuffer = Math.max(0, jumpBuffer - dt);
+    if (attackBuffer > 0) attackBuffer = Math.max(0, attackBuffer - dt);
+    if (dashBuffer > 0) dashBuffer = Math.max(0, dashBuffer - dt);
+    if (hero.attackCooldownT > 0) hero.attackCooldownT = Math.max(0, hero.attackCooldownT - dt);
+    if (hero.attackT < 0 && hero.attackCooldownT <= 0 && hero.comboResetT > 0) {
+      hero.comboResetT -= dt;
+      if (hero.comboResetT <= 0) hero.comboStep = 0;
+    }
+
+    // Coyote time (130ms grace window after leaving any ledge!)
+    if (hero.onGround) hero.coyoteT = COYOTE_TIME;
+    else hero.coyoteT = Math.max(0, hero.coyoteT - dt);
+
+    // Start dash
+    if (dashBuffer > 0 && hero.dashCd <= 0 && hero.hurtT <= 0 && hero.dashT <= 0) {
+      dashBuffer = 0;
+      hero.dashT = 0.16; hero.dashCd = 0.55;
+      hero.invulnT = Math.max(hero.invulnT, 0.18);
+      if (dir !== 0) hero.facing = dir;
+      hero.vx = hero.facing * 760; hero.vy = Math.min(hero.vy, 0);
+      spawnParticles(hero.x, hero.y - 40, '#8fe8a8', 9, 130, 40);
+      sfx('jump');
+    }
+
+    // Start attack (mid-jump uses dedicated aerial attack; grounded runs 4-auto combo with anti-spam delay!)
+    const canAttack = hero.hurtT <= 0 && hero.dashT <= 0 && hero.attackT < 0 && hero.attackCooldownT <= 0;
+    if (attackBuffer > 0 && canAttack) {
+      attackBuffer = 0;
+      if ((heroClass === 'archer' || heroClass === 'magic') && mouseActive) {
+        hero.facing = getMouseWorld().x >= hero.x ? 1 : -1;
+      } else if (dir !== 0) {
+        hero.facing = dir;
+      }
+      hero.isAirAttack = !hero.onGround;
+      hero.attackT = 0;
+      hero.attackHitDone = false;
+      hero.comboResetT = 0;
+      hero.anim = 'attack'; hero.animMs = 0;
+      if (hero.isAirAttack) {
+        // Crisp aerial hangtime when initiating mid-jump strike!
+        hero.vy = Math.min(hero.vy, 75);
+      } else {
+        hero.activeCombo = heroClass === 'base' ? 0 : hero.comboStep;
+        if (heroClass !== 'base') hero.comboStep = (hero.activeCombo + 1) % 4;
+        if (heroClass === 'archer' && hero.activeCombo === 3 && hero.onGround) {
+          hero.vy = -310; hero.onGround = false;
+        }
+      }
+    } else if (attackBuffer > 0 && hero.attackCooldownT > 0.12) {
+      attackBuffer = 0;
+    }
+
+    // Horizontal movement (dt-scaled exponential damping!)
+    const prevX = hero.x;
+    if (hero.dashT > 0) {
+      hero.dashT -= dt;
+      hero.vx = hero.facing * 760;
+      if (simTicks % 2 === 0) spawnParticles(hero.x - hero.facing * 20, hero.y - 75, 'rgba(130,230,165,0.75)', 1, 40, 10);
+    } else if (hero.hurtT > 0) {
+      hero.vx *= Math.pow(0.88, dt * 60);
+    } else if (hero.attackT >= 0 && !hero.isAirAttack && hero.attackT < 0.30 && hero.onGround) {
+      hero.vx *= Math.pow(0.78, dt * 60);
+    } else {
+      const targetVx = dir * cInfo.speed;
+      const accel = hero.onGround ? 3100 : 2100;
+      if (hero.vx < targetVx) hero.vx = Math.min(targetVx, hero.vx + accel * dt);
+      else if (hero.vx > targetVx) hero.vx = Math.max(targetVx, hero.vx - accel * dt);
+      if (dir !== 0 && hero.attackT < 0) hero.facing = dir;
+      else if ((heroClass === 'archer' || heroClass === 'magic') && mouseActive && hero.attackT < 0 && Math.abs(hero.vx) < 25) {
+        hero.facing = getMouseWorld().x >= hero.x ? 1 : -1;
+      }
+    }
+
+    // Jump (with Coyote Time & Jump Buffering!)
+    if (jumpBuffer > 0 && hero.coyoteT > 0 && hero.hurtT <= 0) {
+      if (!hero.onGround) {
+        debugStats.coyoteJumps++;
+        spawnParticles(hero.x, hero.y - 6, '#7bf0a4', 9, 130, 55);
+      } else {
+        spawnParticles(hero.x, hero.y - 4, '#a6cfa0', 6, 110, 40);
+      }
+      jumpBuffer = 0; hero.coyoteT = 0;
+      hero.vy = cInfo.jumpVy; hero.onGround = false; hero.landT = 0;
+      sfx('jump');
+    }
+
+    // Physics integration + Solid Block Collisions + Celeste-style Corner Correction!
+    const prevY = hero.y;
+    hero.x += hero.vx * dt;
+    hero.x = Math.max(36, Math.min(WORLD_W - 36, hero.x));
+
+    // Horizontal solid block check + SIDE-STEP LEDGE LIP corner correction!
+    for (const b of solidBlocks) {
+      if (hero.y > b.y && hero.y - HERO_HEAD_H < b.y + b.h &&
+          hero.x + HERO_HALF_W > b.x && hero.x - HERO_HALF_W < b.x + b.w) {
+        const lipDepth = hero.y - b.y;
+        if (lipDepth > 0 && lipDepth <= CORNER_PAD_Y && hero.vy >= -120) {
+          // Smoothly pop toe up onto the top edge of the ruin block!
+          hero.y = b.y; hero.vy = 0; hero.onGround = true;
+          debugStats.cornerFixes++;
+          spawnParticles(hero.x, hero.y - 2, '#9be8f2', 6, 95, 50);
+          continue;
+        }
+        if (prevX <= b.x - HERO_HALF_W + 4) hero.x = b.x - HERO_HALF_W;
+        else if (prevX >= b.x + b.w + HERO_HALF_W - 4) hero.x = b.x + b.w + HERO_HALF_W;
+        hero.vx = 0;
+      }
+    }
+    const movedX = Math.abs(hero.x - prevX);
+
+    // Lighter gravity during mid-air attack hangtime!
+    const gravScale = (hero.attackT >= 0 && hero.isAirAttack && hero.attackT < 0.24) ? 0.35 : 1.0;
+    if (hero.dashT <= 0) hero.vy += GRAVITY * gravScale * dt;
+    hero.vy = Math.min(hero.vy, 1100);
+    hero.y += hero.vy * dt;
+
+    // Platform, Solid Block & Ground collisions + UPWARD HEAD-BONK corner correction!
+    const wasOnGround = hero.onGround;
+    hero.onGround = false;
+    if (hero.vy < 0) {
+      for (const b of solidBlocks) {
+        if (hero.x + HERO_HALF_W > b.x && hero.x - HERO_HALF_W < b.x + b.w &&
+            prevY - HERO_HEAD_H >= b.y + b.h - 10 && hero.y - HERO_HEAD_H <= b.y + b.h) {
+          const leftClip = (hero.x + HERO_HALF_W) - b.x;
+          const rightClip = (b.x + b.w) - (hero.x - HERO_HALF_W);
+          if (leftClip > 0 && leftClip <= CORNER_PAD_X) {
+            // Nudge cleanly LEFT past corner and preserve upward jump momentum!
+            hero.x = b.x - HERO_HALF_W - 0.5;
+            debugStats.cornerFixes++;
+            spawnParticles(b.x, b.y + b.h, '#ffe07c', 7, 110, 60);
+          } else if (rightClip > 0 && rightClip <= CORNER_PAD_X) {
+            // Nudge cleanly RIGHT past corner and preserve upward jump momentum!
+            hero.x = b.x + b.w + HERO_HALF_W + 0.5;
+            debugStats.cornerFixes++;
+            spawnParticles(b.x + b.w, b.y + b.h, '#ffe07c', 7, 110, 60);
+          } else {
+            hero.y = b.y + b.h + HERO_HEAD_H;
+            hero.vy = 0;
+          }
+          break;
+        }
+      }
+    }
+    if (hero.vy >= 0) {
+      for (const b of solidBlocks) {
+        if (hero.x + HERO_HALF_W > b.x && hero.x - HERO_HALF_W < b.x + b.w && prevY <= b.y + 10 && hero.y >= b.y) {
+          hero.y = b.y; hero.vy = 0; hero.onGround = true; break;
+        }
+      }
+      if (!hero.onGround) {
+        for (const p of platforms) {
+          if (hero.x + 22 > p.x && hero.x - 22 < p.x + p.w && prevY <= p.y + 8 && hero.y >= p.y) {
+            hero.y = p.y; hero.vy = 0; hero.onGround = true; break;
+          }
+        }
+      }
+      if (!hero.onGround && hero.y >= GROUND_Y) {
+        hero.y = GROUND_Y; hero.vy = 0; hero.onGround = true;
+      }
+    }
+    if (hero.onGround && !wasOnGround && prevY < hero.y + 20) {
+      hero.landT = 0.14;
+      spawnParticles(hero.x, hero.y - 2, '#9bc996', 5, 85, 25);
+    }
+
+    // Healing Blooms along the longer map (+2 HP once each)
+    for (const bl of blooms) {
+      if (bl.taken) continue;
+      if (Math.hypot(hero.x - bl.x, (hero.y - 68) - bl.y) < 58 && hero.hp < hero.maxHp) {
+        bl.taken = true;
+        hero.hp = Math.min(hero.maxHp, hero.hp + 2);
+        spawnParticles(bl.x, bl.y, '#7bf0a4', 20, 210, 140);
+        addText(bl.x, bl.y - 40, '+2 HP!', '#9ef2b8', 22);
+        sfx('win');
+      }
+    }
+
+    // Hero animation clock: dedicated Mid-Jump Aerial Attack OR grounded 4-Auto Combo!
+    if (hero.attackT >= 0) {
+      const prevA = hero.attackT;
+      hero.attackT += dt;
+      hero.anim = 'attack';
+      hero.animMs = hero.attackT * 1000;
+      const aDef = hero.isAirAttack ? AIR_DEFS[heroClass] : null;
+      const cDef = (!hero.isAirAttack && heroClass !== 'base') ? COMBO_DEFS[heroClass][hero.activeCombo] : null;
+      const hitAt = aDef ? aDef.hitAt : (cDef ? cDef.hitAt : 0.233);
+      const endAt = aDef ? aDef.dur   : (cDef ? cDef.dur   : 0.56);
+      if (!hero.attackHitDone && prevA < hitAt && hero.attackT >= hitAt) {
+        hero.attackHitDone = true;
+        if (hero.isAirAttack) {
+          if (heroClass === 'archer') {
+            const aim = getAimData(0);
+            hero.facing = aim.aimFacing;
+            sfx('arrow');
+            // Subtle mid-air recoil kick opposite shot angle!
+            hero.vx -= Math.cos(aim.ang) * 135;
+            hero.vy = Math.max(-440, hero.vy - Math.sin(aim.ang) * 120 - 50);
+            projectiles.push({
+              kind: 'hero_arrow', style: 'snipe', fromHero: true, dmg: aDef.dmg, pierce: 3, hitIds: new Set(),
+              x: aim.ox, y: aim.oy, startX: aim.ox, startY: aim.oy, maxRange: aDef.range,
+              vx: Math.cos(aim.ang) * aDef.speed, vy: Math.sin(aim.ang) * aDef.speed,
+              w: 38, h: 16, gravity: 0, life: 1.5
+            });
+            spawnParticles(aim.ox, aim.oy, '#9ef28d', 8, 130, 30);
+          } else if (heroClass === 'magic') {
+            const aim = getAimData(0);
+            hero.facing = aim.aimFacing;
+            sfx('jump');
+            hero.vy = Math.min(hero.vy, -85); // Levitation pop!
+            projectiles.push({
+              kind: 'hero_orb', fromHero: true, dmg: aDef.dmg, splash: aDef.splash, hitIds: new Set(),
+              x: aim.ox, y: aim.oy, startX: aim.ox, startY: aim.oy, targetDist: Math.min(aim.rawDist, aDef.range),
+              targetX: aim.ox + Math.cos(aim.ang) * Math.min(aim.rawDist, aDef.range),
+              targetY: aim.oy + Math.sin(aim.ang) * Math.min(aim.rawDist, aDef.range),
+              maxRange: aDef.range, vx: Math.cos(aim.ang) * 690, vy: Math.sin(aim.ang) * 690,
+              w: 34, h: 34, gravity: 0, life: 1.8
+            });
+            spawnParticles(aim.ox, aim.oy, '#ffd86b', 11, 150, 45);
+          } else {
+            // Base or Sword fixed-forward mid-air crescent cleave (+ pogo bounce on hit!)
+            sfx('slash');
+            fxList.push({
+              x: hero.x + hero.facing * (aDef.range * 0.56), y: hero.y - 88,
+              facing: hero.facing, scale: aDef.fxScale, rot: 0.25, style: 'cleave', reach: aDef.range, ms: 0
+            });
+            const hx = hero.facing > 0 ? hero.x + 4 : hero.x - aDef.range - 4;
+            const hy = hero.y - 165;
+            let hitAny = false;
+            for (const e of enemies) {
+              if (e.dead) continue;
+              if (rectOverlap(hx, hy, aDef.range, aDef.hh, e.x - e.w / 2, e.y - e.h, e.w, e.h)) {
+                hitAny = true;
+                damageEnemy(e, aDef.dmg, hero.facing);
+              }
+            }
+            if (hitAny) {
+              if (heroClass === 'sword' && hero.vy > -120) hero.vy = -420; // Crisp aerial pogo hop!
+              hitstopT = 3 * STEP_DT; shake(0.15, 7);
+            }
+          }
+        } else if (heroClass === 'archer') {
+          const aim = getAimData(hero.activeCombo);
+          hero.facing = aim.aimFacing;
+          const baseAng = aim.ang;
+          if (cDef.style === 'twin') {
+            sfx('arrow');
+            for (const off of [-cDef.spread * 0.5, cDef.spread * 0.5]) {
+              const a = baseAng + off;
+              projectiles.push({
+                kind: 'hero_arrow', style: 'twin', fromHero: true, dmg: cDef.dmg, pierce: 2, hitIds: new Set(),
+                x: aim.ox, y: aim.oy, startX: aim.ox, startY: aim.oy, maxRange: aim.maxRange,
+                vx: Math.cos(a) * cDef.speed, vy: Math.sin(a) * cDef.speed,
+                w: 36, h: 16, gravity: 0, life: 1.5
+              });
+            }
+            spawnParticles(aim.ox, aim.oy, '#9ef28d', 8, 130, 30);
+          } else {
+            sfx(cDef.style === 'gale' ? 'slam' : 'arrow');
+            if (cDef.style === 'gale') { hero.vx = -hero.facing * 180; shake(0.14, 5); }
+            projectiles.push({
+              kind: 'hero_arrow', style: cDef.style, fromHero: true, dmg: cDef.dmg,
+              pierce: cDef.style === 'snipe' ? 4 : (cDef.style === 'gale' ? 3 : 2),
+              splash: cDef.splash || 0, hitIds: new Set(),
+              x: aim.ox, y: aim.oy, startX: aim.ox, startY: aim.oy, maxRange: aim.maxRange,
+              vx: Math.cos(baseAng) * cDef.speed, vy: Math.sin(baseAng) * cDef.speed,
+              w: cDef.style === 'gale' ? 44 : 36, h: 18, gravity: 0, life: 1.6
+            });
+            spawnParticles(aim.ox, aim.oy, cDef.style === 'gale' ? '#ffe07c' : '#9ef28d', cDef.style === 'gale' ? 14 : 7, 150, 35);
+          }
+        } else if (heroClass === 'magic') {
+          const aim = getAimData(hero.activeCombo);
+          hero.facing = aim.aimFacing;
+          if (cDef.style === 'orb') {
+            sfx('jump');
+            projectiles.push({
+              kind: 'hero_orb', fromHero: true, dmg: cDef.dmg, splash: aim.splash, hitIds: new Set(),
+              x: aim.ox, y: aim.oy, startX: aim.ox, startY: aim.oy, targetDist: aim.clampedDist,
+              targetX: aim.tx, targetY: aim.ty, maxRange: aim.maxRange,
+              vx: Math.cos(aim.ang) * 660, vy: Math.sin(aim.ang) * 660,
+              w: 34, h: 34, gravity: 0, life: 1.8
+            });
+            spawnParticles(aim.ox, aim.oy, '#ffd86b', 10, 145, 45);
+          } else if (cDef.style === 'twin_orb') {
+            sfx('arrow');
+            for (const off of [-0.14, 0.14]) {
+              const a = aim.ang + off;
+              projectiles.push({
+                kind: 'hero_orb', mini: true, fromHero: true, dmg: cDef.dmg, splash: aim.splash, hitIds: new Set(),
+                x: aim.ox, y: aim.oy, startX: aim.ox, startY: aim.oy, targetDist: aim.clampedDist,
+                targetX: aim.tx, targetY: aim.ty, maxRange: aim.maxRange,
+                vx: Math.cos(a) * 760, vy: Math.sin(a) * 760,
+                w: 24, h: 24, gravity: 0, life: 1.5
+              });
+            }
+            spawnParticles(aim.ox, aim.oy, '#7bf0a4', 12, 160, 45);
+          } else if (cDef.style === 'sky_pillar') {
+            sfx('slam'); shake(0.24, 9);
+            beamFxList.push({ x: aim.tx, y: aim.ty, w: aim.splash * 1.15, life: 0.44, maxLife: 0.44, color: '#ffe47c', accent: '#7bf0a4' });
+            shockwaves.push({ x: aim.tx, y: aim.ty, maxR: aim.splash, life: 0.38, maxLife: 0.38, color: '#ffe47c', accent: '#7bf0a4' });
+            spawnParticles(aim.tx, aim.ty, '#ffe47c', 22, 240, 220);
+            spawnParticles(aim.tx, aim.ty, '#7bf0a4', 14, 200, 160);
+            detonateAt(aim.tx, aim.ty, aim.splash, cDef.dmg, hero.facing);
+          } else if (cDef.style === 'cataclysm') {
+            sfx('slam'); shake(0.36, 12); hitstopT = 3 * STEP_DT;
+            beamFxList.push({ x: aim.tx, y: aim.ty, w: aim.splash * 0.9, life: 0.38, maxLife: 0.38, color: '#fff2b0', accent: '#ffd25a' });
+            shockwaves.push({ x: aim.tx, y: aim.ty, maxR: aim.splash, life: 0.50, maxLife: 0.50, color: '#ffd25a', accent: '#7bf0a4' });
+            shockwaves.push({ x: aim.tx, y: aim.ty, maxR: aim.splash * 0.65, life: 0.34, maxLife: 0.34, color: '#fff7cc', accent: '#ffb33e' });
+            spawnParticles(aim.tx, aim.ty, '#ffd25a', 32, 320, 220);
+            spawnParticles(aim.tx, aim.ty, '#7bf0a4', 18, 250, 150);
+            addText(aim.tx, aim.ty - 64, 'CATACLYSM!', '#ffe07c', 22);
+            detonateAt(aim.tx, aim.ty, aim.splash, cDef.dmg, hero.facing);
+          }
+        } else {
+          // Base unarmed OR Sword Bladewarden 4-auto melee chain (ALL strictly forward in hero.facing!)
+          const dmg = cDef ? cDef.dmg : cInfo.dmg;
+          const hw = cDef ? cDef.range : cInfo.reach;
+          const hh = cDef ? cDef.hh : 128;
+          const fxStyle = cDef ? cDef.fx : 'cleave';
+          sfx(fxStyle === 'slam' ? 'slam' : 'slash');
+          if (cDef) hero.vx = hero.facing * cDef.lunge;
+          fxList.push({
+            x: hero.x + hero.facing * (hw * 0.56),
+            y: hero.y - (fxStyle === 'uppercut' ? 128 : fxStyle === 'thrust' ? 104 : fxStyle === 'slam' ? 92 : 102),
+            facing: hero.facing,
+            scale: cDef ? cDef.fxScale : cInfo.fxScale,
+            rot: fxStyle === 'uppercut' ? -0.68 : fxStyle === 'slam' ? 0.48 : 0,
+            style: fxStyle,
+            reach: hw,
+            ms: 0
+          });
+          if (fxStyle === 'slam') {
+            shockwaves.push({ x: hero.x + hero.facing * 135, y: hero.y - 12, maxR: 135, life: 0.34, maxLife: 0.34, color: '#8de8f2', accent: '#ffe07c' });
+            spawnParticles(hero.x + hero.facing * 135, hero.y - 8, '#9be8f2', 18, 240, 150);
+          } else if (fxStyle === 'thrust') {
+            spawnParticles(hero.x + hero.facing * 185, hero.y - 102, '#c8f8ff', 10, 190, 40);
+          }
+          const hx = hero.facing > 0 ? hero.x + 8 : hero.x - hw - 8;
+          const hy = hero.y - (fxStyle === 'uppercut' ? 205 : fxStyle === 'thrust' ? 148 : 185);
+          let hitAny = false;
+          for (const e of enemies) {
+            if (e.dead) continue;
+            if (rectOverlap(hx, hy, hw, hh, e.x - e.w / 2, e.y - e.h, e.w, e.h)) {
+              hitAny = true;
+              damageEnemy(e, dmg, hero.facing);
+            }
+          }
+          if (hitAny) {
+            hitstopT = (fxStyle === 'slam' ? 5 : fxStyle === 'thrust' ? 4 : 3) * STEP_DT;
+            shake(fxStyle === 'slam' ? 0.28 : 0.16, fxStyle === 'slam' ? 11 : fxStyle === 'thrust' ? 8 : 6);
+          }
+        }
+      }
+      if (hero.attackT >= endAt) {
+        const wasAir = hero.isAirAttack;
+        hero.attackT = -1; hero.isAirAttack = false; hero.animMs = 0;
+        const postCd = wasAir ? aDef.cd : (cDef ? cDef.cd : 0.18);
+        hero.attackCooldownT = postCd;
+        hero.maxComboCooldown = postCd;
+        if (!wasAir) hero.comboResetT = (heroClass !== 'base' && hero.activeCombo < 3) ? 0.95 : 0;
+      }
+    } else if (hero.hurtT > 0) {
+      hero.anim = 'hurt';
+      hero.animMs += dt * 1000;
+    } else if (!hero.onGround) {
+      hero.anim = 'jump';
+      // Drive pose directly from vertical velocity (rise/apex/fall)!
+      if (hero.vy < -170) hero.animMs = 0;       // frame 0 rise
+      else if (hero.vy < 170) hero.animMs = 150; // frame 1 apex tuck
+      else hero.animMs = 290;                    // frame 2 fall
+    } else if (hero.landT > 0 && movedX < 1.5) {
+      hero.anim = 'jump'; hero.animMs = 450;     // frame 3 land squash
+    } else if (movedX > 0.6) {
+      hero.anim = 'ninja_run';
+      // Distance-driven gait! Evolved 4-frame weapon run strips stride slightly longer for crisp cadence
+      const cyclePx = heroClass === 'base' ? 220 : 285;
+      const cycleMs = heroClass === 'base' ? 267 : 400;
+      hero.runPhaseMs = (hero.runPhaseMs + (movedX / cyclePx) * cycleMs) % cycleMs;
+      hero.animMs = hero.runPhaseMs;
+    } else {
+      hero.anim = 'idle';
+      hero.animMs = (hero.animMs + dt * 1000) % 733;
+    }
+
+    // Engage boss arena
+    if (hero.x > BOSS_ZONE_X + 80) bossEngaged = true;
+
+    // Update enemies
+    for (const e of enemies) {
+      if (e.dead) {
+        e.alpha = Math.max(0, e.alpha - dt * 2.5);
+        continue;
+      }
+      if (e.hitFlash > 0) e.hitFlash = Math.max(0, e.hitFlash - dt);
+      e.bobP += dt * (e.kind === 'briar_slime' ? 4.2 : 2.6);
+      const sqK = 1 - Math.exp(-12 * dt);
+      e.sqX += (1 - e.sqX) * sqK;
+      e.sqY += (1 - e.sqY) * sqK;
+
+      const dx = hero.x - e.x;
+      const dist = Math.abs(dx);
+      e.cdT = Math.max(0, e.cdT - dt);
+      e.stateT += dt;
+
+      if (e.kind === 'thornhorn_boss') {
+        e.phase = e.hp <= e.maxHp * 0.5 ? 2 : 1;
+        if (!bossEngaged) continue;
+        stepBoss(e, dx, dist, dt);
+      } else if (e.kind === 'briar_slime') {
+        stepSlime(e, dx, dist, dt);
+      } else if (e.kind === 'bark_goblin') {
+        stepGoblin(e, dx, dist, dt);
+      } else if (e.kind === 'thorn_archer') {
+        stepArcher(e, dx, dist, dt);
+      } else if (e.kind === 'moss_golem') {
+        stepGolem(e, dx, dist, dt);
+      }
+
+      // Gravity for grounded enemies
+      if (!e.onGround) {
+        e.vy += GRAVITY * dt;
+        e.y += e.vy * dt;
+        if (e.y >= GROUND_Y) {
+          e.y = GROUND_Y; e.vy = 0; e.onGround = true;
+          e.sqX = 1.24; e.sqY = 0.78;
+        }
+      }
+      e.x += e.vx * dt;
+      e.x = Math.max(e.patrolMin - 80, Math.min(e.patrolMax + 80, e.x));
+      if (e.state === 'idle' || e.state === 'patrol') e.vx *= Math.pow(0.85, dt * 60);
+
+      // Body contact damage (when not dashed/invuln)
+      if (hero.invulnT <= 0 && hero.hurtT <= 0 && e.state !== 'stagger') {
+        if (rectOverlap(hero.x - 20, hero.y - 122, 40, 118, e.x - e.w * 0.42, e.y - e.h * 0.88, e.w * 0.84, e.h * 0.84)) {
+          hurtHero(1, dx >= 0 ? 1 : -1);
+        }
+      }
+    }
+
+    // Update projectiles & ground shockwaves
+    for (let i = projectiles.length - 1; i >= 0; i--) {
+      const p = projectiles[i];
+      p.life -= dt;
+      p.x += p.vx * dt;
+      if (p.gravity) p.vy += p.gravity * dt;
+      p.y += p.vy * dt;
+      if (p.kind === 'seed' && p.y >= GROUND_Y - 12) {
+        p.y = GROUND_Y - 12; p.life = 0;
+        spawnParticles(p.x, GROUND_Y - 8, '#f0a630', 7, 130, 110);
+      }
+      if (p.life <= 0) { projectiles.splice(i, 1); continue; }
+      if (p.fromHero) {
+        if (p.kind === 'hero_orb' && simTicks % 2 === 0) {
+          spawnParticles(p.x, p.y, '#ffd86b', 1, 60, 20);
+        }
+        // Expire arrow cleanly at exact max range
+        if (p.kind === 'hero_arrow' && Math.hypot(p.x - p.startX, p.y - p.startY) >= p.maxRange) {
+          spawnParticles(p.x, p.y, '#9ef28d', 4, 80, 20);
+          projectiles.splice(i, 1);
+          continue;
+        }
+        // Detonate Magic orb on reaching targeted location even without direct hit!
+        if (p.kind === 'hero_orb' && Math.hypot(p.x - p.startX, p.y - p.startY) >= p.targetDist) {
+          p.x = p.targetX; p.y = p.targetY;
+          detonateOrb(p);
+          projectiles.splice(i, 1);
+          continue;
+        }
+        for (const e of enemies) {
+          if (e.dead || p.hitIds.has(e)) continue;
+          if (rectOverlap(p.x - p.w / 2, p.y - p.h / 2, p.w, p.h, e.x - e.w / 2, e.y - e.h, e.w, e.h)) {
+            p.hitIds.add(e);
+            if (p.kind === 'hero_orb') {
+              detonateOrb(p);
+              projectiles.splice(i, 1);
+              break;
+            } else {
+              damageEnemy(e, p.dmg, p.vx >= 0 ? 1 : -1);
+              if (p.style === 'gale' && !p.burstDone) {
+                p.burstDone = true;
+                shockwaves.push({ x: p.x, y: p.y, maxR: p.splash, life: 0.30, maxLife: 0.30, color: '#ffe07c', accent: '#9ef28d' });
+                spawnParticles(p.x, p.y, '#ffe07c', 14, 210, 120);
+                sfx('slam'); shake(0.14, 6);
+                detonateAt(p.x, p.y, p.splash, 2, p.vx >= 0 ? 1 : -1, e);
+              }
+              if (--p.pierce <= 0) {
+                projectiles.splice(i, 1);
+                break;
+              }
+            }
+          }
+        }
+        continue;
+      }
+      if (hero.invulnT <= 0 && rectOverlap(hero.x - 18, hero.y - 126, 36, 120, p.x - p.w / 2, p.y - p.h / 2, p.w, p.h)) {
+        hurtHero(1, p.vx >= 0 ? 1 : -1);
+        projectiles.splice(i, 1);
+      }
+    }
+
+    // Update slash FX clip (exported timings 33,34,50,66 = 183ms), AoE rings & sky beams
+    for (let i = fxList.length - 1; i >= 0; i--) {
+      fxList[i].ms += dt * 1000;
+      if (fxList[i].ms >= 183) fxList.splice(i, 1);
+    }
+    for (let i = shockwaves.length - 1; i >= 0; i--) {
+      shockwaves[i].life -= dt;
+      if (shockwaves[i].life <= 0) shockwaves.splice(i, 1);
+    }
+    for (let i = beamFxList.length - 1; i >= 0; i--) {
+      beamFxList[i].life -= dt;
+      if (beamFxList[i].life <= 0) beamFxList.splice(i, 1);
+    }
+
+    // Particles & floating text
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const pt = particles[i];
+      pt.life -= dt; pt.vy += 420 * dt; pt.x += pt.vx * dt; pt.y += pt.vy * dt;
+      if (pt.life <= 0) particles.splice(i, 1);
+    }
+    for (let i = floatTexts.length - 1; i >= 0; i--) {
+      const ft = floatTexts[i];
+      ft.life -= dt; ft.y += ft.vy * dt; ft.vy *= Math.pow(0.92, dt * 60);
+      if (ft.life <= 0) floatTexts.splice(i, 1);
+    }
+
+    // Immediate responsive camera pan (small deadzone so the map & parallax move right from your first step!)
+    const lead = hero.facing * 90;
+    const targetCam = bossEngaged
+      ? Math.max(BOSS_ZONE_X, Math.min(WORLD_W - VIEW_W, hero.x - VIEW_W * 0.32))
+      : Math.max(0, Math.min(WORLD_W - VIEW_W, hero.x + lead - VIEW_W * 0.24));
+    camX += (targetCam - camX) * (1 - Math.exp(-8.0 * dt));
+
+    // Trigger sleek Zone Title Banner when crossing into a new biome!
+    const zNow = getActiveBiomeIdx(hero.x);
+    if (zNow !== lastZoneIdx) {
+      lastZoneIdx = zNow;
+      zoneBannerTxt = BIOME_LIST[zNow].name.toUpperCase();
+      zoneBannerT = 2.8;
+    }
+    if (zoneBannerT > 0) zoneBannerT = Math.max(0, zoneBannerT - dt);
+  }
+
+  function stepSlime(e, dx, dist, dt) {
+    if (e.state === 'idle') {
+      if (dist < 380 && e.cdT <= 0) {
+        e.facing = dx < 0 ? -1 : 1;
+        e.state = 'tell'; e.stateT = 0; e.vx = 0;
+      } else {
+        e.vx = e.facing * e.speed;
+        if (e.x <= e.patrolMin) e.facing = 1;
+        if (e.x >= e.patrolMax) e.facing = -1;
+      }
+    } else if (e.state === 'tell') {
+      e.sqX = 1.28; e.sqY = 0.72;
+      if (e.stateT >= e.tellS) {
+        e.state = 'lunge'; e.stateT = 0; e.onGround = false;
+        e.vy = -440; e.vx = e.facing * 290;
+        e.sqX = 0.78; e.sqY = 1.26;
+      }
+    } else if (e.state === 'lunge') {
+      if (e.onGround) { e.state = 'recover'; e.stateT = 0; e.vx = 0; }
+    } else if (e.state === 'recover') {
+      if (e.stateT >= 0.22) { e.state = 'idle'; e.stateT = 0; e.cdT = e.cd; }
+    }
+  }
+
+  function stepGoblin(e, dx, dist, dt) {
+    if (e.state === 'idle') {
+      e.facing = dx < 0 ? -1 : 1;
+      if (dist < 210 && e.cdT <= 0) {
+        e.state = 'tell'; e.stateT = 0; e.vx = 0;
+      } else if (dist < 460) {
+        e.vx = e.facing * e.speed;
+      } else {
+        e.vx = e.facing * 50;
+        if (e.x <= e.patrolMin) e.facing = 1;
+        if (e.x >= e.patrolMax) e.facing = -1;
+      }
+    } else if (e.state === 'tell') {
+      e.sqX = 1.14; e.sqY = 0.88;
+      if (e.stateT >= e.tellS) {
+        e.state = 'attack'; e.stateT = 0; e.vx = e.facing * 420;
+        e.sqX = 1.22; e.sqY = 0.85; sfx('slash');
+      }
+    } else if (e.state === 'attack') {
+      e.vx *= 0.90;
+      if (e.stateT >= 0.42) { e.state = 'idle'; e.stateT = 0; e.cdT = e.cd; }
+    }
+  }
+
+  function stepArcher(e, dx, dist, dt) {
+    e.facing = dx < 0 ? -1 : 1;
+    if (e.state === 'idle') {
+      if (dist < 760 && e.cdT <= 0) {
+        e.state = 'tell'; e.stateT = 0; e.sqX = 0.94; e.sqY = 1.04;
+      }
+    } else if (e.state === 'tell') {
+      if (e.stateT >= e.tellS) {
+        e.state = 'recover'; e.stateT = 0;
+        const speed = 520;
+        const ang = Math.atan2((hero.y - 95) - (e.y - 100), dx);
+        projectiles.push({
+          kind: 'arrow', x: e.x + e.facing * 38, y: e.y - 100,
+          vx: Math.cos(ang) * speed, vy: Math.sin(ang) * speed,
+          w: 36, h: 10, gravity: 0, life: 2.2
+        });
+        sfx('arrow');
+      }
+    } else if (e.state === 'recover') {
+      if (e.stateT >= 0.35) { e.state = 'idle'; e.stateT = 0; e.cdT = e.cd; }
+    }
+  }
+
+  function stepGolem(e, dx, dist, dt) {
+    if (e.state === 'idle') {
+      e.facing = dx < 0 ? -1 : 1;
+      if (dist < 280 && e.cdT <= 0) {
+        e.state = 'tell'; e.stateT = 0; e.vx = 0;
+      } else if (dist < 560) {
+        e.vx = e.facing * e.speed;
+      }
+    } else if (e.state === 'tell') {
+      e.sqX = 0.92; e.sqY = 1.12;
+      if (e.stateT >= e.tellS) {
+        e.state = 'slam'; e.stateT = 0; e.sqX = 1.24; e.sqY = 0.80;
+        shake(0.22, 7); sfx('slam');
+        spawnParticles(e.x + e.facing * 60, GROUND_Y - 6, '#e5aa46', 12, 220, 140);
+        projectiles.push({
+          kind: 'wave', x: e.x + e.facing * 50, y: GROUND_Y - 24,
+          vx: e.facing * 370, vy: 0, w: 54, h: 38, gravity: 0, life: 1.5
+        });
+      }
+    } else if (e.state === 'slam') {
+      if (e.stateT >= 0.65) { e.state = 'idle'; e.stateT = 0; e.cdT = e.cd; }
+    }
+  }
+
+  function stepBoss(e, dx, dist, dt) {
+    const cdScale = e.phase === 2 ? 0.78 : 1.0;
+    if (e.state === 'idle') {
+      e.facing = dx < 0 ? -1 : 1;
+      if (e.cdT <= 0) {
+        const pick = (simTicks % 3);
+        e.attackType = dist > 480 ? 'charge' : (pick === 0 ? 'slam' : pick === 1 ? 'charge' : 'volley');
+        e.state = 'tell'; e.stateT = 0; e.vx = 0; e.hitApplied = false;
+      } else if (dist > 220) {
+        e.vx = e.facing * e.speed * (e.phase === 2 ? 1.25 : 1);
+      }
+    } else if (e.state === 'tell') {
+      if (e.attackType === 'slam') { e.sqX = 0.92; e.sqY = 1.12; }
+      else if (e.attackType === 'charge') { e.sqX = 1.18; e.sqY = 0.84; }
+      else { e.sqX = 0.95; e.sqY = 1.08; }
+      const needed = (e.attackType === 'charge' ? 0.73 : e.attackType === 'volley' ? 0.63 : 0.70) * (e.phase === 2 ? 0.85 : 1);
+      if (e.stateT >= needed) {
+        e.state = 'act'; e.stateT = 0;
+        if (e.attackType === 'slam') {
+          e.sqX = 1.24; e.sqY = 0.80; shake(0.32, 10); sfx('slam');
+          spawnParticles(e.x + e.facing * 90, GROUND_Y - 10, '#f5a838', 18, 280, 180);
+          const dirs = e.phase === 2 ? [-1, 1] : [e.facing];
+          for (const d of dirs) {
+            projectiles.push({ kind: 'wave', x: e.x + d * 80, y: GROUND_Y - 28, vx: d * (e.phase === 2 ? 430 : 380), vy: 0, w: 68, h: 46, gravity: 0, life: 2.2 });
+          }
+        } else if (e.attackType === 'charge') {
+          e.vx = e.facing * (e.phase === 2 ? 640 : 540); sfx('slam');
+        } else {
+          shake(0.18, 6); sfx('arrow');
+          for (let i = 0; i < (e.phase === 2 ? 5 : 3); i++) {
+            const spread = (i - (e.phase === 2 ? 2 : 1)) * 115;
+            projectiles.push({ kind: 'seed', x: hero.x + spread, y: 120 + i * 24, vx: 0, vy: 80, w: 28, h: 28, gravity: 560, life: 2.8 });
+          }
+        }
+      }
+    } else if (e.state === 'act') {
+      if (e.attackType === 'charge') {
+        if (e.x <= BOSS_ZONE_X + 80 || e.x >= 7980) {
+          e.vx = 0; e.state = 'stagger'; e.stateT = 0; shake(0.24, 9); sfx('slam');
+          addText(e.x, e.y - 310, 'STAGGERED!', '#ffd470', 22);
+        } else if (e.stateT >= 0.72) {
+          e.vx *= 0.8; e.state = 'idle'; e.stateT = 0; e.cdT = e.cd * cdScale;
+        }
+      } else if (e.stateT >= 0.55) {
+        e.state = 'idle'; e.stateT = 0; e.cdT = e.cd * cdScale;
+      }
+    } else if (e.state === 'stagger') {
+      e.sqX = 1.1; e.sqY = 0.92;
+      if (e.stateT >= 0.9) { e.state = 'idle'; e.stateT = 0; e.cdT = 0.9 * cdScale; }
+    }
+  }
+
+  function detonateAt(bx, by, radius, dmg, dir, skipEnemy = null) {
+    for (const e of enemies) {
+      if (e.dead || e === skipEnemy) continue;
+      const cx = Math.max(e.x - e.w / 2, Math.min(bx, e.x + e.w / 2));
+      const cy = Math.max(e.y - e.h, Math.min(by, e.y));
+      if (Math.hypot(cx - bx, cy - by) <= radius) {
+        damageEnemy(e, dmg, dir);
+      }
+    }
+  }
+
+  function detonateOrb(p) {
+    spawnParticles(p.x, p.y, '#ffe07c', p.mini ? 12 : 20, 250, 140);
+    spawnParticles(p.x, p.y, '#7bf0a4', p.mini ? 8 : 14, 210, 115);
+    shockwaves.push({ x: p.x, y: p.y, maxR: p.splash, life: 0.34, maxLife: 0.34, color: '#ffd86b', accent: '#7bf0a4' });
+    shake(p.mini ? 0.12 : 0.18, p.mini ? 5 : 7); sfx('slam');
+    detonateAt(p.x, p.y, p.splash, p.dmg, p.vx >= 0 ? 1 : -1);
+  }
+
+  function damageEnemy(e, amt, dir) {
+    if (e.dead) return;
+    e.hp = Math.max(0, e.hp - amt);
+    e.hitFlash = 0.14;
+    e.sqX = 0.86; e.sqY = 1.14;
+    if (e.kind !== 'moss_golem' && e.kind !== 'thornhorn_boss') e.vx = dir * 240;
+    addText(e.x, e.y - e.h - 14, `-${amt}`, '#b4ffca', 24);
+    spawnParticles(e.x, e.y - e.h * 0.55, e.kind === 'thornhorn_boss' ? '#ffb33e' : '#9cf0b6', 10, 220, 110);
+    sfx('hit');
+    if (e.hp <= 0) {
+      e.dead = true;
+      addText(e.x, e.y - e.h - 36, e.kind === 'thornhorn_boss' ? 'VANQUISHED!' : 'DEFEATED', '#ffe27c', e.kind === 'thornhorn_boss' ? 32 : 18);
+      spawnParticles(e.x, e.y - e.h * 0.5, '#f2b850', e.kind === 'thornhorn_boss' ? 40 : 18, 280, 180);
+      if (e.kind === 'thornhorn_boss') {
+        gameState = 'win'; pathsUnlocked = true; sfx('win'); shake(0.5, 12);
+        setTimeout(() => { if (gameState === 'win') openPathModal(true); }, 950);
+      }
+    }
+  }
+
+  function hurtHero(amt, dir) {
+    if (hero.invulnT > 0 || gameState !== 'play') return;
+    hero.hp = Math.max(0, hero.hp - amt);
+    hero.invulnT = 1.15; hero.hurtT = 0.36; hero.attackT = -1;
+    hero.vx = dir * 320; hero.vy = -340; hero.onGround = false;
+    hero.anim = 'hurt'; hero.animMs = 0;
+    hitstopT = 2 * STEP_DT; shake(0.22, 9);
+    spawnParticles(hero.x, hero.y - 80, '#ff8e70', 12, 200, 90);
+    addText(hero.x, hero.y - 165, `-${amt}`, '#ff9478', 24);
+    sfx('hurt');
+    if (hero.hp <= 0) gameState = 'lose';
+  }
+
+  // ---- Drawing helpers ----
+  function drawParallaxBg(img, scrollFactor, alpha) {
+    if (!img || !img.complete || img.naturalWidth === 0 || alpha <= 0.005) return;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    // Fit background cleanly to viewport height (slightly wider for gentle parallax)
+    const dh = VIEW_H;
+    const dw = img.naturalWidth * (dh / img.naturalHeight);
+    const offset = ((camX * scrollFactor) % (dw * 2) + dw * 2) % (dw * 2);
+    for (let tile = -1; tile <= 2; tile++) {
+      const tx = tile * dw - offset;
+      if (tx + dw < -20 || tx > VIEW_W + 20) continue;
+      // Mirror alternating tiles so there is never a hard seam while scrolling!
+      if (Math.abs(tile) % 2 === 1) {
+        ctx.save();
+        ctx.translate(tx + dw, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(img, 0, 0, dw, dh);
+        ctx.restore();
+      } else {
+        ctx.drawImage(img, tx, 0, dw, dh);
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawBackground() {
+    // 5-BIOME SEAMLESS PARALLAX CROSSFADE (0.36x scroll — visibly moves right from your first step!)
+    ctx.fillStyle = '#0e1d1a';
+    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+
+    const fadeW = 540;
+    const lookX = camX + VIEW_W * 0.45;
+    for (let i = 0; i < BIOME_LIST.length; i++) {
+      const b = BIOME_LIST[i];
+      const next = BIOME_LIST[i + 1];
+      let alpha = 1.0;
+      if (i > 0) alpha *= Math.max(0, Math.min(1, (lookX - (b.startX - fadeW)) / fadeW));
+      if (next)  alpha *= Math.max(0, Math.min(1, 1 - (lookX - (next.startX - fadeW)) / fadeW));
+      if (alpha <= 0.01) continue;
+      if (b.key === 'bg_shrine' && imgs.bg_shrine && imgs.bg_shrine.complete) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        const dh = VIEW_H;
+        const dw = imgs.bg_shrine.naturalWidth * (dh / imgs.bg_shrine.naturalHeight);
+        const bx = (VIEW_W - dw) * 0.5 - (camX - BOSS_ZONE_X) * 0.14;
+        ctx.drawImage(imgs.bg_shrine, Math.min(0, Math.max(VIEW_W - dw, bx)), 0, dw, dh);
+        ctx.restore();
+      } else {
+        drawParallaxBg(imgs[b.key], 0.36, alpha);
+      }
+    }
+
+    const activeB = getActiveBiomeIdx(lookX);
+    // Subtle readability scrim tailored per biome mood
+    const scrim = ctx.createLinearGradient(0, 0, 0, VIEW_H);
+    scrim.addColorStop(0, activeB === 3 ? 'rgba(6, 18, 22, 0.24)' : 'rgba(8, 18, 16, 0.16)');
+    scrim.addColorStop(0.65, 'rgba(10, 22, 19, 0.12)');
+    scrim.addColorStop(1, 'rgba(8, 16, 14, 0.42)');
+    ctx.fillStyle = scrim;
+    ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+
+    // LIVING PARALLAX LAYER 2 (0.42x + continuous wind drift!): drifting canopy mist wisps & distant gliding birds!
+    ctx.save();
+    for (let i = 0; i < 6; i++) {
+      const span = 2200;
+      const mx = ((i * 390 + worldTime * (16 + (i % 3) * 7) - camX * 0.42) % span + span) % span - 260;
+      const my = 445 + (i % 3) * 38;
+      const mg = ctx.createRadialGradient(mx, my, 12, mx, my, 180);
+      mg.addColorStop(0, activeB >= 3 ? 'rgba(255, 204, 130, 0.11)' : activeB === 2 ? 'rgba(170, 240, 245, 0.15)' : 'rgba(186, 242, 204, 0.12)');
+      mg.addColorStop(1, 'rgba(186, 242, 204, 0)');
+      ctx.fillStyle = mg;
+      ctx.beginPath(); ctx.ellipse(mx, my, 180, 48, 0, 0, Math.PI * 2); ctx.fill();
+    }
+    // Distant fluttering forest bird silhouettes (constantly gliding across the sunlit sky!)
+    ctx.strokeStyle = activeB >= 3 ? 'rgba(255, 214, 140, 0.35)' : 'rgba(22, 46, 36, 0.48)';
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 4; i++) {
+      const span = 1800;
+      const bx = ((i * 440 + worldTime * (28 + i * 6) - camX * 0.28) % span + span) % span - 120;
+      const by = 110 + (i % 3) * 46 + Math.sin(worldTime * 2.2 + i * 1.9) * 10;
+      const flap = Math.sin(worldTime * 8.5 + i * 2.3) * 6;
+      ctx.beginPath();
+      ctx.moveTo(bx - 10, by - flap); ctx.quadraticCurveTo(bx - 4, by - 4, bx, by);
+      ctx.quadraticCurveTo(bx + 4, by - 4, bx + 10, by - flap);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // LIVING PARALLAX LAYER 3 (0.60x): Swaying hanging vines, volumetric sunbeams & glowing lantern pods!
+    ctx.save();
+    for (let i = 0; i < 5; i++) {
+      const rx = ((i * 420 - camX * 0.48) % 2100 + 2100) % 2100 - 220;
+      const g = ctx.createLinearGradient(rx, 0, rx - 140, GROUND_Y);
+      g.addColorStop(0, activeB >= 3 ? 'rgba(255, 210, 120, 0.09)' : 'rgba(195, 240, 175, 0.09)');
+      g.addColorStop(1, 'rgba(195, 240, 175, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.moveTo(rx, 0); ctx.lineTo(rx + 95, 0);
+      ctx.lineTo(rx - 95, GROUND_Y); ctx.lineTo(rx - 205, GROUND_Y);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.strokeStyle = activeB >= 3 ? 'rgba(54, 46, 30, 0.40)' : 'rgba(22, 56, 36, 0.40)';
+    ctx.lineWidth = 3;
+    for (const c of bgCanopy) {
+      const span = 28 * 180;
+      const vx = ((c.x - camX * 0.60) % span + span) % span - 160;
+      if (vx < -60 || vx > VIEW_W + 60) continue;
+      const sway = Math.sin(worldTime * 1.1 + c.p) * 16;
+      ctx.beginPath();
+      ctx.moveTo(vx, 0);
+      ctx.quadraticCurveTo(vx + sway * 0.5, c.vineLen * 0.55, vx + sway, c.vineLen);
+      ctx.stroke();
+    }
+    // Glowing canopy lantern pods drifting cleanly in midground parallax
+    for (const lt of bgLanterns) {
+      const span = 16 * 240;
+      const lx = ((lt.x - camX * 0.56) % span + span) % span - 120;
+      if (lx < -40 || lx > VIEW_W + 40) continue;
+      const ly = lt.y + Math.sin(worldTime * 1.6 + lt.p) * 7;
+      const pulse = 0.65 + 0.35 * Math.sin(worldTime * 2.4 + lt.p);
+      const lg = ctx.createRadialGradient(lx, ly, 1, lx, ly, lt.r * 5.6);
+      lg.addColorStop(0, `rgba(255, 244, 185, ${0.65 * pulse})`);
+      lg.addColorStop(0.5, activeB >= 3 ? `rgba(255, 168, 52, ${0.22 * pulse})` : `rgba(140, 245, 178, ${0.20 * pulse})`);
+      lg.addColorStop(1, 'rgba(140, 245, 178, 0)');
+      ctx.fillStyle = lg;
+      ctx.beginPath(); ctx.arc(lx, ly, lt.r * 5.6, 0, Math.PI * 2); ctx.fill();
+    }
+    // Zone 3 sparkling waterfall spray rising gently!
+    if (activeB === 2) {
+      for (let i = 0; i < 18; i++) {
+        const px = ((i * 95 + worldTime * 14 - camX * 0.36) % VIEW_W + VIEW_W) % VIEW_W;
+        const py = GROUND_Y - ((worldTime * 36 + i * 47) % 140);
+        ctx.fillStyle = `rgba(205, 250, 255, ${0.24 * (1 - (GROUND_Y - py) / 140)})`;
+        ctx.beginPath(); ctx.arc(px, py, 2 + (i % 3), 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawForegroundParallax() {
+    // TRUE FOREGROUND PARALLAX LAYER 5 (1.42x scroll!): dark-emerald fern fronds rising cleanly ABOVE GROUND_Y + upper canopy leaves!
+    ctx.save();
+    const span = 22 * 260;
+    for (const fn of fgFerns) {
+      const fx = ((fn.x - camX * 1.42) % span + span) % span - 240;
+      if (fx + fn.w < -60 || fx > VIEW_W + 60) continue;
+      const sway = Math.sin(worldTime * 1.5 + fn.x * 0.013) * 9;
+      if (fn.side === 0) {
+        // Multi-blade foreground fern silhouette peaking visibly ABOVE the green ground line!
+        const fh = 58 + (fn.h % 44);
+        ctx.fillStyle = 'rgba(8, 22, 16, 0.42)';
+        ctx.beginPath();
+        ctx.moveTo(fx, GROUND_Y + 28);
+        ctx.quadraticCurveTo(fx + fn.w * 0.28 + sway, GROUND_Y - fh, fx + fn.w * 0.56, GROUND_Y + 28);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(14, 38, 26, 0.38)';
+        ctx.beginPath();
+        ctx.moveTo(fx + 22, GROUND_Y + 28);
+        ctx.quadraticCurveTo(fx + fn.w * 0.68 - sway * 0.7, GROUND_Y - fh * 0.72, fx + fn.w, GROUND_Y + 28);
+        ctx.closePath(); ctx.fill();
+      } else {
+        // Subtle overhanging upper canopy branch silhouette dipping cleanly from y=0
+        ctx.fillStyle = 'rgba(8, 20, 15, 0.34)';
+        ctx.beginPath();
+        ctx.moveTo(fx, -6);
+        ctx.quadraticCurveTo(fx + fn.w * 0.42 + sway * 0.6, fn.h * 0.85, fx + fn.w, -6);
+        ctx.closePath(); ctx.fill();
+      }
+    }
+    // Floating foreground emerald leaf petals & golden fireflies drifting past!
+    for (let i = 0; i < 16; i++) {
+      const spanP = 1800;
+      const lx = ((i * 127 - worldTime * (22 + (i % 4) * 6) - camX * 1.15) % spanP + spanP) % spanP - 40;
+      const ly = ((i * 73 + worldTime * (14 + (i % 3) * 5)) % (GROUND_Y + 20));
+      ctx.save();
+      ctx.translate(lx, ly);
+      ctx.rotate(worldTime * 1.6 + i);
+      ctx.fillStyle = (i % 3 === 0) ? 'rgba(255, 224, 124, 0.55)' : 'rgba(130, 232, 165, 0.45)';
+      ctx.beginPath(); ctx.ellipse(0, 0, (i % 3 === 0) ? 2.6 : 5, (i % 3 === 0) ? 2.6 : 2.1, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawWorld() {
+    ctx.save();
+    ctx.translate(-Math.round(camX), 0);
+
+    // Boss arena stone arch marker
+    ctx.fillStyle = 'rgba(42, 48, 44, 0.85)';
+    ctx.fillRect(BOSS_ZONE_X + 50, GROUND_Y - 260, 26, 260);
+    ctx.fillStyle = '#f2a838';
+    ctx.fillRect(BOSS_ZONE_X + 59, GROUND_Y - 190, 8, 22);
+
+    // Ground slab + mossy top edge (extend well past shake margin)
+    const gGrad = ctx.createLinearGradient(0, GROUND_Y, 0, VIEW_H);
+    gGrad.addColorStop(0, '#2a3a30');
+    gGrad.addColorStop(0.25, '#1e2724');
+    gGrad.addColorStop(1, '#101514');
+    ctx.fillStyle = gGrad;
+    ctx.fillRect(-100, GROUND_Y, WORLD_W + 200, VIEW_H - GROUND_Y + 60);
+
+    // Zone boundary lantern signposts along the 8400px journey
+    for (const zx of [1700, 3400, 5100, BOSS_ZONE_X]) {
+      ctx.fillStyle = '#33423b';
+      ctx.fillRect(zx - 6, GROUND_Y - 118, 12, 118);
+      ctx.fillStyle = zx === BOSS_ZONE_X ? '#ffb33e' : '#8ef5b4';
+      const glow = 0.7 + 0.3 * Math.sin(worldTime * 3.1 + zx);
+      ctx.save();
+      ctx.globalAlpha = glow * 0.45;
+      ctx.beginPath(); ctx.arc(zx, GROUND_Y - 120, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(zx, GROUND_Y - 120, 8, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Grass / moss carpet + animated swaying grass tufts & tiny wild blossoms!
+    ctx.fillStyle = '#4e8a4c';
+    ctx.fillRect(-100, GROUND_Y, WORLD_W + 200, 10);
+    ctx.fillStyle = '#6db35d';
+    ctx.fillRect(-100, GROUND_Y, WORLD_W + 200, 4);
+    const gxStart = Math.max(0, Math.floor((camX - 60) / 38) * 38);
+    const gxEnd = Math.min(WORLD_W, camX + VIEW_W + 60);
+    ctx.strokeStyle = '#73c464'; ctx.lineWidth = 2;
+    for (let gx = gxStart; gx < gxEnd; gx += 38) {
+      const sway = Math.sin(worldTime * 2.4 + gx * 0.04) * 3.5;
+      ctx.beginPath();
+      ctx.moveTo(gx, GROUND_Y + 2); ctx.lineTo(gx - 3 + sway, GROUND_Y - 10);
+      ctx.moveTo(gx + 6, GROUND_Y + 2); ctx.lineTo(gx + 10 + sway, GROUND_Y - 7);
+      ctx.stroke();
+      if ((gx / 38) % 5 === 0) {
+        ctx.fillStyle = ((gx / 38) % 10 === 0) ? '#ffe89a' : '#d8ffea';
+        ctx.beginPath(); ctx.arc(gx + 4 + sway * 0.6, GROUND_Y - 10, 2.2, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // Platforms (one-way jump-through with hanging moss vines!)
+    for (const p of platforms) {
+      ctx.fillStyle = '#2c3734';
+      ctx.fillRect(p.x, p.y, p.w, p.h);
+      ctx.fillStyle = '#4e8d4d';
+      ctx.fillRect(p.x - 2, p.y, p.w + 4, 8);
+      ctx.fillStyle = '#73be62';
+      ctx.fillRect(p.x, p.y, p.w, 3);
+      ctx.strokeStyle = 'rgba(10,16,14,0.65)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(p.x, p.y, p.w, p.h);
+      // Hanging moss vines swaying gently beneath platforms
+      ctx.strokeStyle = 'rgba(66, 138, 72, 0.72)'; ctx.lineWidth = 2;
+      for (let mx = p.x + 18; mx < p.x + p.w - 14; mx += 36) {
+        const ml = 12 + ((mx * 7) % 18);
+        const ms = Math.sin(worldTime * 1.6 + mx * 0.05) * 3;
+        ctx.beginPath(); ctx.moveTo(mx, p.y + p.h); ctx.quadraticCurveTo(mx + ms, p.y + p.h + ml * 0.6, mx + ms * 1.3, p.y + p.h + ml); ctx.stroke();
+      }
+    }
+
+    // Solid mossy stone ruin blocks (solid walls/ceilings with Corner Correction!)
+    for (const b of solidBlocks) {
+      const sg = ctx.createLinearGradient(b.x, b.y, b.x, b.y + b.h);
+      sg.addColorStop(0, '#44534e'); sg.addColorStop(1, '#262f2d');
+      ctx.fillStyle = sg;
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+      ctx.strokeStyle = '#182220'; ctx.lineWidth = 2.5;
+      ctx.strokeRect(b.x, b.y, b.w, b.h);
+      // Carved mossy top cap
+      ctx.fillStyle = '#539450'; ctx.fillRect(b.x - 2, b.y, b.w + 4, 9);
+      ctx.fillStyle = '#7dc86c'; ctx.fillRect(b.x, b.y, b.w, 3);
+      // Decorative stone seam lines
+      ctx.strokeStyle = 'rgba(14, 20, 18, 0.45)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(b.x + b.w * 0.45, b.y + 9); ctx.lineTo(b.x + b.w * 0.45, b.y + b.h); ctx.stroke();
+      if (debugMode) {
+        // Highlight upward head-bonk corner-correction tolerance zones!
+        ctx.fillStyle = 'rgba(255, 224, 124, 0.25)';
+        ctx.fillRect(b.x, b.y + b.h - 6, CORNER_PAD_X, 6);
+        ctx.fillRect(b.x + b.w - CORNER_PAD_X, b.y + b.h - 6, CORNER_PAD_X, 6);
+        ctx.fillStyle = 'rgba(155, 232, 242, 0.28)';
+        ctx.fillRect(b.x - 4, b.y, 4, CORNER_PAD_Y);
+        ctx.fillRect(b.x + b.w, b.y, 4, CORNER_PAD_Y);
+      }
+    }
+
+    // Glowing Healing Blooms (+2 HP once)
+    for (const bl of blooms) {
+      if (bl.taken) continue;
+      const by = bl.y + Math.sin(worldTime * 3.2 + bl.p) * 5;
+      const g = ctx.createRadialGradient(bl.x, by, 3, bl.x, by, 26);
+      g.addColorStop(0, '#e8fff0'); g.addColorStop(0.45, 'rgba(110, 240, 165, 0.72)'); g.addColorStop(1, 'rgba(110, 240, 165, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(bl.x, by, 26, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#8ef5b4';
+      ctx.beginPath(); ctx.arc(bl.x, by, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+    }
+
+    // Floating forest spores
+    for (const s of spores) {
+      const sy = s.y + Math.sin(worldTime * 1.4 + s.p) * 14;
+      const sx = (s.x + worldTime * s.spd) % WORLD_W;
+      ctx.fillStyle = `rgba(218, 245, 160, ${0.28 + 0.25 * Math.sin(worldTime * 2 + s.p)})`;
+      ctx.beginPath(); ctx.arc(sx, sy, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Enemies (with real 4-frame attack animation strips!)
+    for (const e of enemies) {
+      if (e.alpha <= 0) continue;
+      const stripMeta = ENEMY_STRIPS[e.kind];
+      const stripImg = imgs[e.kind + '_atk'];
+      const idleImg = imgs[e.kind];
+      if (!idleImg || !idleImg.complete) continue;
+
+      // Pick exact attack frame (0: wind-up/tell, 1: strike peak, 2: follow-through/slam, 3: recovery/idle)
+      let atkFrame = -1;
+      if (e.kind === 'briar_slime') {
+        if (e.state === 'tell') atkFrame = 0;
+        else if (e.state === 'lunge') atkFrame = 1;
+        else if (e.state === 'recover') atkFrame = 2;
+      } else if (e.kind === 'bark_goblin') {
+        if (e.state === 'tell') atkFrame = 0;
+        else if (e.state === 'attack') atkFrame = e.stateT < 0.20 ? 1 : 2;
+      } else if (e.kind === 'thorn_archer') {
+        if (e.state === 'tell') atkFrame = e.stateT < 0.22 ? 0 : 1;
+        else if (e.state === 'recover') atkFrame = e.stateT < 0.22 ? 2 : 3;
+      } else if (e.kind === 'moss_golem') {
+        if (e.state === 'tell') atkFrame = 0;
+        else if (e.state === 'slam') atkFrame = e.stateT < 0.14 ? 1 : e.stateT < 0.48 ? 2 : 3;
+      } else if (e.kind === 'thornhorn_boss') {
+        if (e.state === 'tell') atkFrame = 0;
+        else if (e.state === 'act') atkFrame = e.stateT < 0.14 ? 1 : e.stateT < 0.42 ? 2 : 3;
+        else if (e.state === 'stagger') atkFrame = 2;
+      }
+
+      ctx.save();
+      ctx.globalAlpha = e.alpha;
+      // Ground shadow
+      if (e.onGround) {
+        ctx.fillStyle = 'rgba(6, 12, 10, 0.45)';
+        ctx.beginPath();
+        ctx.ellipse(e.x, e.y + 3, e.w * 0.62, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      const scale = 0.72;
+      const bob = (e.state === 'idle' && atkFrame < 0) ? Math.sin(e.bobP) * (e.kind === 'briar_slime' ? 3 : 2) : 0;
+      ctx.translate(Math.round(e.x), Math.round(e.y));
+      ctx.scale(e.facing === -1 ? e.sqX : -e.sqX, e.sqY);
+      // Telegraph glow outline before strike!
+      if (e.state === 'tell') {
+        ctx.shadowColor = '#ffaa28';
+        ctx.shadowBlur = 18 + Math.sin(worldTime * 35) * 6;
+      } else if (e.hitFlash > 0) {
+        ctx.filter = 'brightness(2.3) saturate(0.2)';
+      } else if (e.kind === 'thornhorn_boss' && e.phase === 2) {
+        ctx.shadowColor = 'rgba(255, 145, 36, 0.55)';
+        ctx.shadowBlur = 16;
+      }
+
+      if (stripMeta && stripImg && stripImg.complete && stripImg.naturalWidth > 0 && atkFrame >= 0) {
+        ctx.drawImage(
+          stripImg,
+          atkFrame * stripMeta.fw, 0, stripMeta.fw, stripMeta.fh,
+          -stripMeta.ax * scale, -stripMeta.ay * scale + bob,
+          stripMeta.fw * scale, stripMeta.fh * scale
+        );
+      } else if (stripMeta && stripImg && stripImg.complete && stripImg.naturalWidth > 0) {
+        // Use frame 3 (recovery/idle from same registered sheet) so switching into attack has ZERO pop!
+        ctx.drawImage(
+          stripImg,
+          3 * stripMeta.fw, 0, stripMeta.fw, stripMeta.fh,
+          -stripMeta.ax * scale, -stripMeta.ay * scale + bob,
+          stripMeta.fw * scale, stripMeta.fh * scale
+        );
+      } else {
+        const dw = idleImg.width * scale;
+        const dh = idleImg.height * scale;
+        ctx.drawImage(idleImg, -dw / 2, -dh + bob, dw, dh);
+      }
+      ctx.restore();
+
+      // Mob mini HP bar (when damaged)
+      if (!e.dead && e.kind !== 'thornhorn_boss' && e.hp < e.maxHp) {
+        const bw = Math.max(44, e.w * 0.9);
+        ctx.fillStyle = 'rgba(10, 14, 14, 0.75)';
+        ctx.fillRect(e.x - bw / 2, e.y - e.h - 22, bw, 7);
+        ctx.fillStyle = '#e86852';
+        ctx.fillRect(e.x - bw / 2 + 1, e.y - e.h - 21, (bw - 2) * (e.hp / e.maxHp), 5);
+      }
+      if (debugMode && !e.dead) {
+        ctx.strokeStyle = e.state === 'tell' ? '#ffae30' : '#ff6060';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(e.x - e.w / 2, e.y - e.h, e.w, e.h);
+        ctx.fillStyle = '#ffe082';
+        ctx.fillRect(e.x - 3, e.y - 3, 6, 6);
+      }
+    }
+
+    // Hero + Aim / Attack range indicators
+    drawAimGuides();
+    drawHero();
+
+    // Separate slash FX clip (+ custom uppercut/thrust/slam angles!)
+    for (const fx of fxList) {
+      ctx.save();
+      ctx.translate(fx.x, fx.y);
+      ctx.scale(fx.facing, 1);
+      if (fx.style === 'thrust') {
+        // Sharp silver-cyan piercing lunge lance streak
+        const p = fx.ms / 183;
+        ctx.globalAlpha = Math.max(0, 1 - p * p);
+        const len = fx.reach * 0.92;
+        const g = ctx.createLinearGradient(-len * 0.45, 0, len * 0.55, 0);
+        g.addColorStop(0, 'rgba(141,232,242,0)');
+        g.addColorStop(0.55, 'rgba(141,232,242,0.85)');
+        g.addColorStop(1, '#ffffff');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(-len * 0.45, -20 * (1 - p)); ctx.lineTo(len * 0.56, 0);
+        ctx.lineTo(-len * 0.45, 20 * (1 - p)); ctx.closePath(); ctx.fill();
+      } else {
+        if (fx.rot) ctx.rotate(fx.rot);
+        const idx = getFrameIndex(FX_ATLAS.frames, fx.ms, false);
+        const fr = FX_ATLAS.frames[idx];
+        const s = fx.scale || 0.74;
+        ctx.drawImage(imgs.fx, fr.x, fr.y, fr.w, fr.h, -FX_ATLAS.anchor[0] * s, -FX_ATLAS.anchor[1] * s, fr.w * s, fr.h * s);
+      }
+      ctx.restore();
+    }
+
+    // Sky-Call & Cataclysm vertical arcane beams
+    for (const bm of beamFxList) {
+      const prog = 1 - bm.life / bm.maxLife;
+      const bw = bm.w * (1 - prog * 0.45);
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - prog);
+      const grad = ctx.createLinearGradient(bm.x - bw / 2, 0, bm.x + bw / 2, 0);
+      grad.addColorStop(0, 'rgba(123, 240, 164, 0)');
+      grad.addColorStop(0.25, bm.accent);
+      grad.addColorStop(0.5, '#fffbe6');
+      grad.addColorStop(0.75, bm.accent);
+      grad.addColorStop(1, 'rgba(123, 240, 164, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(bm.x - bw / 2, 0, bw, Math.min(GROUND_Y + 6, bm.y + 18));
+      ctx.restore();
+    }
+
+    // Expanding AoE shockwave rings (Magic Arcane Pulse detonation)
+    for (const sw of shockwaves) {
+      const prog = 1 - sw.life / sw.maxLife;
+      const r = sw.maxR * (0.18 + 0.82 * (1 - Math.pow(1 - prog, 3)));
+      const a = Math.max(0, 1 - prog);
+      ctx.save();
+      ctx.globalAlpha = a * 0.85;
+      const fill = ctx.createRadialGradient(sw.x, sw.y, r * 0.25, sw.x, sw.y, r);
+      fill.addColorStop(0, 'rgba(255, 240, 160, 0.22)');
+      fill.addColorStop(0.75, 'rgba(123, 240, 164, 0.14)');
+      fill.addColorStop(1, 'rgba(255, 216, 107, 0)');
+      ctx.fillStyle = fill;
+      ctx.beginPath(); ctx.arc(sw.x, sw.y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = sw.color; ctx.lineWidth = 4 * (1 - prog * 0.6);
+      ctx.beginPath(); ctx.arc(sw.x, sw.y, r, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = sw.accent; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(sw.x, sw.y, r * 0.72, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+    }
+
+    // Projectiles & waves
+    for (const p of projectiles) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      if (p.kind === 'hero_arrow') {
+        ctx.rotate(Math.atan2(p.vy, p.vx));
+        const col = p.style === 'gale' ? '#ffe07c' : p.style === 'snipe' ? '#a6fff0' : '#5ee88b';
+        const len = p.style === 'gale' ? 52 : p.style === 'snipe' ? 48 : 42;
+        ctx.fillStyle = col; ctx.fillRect(-len * 0.55, -2.5, len, 5);
+        ctx.fillStyle = '#fff5b8'; ctx.beginPath(); ctx.moveTo(len * 0.58, 0); ctx.lineTo(len * 0.25, -7); ctx.lineTo(len * 0.25, 7); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#2d6844'; ctx.fillRect(-len * 0.6, -5.5, 11, 3); ctx.fillRect(-len * 0.6, 2.5, 11, 3);
+      } else if (p.kind === 'hero_orb') {
+        const g = ctx.createRadialGradient(0, 0, 3, 0, 0, 22);
+        g.addColorStop(0, '#fffce0'); g.addColorStop(0.45, '#ffd45a'); g.addColorStop(0.8, '#4be693'); g.addColorStop(1, 'rgba(75,230,147,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill();
+      } else if (p.kind === 'arrow') {
+        const a = Math.atan2(p.vy, p.vx);
+        ctx.rotate(a);
+        ctx.fillStyle = '#5c3c24'; ctx.fillRect(-18, -2, 34, 4);
+        ctx.fillStyle = '#ffd25a'; ctx.beginPath(); ctx.moveTo(20, 0); ctx.lineTo(10, -5); ctx.lineTo(10, 5); ctx.closePath(); ctx.fill();
+      } else if (p.kind === 'wave') {
+        const g = ctx.createLinearGradient(0, -p.h / 2, 0, p.h / 2);
+        g.addColorStop(0, '#ffe694'); g.addColorStop(0.5, '#f29b28'); g.addColorStop(1, '#944a14');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(-p.w / 2, p.h / 2);
+        ctx.quadraticCurveTo(0, -p.h * 0.9, p.w / 2, p.h / 2);
+        ctx.closePath(); ctx.fill();
+      } else {
+        ctx.fillStyle = '#f2a930';
+        ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#3a2210'; ctx.lineWidth = 3; ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Particles
+    for (const pt of particles) {
+      ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+      ctx.fillStyle = pt.color;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // Floating damage numbers
+    for (const ft of floatTexts) {
+      ctx.globalAlpha = Math.min(1, (ft.life / ft.maxLife) * 1.6);
+      ctx.font = `bold ${ft.size}px "Segoe UI", sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.strokeStyle = 'rgba(0,0,0,0.8)'; ctx.lineWidth = 4;
+      ctx.strokeText(ft.txt, ft.x, ft.y);
+      ctx.fillStyle = ft.color;
+      ctx.fillText(ft.txt, ft.x, ft.y);
+    }
+    ctx.globalAlpha = 1;
+
+    ctx.restore();
+  }
+
+  function getTagFrameIndex(tag, ms) {
+    let t = ms;
+    const list = [];
+    let total = 0;
+    for (let i = tag.from; i <= tag.to; i++) { list.push(HERO_ATLAS.frames[i].d); total += HERO_ATLAS.frames[i].d; }
+    if (tag.loop) t = ((t % total) + total) % total;
+    else t = Math.min(total - 1, Math.max(0, t));
+    let acc = 0;
+    for (let i = 0; i < list.length; i++) {
+      acc += list[i];
+      if (t < acc) return tag.from + i;
+    }
+    return tag.to;
+  }
+  function getFrameIndex(list, ms) {
+    let acc = 0;
+    for (let i = 0; i < list.length; i++) { acc += list[i].d; if (ms < acc) return i; }
+    return list.length - 1;
+  }
+
+  // Picks exact sprite sheet + frame + Y offset for any evolved class state (idle, run, jump, hurt, or 4-auto combo!)
+  function getEvolvedSpriteSpec() {
+    const ci = CLASS_INFO[heroClass];
+    const atkMeta = CLASS_STRIPS[heroClass];
+    const runMeta = CLASS_RUN_STRIPS[heroClass];
+    const cmbMeta = CLASS_COMBO_STRIPS[heroClass];
+    if (hero.attackT >= 0) {
+      const t = hero.attackT;
+      const a = hero.activeCombo;
+      if (heroClass === 'sword') {
+        if (a === 0) return { img: imgs[ci.stripKey], meta: atkMeta, f: t < 0.11 ? 0 : t < 0.24 ? 1 : 2, label: `A1·f${t < 0.11 ? 0 : t < 0.24 ? 1 : 2}` };
+        if (a === 1) return t < 0.12 ? { img: imgs[ci.comboKey], meta: cmbMeta, f: 0, label: 'A2·c0' }
+                          : t < 0.28 ? { img: imgs[ci.comboKey], meta: cmbMeta, f: 1, label: 'A2·c1' }
+                          :            { img: imgs[ci.stripKey], meta: atkMeta, f: 3, label: 'A2·r' };
+        if (a === 2) return t < 0.10 ? { img: imgs[ci.stripKey], meta: atkMeta, f: 0, label: 'A3·w' }
+                          : t < 0.30 ? { img: imgs[ci.comboKey], meta: cmbMeta, f: 2, label: 'A3·c2' }
+                          :            { img: imgs[ci.stripKey], meta: atkMeta, f: 2, label: 'A3·r' };
+        return t < 0.16 ? { img: imgs[ci.stripKey], meta: atkMeta, f: 0, label: 'A4·w' }
+             : t < 0.42 ? { img: imgs[ci.comboKey], meta: cmbMeta, f: 3, label: 'A4·c3' }
+             :            { img: imgs[ci.stripKey], meta: atkMeta, f: 2, label: 'A4·r' };
+      }
+      if (heroClass === 'archer') {
+        if (a === 0) return { img: imgs[ci.stripKey], meta: atkMeta, f: t < 0.09 ? 0 : t < 0.21 ? 1 : 2, label: `A1·f${t < 0.09 ? 0 : t < 0.21 ? 1 : 2}` };
+        if (a === 1) return t < 0.28 ? { img: imgs[ci.comboKey], meta: cmbMeta, f: 0, label: 'A2·c0' }
+                          :            { img: imgs[ci.stripKey], meta: atkMeta, f: 2, label: 'A2·r' };
+        if (a === 2) return t < 0.26 ? { img: imgs[ci.comboKey], meta: cmbMeta, f: 1, label: 'A3·c1' }
+                          :            { img: imgs[ci.stripKey], meta: atkMeta, f: 2, label: 'A3·r' };
+        return t < 0.23 ? { img: imgs[ci.comboKey], meta: cmbMeta, f: 2, yOff: -16, label: 'A4·c2' }
+             : t < 0.46 ? { img: imgs[ci.comboKey], meta: cmbMeta, f: 3, label: 'A4·c3' }
+             :            { img: imgs[ci.stripKey], meta: atkMeta, f: 3, label: 'A4·r' };
+      }
+      // magic
+      if (a === 0) return { img: imgs[ci.stripKey], meta: atkMeta, f: t < 0.10 ? 0 : t < 0.25 ? 1 : 2, label: `A1·f${t < 0.10 ? 0 : t < 0.25 ? 1 : 2}` };
+      if (a === 1) return t < 0.27 ? { img: imgs[ci.comboKey], meta: cmbMeta, f: 0, label: 'A2·c0' }
+                        :            { img: imgs[ci.stripKey], meta: atkMeta, f: 2, label: 'A2·r' };
+      if (a === 2) return t < 0.36 ? { img: imgs[ci.comboKey], meta: cmbMeta, f: 1, label: 'A3·c1' }
+                        :            { img: imgs[ci.stripKey], meta: atkMeta, f: 3, label: 'A3·r' };
+      return t < 0.23 ? { img: imgs[ci.comboKey], meta: cmbMeta, f: 2, label: 'A4·c2' }
+           : t < 0.48 ? { img: imgs[ci.comboKey], meta: cmbMeta, f: 3, label: 'A4·c3' }
+           :            { img: imgs[ci.stripKey], meta: atkMeta, f: 3, label: 'A4·r' };
+    }
+    if (hero.anim === 'ninja_run') {
+      const rf = Math.floor((hero.runPhaseMs / 100) % 4);
+      const bounce = (rf === 1 || rf === 3) ? -5 : 0;
+      return { img: imgs[ci.runKey], meta: runMeta, f: rf, yOff: bounce, label: `run·r${rf}` };
+    }
+    if (hero.anim === 'jump') {
+      const jf = hero.vy < 0 ? 1 : 0;
+      return { img: imgs[ci.runKey], meta: runMeta, f: jf, label: `jump·r${jf}` };
+    }
+    return { img: imgs[ci.stripKey], meta: atkMeta, f: 3, yOff: hero.anim === 'idle' ? Math.sin(worldTime * 3.8) * 1.8 : 0, label: 'idle·wf3' };
+  }
+
+  function drawAimGuides() {
+    if (gameState !== 'play' || pathModalOpen() || heroClass === 'base') return;
+    ctx.save();
+    const previewIdx = hero.attackT >= 0 ? hero.activeCombo : hero.comboStep;
+    const cooling = hero.attackCooldownT > 0;
+    if (heroClass === 'sword') {
+      // Fixed forward cleave arc (always faces hero.facing, scales per Auto 1..4!)
+      const def = COMBO_DEFS.sword[previewIdx];
+      const range = def.range;
+      const cx = hero.x + hero.facing * 8;
+      const cy = hero.y - 96;
+      const active = hero.attackT >= 0.09 && hero.attackT <= 0.30;
+      const spreadA = def.fx === 'thrust' ? 0.24 : def.fx === 'slam' ? 0.88 : 0.68;
+      const startA = hero.facing > 0 ? -spreadA : Math.PI - spreadA;
+      const endA = hero.facing > 0 ? spreadA : Math.PI + spreadA;
+      const grad = ctx.createRadialGradient(cx, cy, 24, cx, cy, range);
+      grad.addColorStop(0, active ? 'rgba(141,232,242,0.02)' : 'rgba(141,232,242,0.00)');
+      grad.addColorStop(1, active ? 'rgba(141,232,242,0.32)' : cooling ? 'rgba(141,232,242,0.04)' : 'rgba(141,232,242,0.10)');
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, range, startA, endA); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = active ? 'rgba(195,250,255,0.90)' : cooling ? 'rgba(141,232,242,0.20)' : 'rgba(141,232,242,0.40)';
+      ctx.lineWidth = active ? 2.5 : 1.5;
+      ctx.setLineDash(active ? [] : [7, 7]);
+      ctx.beginPath(); ctx.arc(cx, cy, range, startA, endA); ctx.stroke();
+      ctx.setLineDash([]);
+    } else if (heroClass === 'archer') {
+      const aim = getAimData(previewIdx);
+      const def = aim.def;
+      // Subtle max-range ring (clipped cleanly above the floor slab)
+      ctx.save();
+      ctx.beginPath(); ctx.rect(camX - 20, 0, VIEW_W + 40, GROUND_Y + 4); ctx.clip();
+      ctx.strokeStyle = 'rgba(158, 242, 141, 0.14)';
+      ctx.lineWidth = 1.25;
+      ctx.setLineDash([8, 10]);
+      ctx.beginPath(); ctx.arc(aim.ox, aim.oy, aim.maxRange, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+      // Sightline(s) — dual fan preview for Auto 3 Twin Fan!
+      ctx.strokeStyle = cooling ? 'rgba(158, 242, 141, 0.22)' : 'rgba(158, 242, 141, 0.46)';
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([5, 7]);
+      if (def.style === 'twin') {
+        for (const off of [-def.spread * 0.5, def.spread * 0.5]) {
+          ctx.beginPath(); ctx.moveTo(aim.ox, aim.oy);
+          ctx.lineTo(aim.ox + Math.cos(aim.ang + off) * aim.clampedDist, aim.oy + Math.sin(aim.ang + off) * aim.clampedDist);
+          ctx.stroke();
+        }
+      } else {
+        ctx.beginPath(); ctx.moveTo(aim.ox, aim.oy); ctx.lineTo(aim.tx, aim.ty); ctx.stroke();
+      }
+      ctx.setLineDash([]);
+      if (aim.outOfRange) {
+        ctx.strokeStyle = 'rgba(158, 242, 141, 0.22)';
+        ctx.beginPath(); ctx.arc(aim.rawX, aim.rawY, 6, 0, Math.PI * 2); ctx.stroke();
+      }
+      let onEnemy = false;
+      for (const e of enemies) {
+        if (e.dead) continue;
+        if (aim.tx >= e.x - e.w * 0.55 && aim.tx <= e.x + e.w * 0.55 && aim.ty >= e.y - e.h && aim.ty <= e.y) {
+          onEnemy = true; break;
+        }
+      }
+      const rc = onEnemy ? '#ffe07c' : def.style === 'gale' ? '#ffe894' : '#9ef28d';
+      ctx.strokeStyle = rc; ctx.fillStyle = rc; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(aim.tx, aim.ty, onEnemy ? 14 : (def.style === 'gale' ? 15 : 11), 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(aim.tx - 19, aim.ty); ctx.lineTo(aim.tx - 6, aim.ty);
+      ctx.moveTo(aim.tx + 6, aim.ty); ctx.lineTo(aim.tx + 19, aim.ty);
+      ctx.moveTo(aim.tx, aim.ty - 19); ctx.lineTo(aim.tx, aim.ty - 6);
+      ctx.moveTo(aim.tx, aim.ty + 6); ctx.lineTo(aim.tx, aim.ty + 19);
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(aim.tx, aim.ty, 2.8, 0, Math.PI * 2); ctx.fill();
+    } else if (heroClass === 'magic') {
+      const aim = getAimData(previewIdx);
+      const def = aim.def;
+      // Subtle max-range ring (clipped cleanly above the floor slab)
+      ctx.save();
+      ctx.beginPath(); ctx.rect(camX - 20, 0, VIEW_W + 40, GROUND_Y + 4); ctx.clip();
+      ctx.strokeStyle = 'rgba(255, 216, 107, 0.14)';
+      ctx.lineWidth = 1.25;
+      ctx.setLineDash([8, 10]);
+      ctx.beginPath(); ctx.arc(aim.ox, aim.oy, aim.maxRange, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+      // Sky-Call Auto 3 vertical beam preview!
+      if (def.style === 'sky_pillar' || def.style === 'cataclysm') {
+        ctx.strokeStyle = def.style === 'cataclysm' ? 'rgba(255, 210, 92, 0.30)' : 'rgba(123, 240, 164, 0.25)';
+        ctx.setLineDash([6, 8]); ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(aim.tx, 0); ctx.lineTo(aim.tx, aim.ty); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.strokeStyle = cooling ? 'rgba(255, 216, 107, 0.18)' : 'rgba(255, 216, 107, 0.36)';
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 8]);
+      ctx.beginPath(); ctx.moveTo(aim.ox, aim.oy); ctx.lineTo(aim.tx, aim.ty); ctx.stroke();
+      ctx.setLineDash([]);
+      let hitsEnemy = false;
+      for (const e of enemies) {
+        if (e.dead) continue;
+        const cx = Math.max(e.x - e.w / 2, Math.min(aim.tx, e.x + e.w / 2));
+        const cy = Math.max(e.y - e.h, Math.min(aim.ty, e.y));
+        if (Math.hypot(cx - aim.tx, cy - aim.ty) <= aim.splash) { hitsEnemy = true; break; }
+      }
+      ctx.fillStyle = hitsEnemy ? 'rgba(255, 210, 92, 0.18)' : 'rgba(123, 240, 164, 0.08)';
+      ctx.beginPath(); ctx.arc(aim.tx, aim.ty, aim.splash, 0, Math.PI * 2); ctx.fill();
+      ctx.save();
+      ctx.translate(aim.tx, aim.ty);
+      ctx.rotate(worldTime * (def.style === 'cataclysm' ? 1.15 : 0.65));
+      ctx.strokeStyle = hitsEnemy ? 'rgba(255, 224, 124, 0.88)' : cooling ? 'rgba(123, 240, 164, 0.30)' : 'rgba(123, 240, 164, 0.58)';
+      ctx.lineWidth = hitsEnemy ? 2.4 : 1.6;
+      ctx.setLineDash([12, 8]);
+      ctx.beginPath(); ctx.arc(0, 0, aim.splash, 0, Math.PI * 2); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+      ctx.strokeStyle = hitsEnemy ? '#ffe694' : '#ffd86b'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(aim.tx, aim.ty - 9); ctx.lineTo(aim.tx + 9, aim.ty);
+      ctx.lineTo(aim.tx, aim.ty + 9); ctx.lineTo(aim.tx - 9, aim.ty);
+      ctx.closePath(); ctx.stroke();
+      ctx.fillStyle = '#fff5b8';
+      ctx.beginPath(); ctx.arc(aim.tx, aim.ty, 2.5, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawHero() {
+    const tag = HERO_ATLAS.tags[hero.anim];
+    const fIdx = getTagFrameIndex(tag, hero.animMs);
+    const fr = HERO_ATLAS.frames[fIdx];
+
+    // Shadow ellipse anchored at root
+    const distGround = Math.max(0, GROUND_Y - hero.y);
+    const shScale = Math.max(0.3, 1 - distGround / 380);
+    ctx.fillStyle = `rgba(6, 12, 10, ${0.42 * shScale})`;
+    ctx.beginPath(); ctx.ellipse(hero.x, Math.min(GROUND_Y + 3, hero.y + 3), 38 * shScale, 9 * shScale, 0, 0, Math.PI * 2); ctx.fill();
+
+    let displayLabel = `f${fIdx}`;
+    ctx.save();
+    ctx.translate(Math.round(hero.x), Math.round(hero.y));
+    if (hero.invulnT > 0 && Math.floor(hero.invulnT * 18) % 2 === 0) ctx.globalAlpha = 0.55;
+    if (hero.attackT >= 0 && hero.isAirAttack) {
+      // Dedicated mid-jump AERIAL attack strip for ALL 4 classes!
+      const ci = CLASS_INFO[heroClass];
+      const airMeta = CLASS_AIR_STRIPS[heroClass];
+      const airImg = imgs[ci.airKey];
+      const t = hero.attackT;
+      const af = t < 0.09 ? 0 : t < 0.20 ? 1 : t < 0.30 ? 2 : 3;
+      displayLabel = `air·f${af}`;
+      ctx.scale(hero.facing * SPRITE_SCALE, SPRITE_SCALE);
+      ctx.shadowColor = ci.color; ctx.shadowBlur = 14;
+      if (airImg && airImg.complete && airImg.naturalWidth > 0) {
+        ctx.drawImage(airImg, af * airMeta.fw, 0, airMeta.fw, airMeta.fh, -airMeta.ax, -airMeta.ay, airMeta.fw, airMeta.fh);
+      }
+    } else if (heroClass === 'base') {
+      ctx.scale(hero.facing * SPRITE_SCALE, SPRITE_SCALE);
+      ctx.drawImage(imgs.hero, fr.x, fr.y, fr.w, fr.h, -HERO_ATLAS.anchor[0], -HERO_ATLAS.anchor[1], fr.w, fr.h);
+    } else {
+      // Evolved class using REAL weapon run cycle + 4-auto combo strips!
+      const ci = CLASS_INFO[heroClass];
+      const spec = getEvolvedSpriteSpec();
+      displayLabel = spec.label;
+      const lean = hero.anim === 'hurt' ? -0.14 : 0;
+      const sqY = hero.anim === 'jump' ? (hero.vy < 0 ? 1.04 : 0.97) : 1;
+      const sqX = 1 / sqY;
+      ctx.scale(hero.facing * SPRITE_SCALE * sqX, SPRITE_SCALE * sqY);
+      ctx.rotate(lean);
+      if (hero.anim === 'attack') {
+        ctx.shadowColor = hero.activeCombo === 3 ? '#ffe07c' : ci.color;
+        ctx.shadowBlur = hero.activeCombo === 3 ? 20 : 12;
+      }
+      if (spec.img && spec.img.complete && spec.img.naturalWidth > 0) {
+        const m = spec.meta;
+        ctx.drawImage(spec.img, spec.f * m.fw, 0, m.fw, m.fh, -m.ax, -m.ay + (spec.yOff || 0), m.fw, m.fh);
+      } else {
+        const cim = imgs[ci.imgKey];
+        ctx.drawImage(cim, -ci.ax, -ci.ay, cim.width, cim.height);
+      }
+    }
+    ctx.restore();
+
+    if (debugMode) {
+      ctx.strokeStyle = '#6cf09a'; ctx.lineWidth = 1.5;
+      ctx.strokeRect(hero.x - 20, hero.y - 126, 40, 126);
+      ctx.strokeStyle = '#ffd452'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(hero.x - 10, hero.y); ctx.lineTo(hero.x + 10, hero.y);
+      ctx.moveTo(hero.x, hero.y - 10); ctx.lineTo(hero.x, hero.y + 10); ctx.stroke();
+      if ((heroClass === 'base' || heroClass === 'sword') && hero.attackT >= 0.11 && hero.attackT <= 0.34) {
+        const def = heroClass === 'sword' ? COMBO_DEFS.sword[hero.activeCombo] : { range: 158, hh: 128, fx: 'cleave' };
+        const hw = def.range, hh = def.hh;
+        const hx = hero.facing > 0 ? hero.x + 8 : hero.x - hw - 8;
+        const hy = hero.y - (def.fx === 'uppercut' ? 205 : def.fx === 'thrust' ? 148 : 185);
+        ctx.strokeStyle = 'rgba(130,255,180,0.9)'; ctx.fillStyle = 'rgba(130,255,180,0.18)';
+        ctx.fillRect(hx, hy, hw, hh); ctx.strokeRect(hx, hy, hw, hh);
+      }
+    }
+    const nextIdx = hero.attackT >= 0 ? hero.activeCombo : hero.comboStep;
+    const rangeTxt = heroClass === 'base' ? (hero.isAirAttack ? '165px' : '158px') : `${hero.isAirAttack ? AIR_DEFS[heroClass].range : COMBO_DEFS[heroClass][nextIdx].range}px`;
+    const cdTxt = hero.attackCooldownT > 0 ? ` · cd ${hero.attackCooldownT.toFixed(2)}s` : '';
+    document.getElementById('stateHint').textContent = `${heroClass} (${rangeTxt}) · ${displayLabel}${cdTxt} · x=${Math.round(hero.x)}/${WORLD_W}`;
+  }
+
+  function drawHUD() {
+    // Hero HP pips
+    for (let i = 0; i < hero.maxHp; i++) {
+      const px = 18 + i * 28, py = 18;
+      ctx.fillStyle = 'rgba(8, 18, 16, 0.72)';
+      ctx.beginPath(); ctx.roundRect(px, py, 22, 22, 5); ctx.fill();
+      ctx.strokeStyle = 'rgba(138, 214, 160, 0.45)'; ctx.lineWidth = 1.5; ctx.stroke();
+      if (i < hero.hp) {
+        ctx.fillStyle = '#5ed684';
+        ctx.beginPath(); ctx.roundRect(px + 3, py + 3, 16, 16, 3); ctx.fill();
+      }
+    }
+    // Zone progress mini-map trail (shows Hero position & Boss Arena across 5600px!)
+    const defeated = enemies.filter(e => e.dead).length;
+    ctx.fillStyle = 'rgba(220, 240, 226, 0.88)';
+    ctx.font = '600 12px "Segoe UI", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(`Defeated: ${defeated}/${enemies.length}`, 18, 56);
+    const barX = 122, barY = 48, barW = 128, barH = 7;
+    ctx.fillStyle = 'rgba(8, 18, 16, 0.78)';
+    ctx.fillRect(barX, barY, barW, barH);
+    ctx.fillStyle = 'rgba(255, 180, 68, 0.55)';
+    ctx.fillRect(barX + barW * (BOSS_ZONE_X / WORLD_W), barY, barW * (1 - BOSS_ZONE_X / WORLD_W), barH);
+    ctx.fillStyle = '#6cf09a';
+    ctx.beginPath(); ctx.arc(barX + barW * (hero.x / WORLD_W), barY + barH / 2, 4.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ff9838';
+    ctx.beginPath(); ctx.arc(barX + barW * (BOSS_SPAWN_X / WORLD_W), barY + barH / 2, 3.5, 0, Math.PI * 2); ctx.fill();
+    // 5-zone divider ticks across 8400px trail
+    ctx.fillStyle = 'rgba(255,255,255,0.28)';
+    for (const zx of [1700, 3400, 5100, BOSS_ZONE_X]) {
+      ctx.fillRect(barX + barW * (zx / WORLD_W), barY, 1, barH);
+    }
+
+    // Live platformer telemetry in [H] Debug mode
+    if (debugMode) {
+      ctx.fillStyle = 'rgba(10, 20, 18, 0.82)';
+      ctx.beginPath(); ctx.roundRect(VIEW_W - 246, 48, 234, 86, 6); ctx.fill();
+      ctx.strokeStyle = 'rgba(141, 232, 242, 0.45)'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = '#bff4e2'; ctx.font = '600 11px ui-monospace, Consolas, monospace'; ctx.textAlign = 'left';
+      ctx.fillText(`FPS: ${Math.round(debugStats.fps)}  dt: ${debugStats.dtMs.toFixed(1)}ms`, VIEW_W - 234, 66);
+      ctx.fillText(`coyote: ${hero.coyoteT.toFixed(2)}s  jbuf: ${jumpBuffer.toFixed(2)}s`, VIEW_W - 234, 84);
+      ctx.fillText(`cornerFixes: ${debugStats.cornerFixes}  coyoteJ: ${debugStats.coyoteJumps}`, VIEW_W - 234, 102);
+      ctx.fillText(`camX: ${Math.round(camX)}  worldW: ${WORLD_W}`, VIEW_W - 234, 120);
+    }
+
+    // 4-Auto Combo indicator pips + cooldown recovery bar (for evolved classes)
+    if (heroClass !== 'base') {
+      const ci = CLASS_INFO[heroClass];
+      const nextStep = hero.attackT >= 0 ? hero.activeCombo : hero.comboStep;
+      const cName = COMBO_DEFS[heroClass][nextStep].name;
+      for (let i = 0; i < 4; i++) {
+        const cx = 24 + i * 22, cy = 80;
+        const lit = hero.attackT >= 0 ? i <= hero.activeCombo : i < hero.comboStep;
+        const cur = i === nextStep;
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = lit ? (i === 3 ? '#ffe07c' : ci.color) : 'rgba(10, 20, 18, 0.78)';
+        ctx.fillRect(-5.5, -5.5, 11, 11);
+        ctx.strokeStyle = cur ? '#ffffff' : 'rgba(180, 220, 198, 0.45)';
+        ctx.lineWidth = cur ? 2 : 1.2;
+        ctx.strokeRect(-5.5, -5.5, 11, 11);
+        ctx.restore();
+      }
+      ctx.fillStyle = hero.attackCooldownT > 0 ? 'rgba(255, 220, 140, 0.85)' : ci.color;
+      ctx.font = '700 11px ui-monospace, Consolas, monospace';
+      ctx.fillText(hero.attackCooldownT > 0 ? `CD ${hero.attackCooldownT.toFixed(2)}s` : `${nextStep + 1}/4 ${cName}`, 108, 84);
+      if (hero.attackCooldownT > 0 && hero.maxComboCooldown > 0) {
+        const frac = 1 - hero.attackCooldownT / hero.maxComboCooldown;
+        ctx.fillStyle = 'rgba(10, 20, 18, 0.75)';
+        ctx.fillRect(18, 94, 82, 5);
+        ctx.fillStyle = hero.maxComboCooldown > 0.4 ? '#ffe07c' : ci.color;
+        ctx.fillRect(18, 94, 82 * Math.max(0, Math.min(1, frac)), 5);
+      }
+    }
+
+    // Boss HP bar
+    const boss = enemies.find(e => e.kind === 'thornhorn_boss');
+    if (boss && bossEngaged && !boss.dead) {
+      const bw = 560, bx = (VIEW_W - bw) / 2, by = 64;
+      ctx.fillStyle = 'rgba(12, 16, 16, 0.82)';
+      ctx.beginPath(); ctx.roundRect(bx - 4, by - 4, bw + 8, 26, 6); ctx.fill();
+      ctx.fillStyle = boss.phase === 2 ? '#ff6a28' : '#e89b32';
+      ctx.beginPath(); ctx.roundRect(bx, by, bw * (boss.hp / boss.maxHp), 18, 4); ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 200, 120, 0.55)'; ctx.lineWidth = 1.5;
+      ctx.strokeRect(bx, by, bw, 18);
+      ctx.fillStyle = '#ffe6b0'; ctx.font = 'bold 14px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`THORNHORN${boss.phase === 2 ? ' — PHASE 2: ENRAGED' : ''}`, VIEW_W / 2, by - 10);
+    }
+
+    // Sleek Zone Transition Banner when entering a new biome!
+    if (zoneBannerT > 0 && gameState === 'play') {
+      const a = Math.min(1, zoneBannerT * 1.6) * Math.min(1, (2.8 - zoneBannerT) * 3.0);
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, a);
+      ctx.textAlign = 'center';
+      const by = 128;
+      ctx.fillStyle = 'rgba(8, 18, 16, 0.72)';
+      ctx.font = '800 15px "Segoe UI", sans-serif';
+      const bw = Math.max(290, ctx.measureText(zoneBannerTxt).width + 64);
+      ctx.beginPath(); ctx.roundRect(VIEW_W / 2 - bw / 2, by - 22, bw, 36, 99); ctx.fill();
+      ctx.strokeStyle = 'rgba(158, 242, 141, 0.45)'; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.fillStyle = '#e8fff0'; ctx.font = '800 15px "Segoe UI", sans-serif';
+      ctx.fillText(zoneBannerTxt, VIEW_W / 2, by + 1);
+      ctx.restore();
+    }
+
+    // End overlays
+    if (gameState === 'win' || gameState === 'lose') {
+      ctx.fillStyle = 'rgba(8, 16, 14, 0.62)';
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+      ctx.textAlign = 'center';
+      ctx.font = 'bold 56px "Segoe UI", sans-serif';
+      ctx.fillStyle = gameState === 'win' ? '#ffe082' : '#ff8a70';
+      ctx.fillText(gameState === 'win' ? 'BLIGHT PURGED' : 'DEFEATED', VIEW_W / 2, VIEW_H / 2 - 20);
+      ctx.font = '600 20px "Segoe UI", sans-serif';
+      ctx.fillStyle = '#e0f2e6';
+      ctx.fillText(gameState === 'win' ? 'Click anywhere to pick your evolved path (or R)' : 'Click anywhere or press R to play again', VIEW_W / 2, VIEW_H / 2 + 28);
+    }
+  }
+
+  function drawInspectLoupe() {
+    if (!inspectMode || inspState.open || !mouseActive) return;
+    const hit = pickInspectTarget(mouseScreenX, mouseScreenY);
+    const r = 86;
+    const lx = mouseScreenX;
+    // Lift loupe slightly above touch finger so your thumb never hides the zoomed detail!
+    const ly = lastPointerType === 'touch' ? Math.max(r + 12, mouseScreenY - 82) : mouseScreenY;
+    // Sample live zoomed view right from canvas centered on cursor!
+    ctx.save();
+    ctx.beginPath(); ctx.arc(lx, ly, r, 0, Math.PI * 2); ctx.clip();
+    const zoom = 2.6;
+    ctx.translate(lx, ly);
+    ctx.scale(zoom, zoom);
+    ctx.translate(-lx, -ly);
+    ctx.drawImage(canvas, 0, 0);
+    ctx.restore();
+    // Crisp glowing loupe rim & crosshair
+    ctx.save();
+    ctx.strokeStyle = hit.category === 'MAP ART' ? '#9ef28d' : hit.category === 'BOSS' ? '#ffae30' : '#8de8f2';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(lx, ly, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(lx - 10, ly); ctx.lineTo(lx + 10, ly);
+    ctx.moveTo(lx, ly - 10); ctx.lineTo(lx, ly + 10);
+    ctx.stroke();
+    // Label pill beneath loupe
+    const label = `${hit.category}: ${hit.isMap ? 'Click for 2K Detail' : 'Click for HD Shot'}`;
+    ctx.font = '700 12px "Segoe UI", sans-serif';
+    const tw = ctx.measureText(label).width + 20;
+    const py = ly + r + 14 > VIEW_H - 36 ? ly - r - 30 : ly + r + 10;
+    ctx.fillStyle = 'rgba(8, 18, 16, 0.90)';
+    ctx.beginPath(); ctx.roundRect(lx - tw / 2, py, tw, 24, 99); ctx.fill();
+    ctx.strokeStyle = 'rgba(141, 232, 242, 0.55)'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = '#e8fff2'; ctx.textAlign = 'center';
+    ctx.fillText(label, lx, py + 16);
+    ctx.restore();
+  }
+
+  // ---- Main loop (Delta Time clamped accumulator + live camera zoom + art loupe!) ----
+  let acc = 0, lastT = performance.now();
+  function frame(now) {
+    const rawDt = (now - lastT) / 1000;
+    const dt = Math.min(0.05, Math.max(0.0001, rawDt));
+    lastT = now;
+    debugStats.dtMs += (rawDt * 1000 - debugStats.dtMs) * 0.12;
+    debugStats.fps += ((1 / Math.max(0.001, rawDt)) - debugStats.fps) * 0.12;
+    worldTime += dt;
+    camZoom += (targetZoom - camZoom) * (1 - Math.exp(-10 * dt));
+    if (Math.abs(camZoom - targetZoom) < 0.002) camZoom = targetZoom;
+
+    if (shakeT > 0) shakeT = Math.max(0, shakeT - dt);
+    if (hitstopT > 0) {
+      hitstopT = Math.max(0, hitstopT - dt);
+    } else {
+      acc += dt;
+      let steps = 0;
+      while (acc >= STEP_DT && steps < 4) { stepSim(STEP_DT); acc -= STEP_DT; steps++; }
+    }
+
+    ctx.save();
+    if (camZoom > 1.001) {
+      ctx.translate(zoomFocusX, zoomFocusY);
+      ctx.scale(camZoom, camZoom);
+      ctx.translate(-zoomFocusX, -zoomFocusY);
+    }
+    if (shakeT > 0) {
+      const m = shakeMag * Math.min(1, shakeT * 5);
+      ctx.translate((Math.random() - 0.5) * 2 * m, (Math.random() - 0.5) * 2 * m);
+    }
+    drawBackground();
+    drawWorld();
+    drawForegroundParallax();
+    ctx.restore();
+    drawHUD();
+    syncTouchHud();
+    if (inspectMode && !inspState.open) drawInspectLoupe();
+
+    requestAnimationFrame(frame);
+  }
+
+  function onAllLoaded() {
+    resetGame();
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+</body>
+</html>

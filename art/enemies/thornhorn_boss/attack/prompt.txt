@@ -1,0 +1,14 @@
+Create ONE square sprite sheet (1:1 aspect ratio) containing exactly 4 poses of ONE colossal Root-Slam claw strike attack of the EXACT same towering stag treant boss Thornhorn from the attached reference image (`master.png`), arranged in a clean invisible 2x2 grid (read left to right, top row first).
+
+Reference role: The attached image is the approved master still of Thornhorn. Keep the exact same towering corrupted ancient stag treant boss about five and a half heads tall with blackened-ironwood stag antlers tangled with molten-amber sap crystals and olive vines, pale birch-bone stag-skull mask with blazing golden-amber eyes, mossy cracked ironwood armor plates, glowing amber heart-sap core behind chest ribs, colossal clawed root-and-stone gauntlets, and heavy bark-hoof legs. Match exact HD 2D cel-shaded style, dark outline weight, and colours.
+
+Facing LEFT in all 4 poses. Body only — NO shockwaves, NO falling seeds, NO floating debris, NO fire, NO soft glow blur, NO ground line, NO shadow, NO text, NO numbers, NO grid lines, NO borders, NO pink, NO purple, NO magenta on the boss.
+
+The 4 phases (left to right, top row first):
+1 (top-left) - Wind-up tell: rearing back menacingly, antlers tilted high, chest ribs exposed with bright amber heart core, NEAR colossal clawed gauntlet pulled HIGH overhead behind the shoulder ready to slam down left, FAR arm bracing slightly back.
+2 (top-right) - Descending cleave slam: towering torso lunging forward-left, NEAR colossal clawed arm sweeping explosively downward-left in a wide crashing arc, vines whipping backward-right.
+3 (bottom-left) - Slam impact hold: hunched forward low, NEAR colossal clawed fist crashed firmly into the invisible ground line ahead to the LEFT, FAR clawed arm raised slightly back for balance, stag skull glaring fierce LEFT.
+4 (bottom-right) - Recovery: pushing back upright into the exact commanding grounded boss idle stance from the attached reference image.
+
+4 equal invisible cells (2x2), consistent scale and ground baseline per row, generous empty solid magenta margin (at least 15%) on every side of every cell, nothing touching any cell edge or outer border.
+Background: pure flat solid magenta #FF00FF everywhere outside the 4 poses.

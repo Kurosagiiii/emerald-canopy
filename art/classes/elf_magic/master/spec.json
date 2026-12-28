@@ -1,0 +1,39 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "elf_magic",
+  "subject": "the evolved elf Grove Arcanist mage, full body",
+  "identity": "the EXACT SAME compact elf adventurer from the reference image (about four and a half heads tall, identical face, amber-hazel eyes, warm golden-blonde half-up tail hair, very long uncovered pointed ears swept backward, fair warm skin), upgraded into a radiant elven MAGE (Grove Arcanist): wearing an ornate layered deep-emerald and teal-moss arch-robe trimmed with crisp antique-gold geometric leaf embroidery, a structured gold-edged high shoulder mantle and draped sash (NO hood over head — long ears completely uncovered!), wide tapered gold-cuffed mage sleeves, carved golden-amber leaf-gem belt medallion over a split embroidered robe skirt showing dark charcoal leggings and polished dark-mahogany buckled mage boots; carrying a graceful twisted dark-ironwood arcane staff topped with a solid bright faceted golden-amber and emerald-green crystal wrapped inside curling wooden leaf tines (NO soft blurry aura or glowing halo!), held upright-angled forward in the NEAR hand cleanly clear of the body; FAR hand poised gracefully at waist height; zero pink, purple, or magenta tones anywhere",
+  "pose": "calm commanding mage idle stance facing RIGHT, upright balanced posture, NEAR foot slightly ahead, FAR foot behind one shade darker, staff planted cleanly beside/forward on the invisible ground line so the crystal head reads crisply against magenta",
+  "recap": "compact elf Grove Arcanist mage with the same golden-blonde half-up tail, long uncovered pointed ears, amber-hazel eyes, deep-emerald and gold-embroidered layered arch-robe with shoulder mantle, amber leaf belt medallion, dark-mahogany mage boots, and a twisted ironwood staff crowned with a faceted emerald-amber crystal",
+  "facing": "right",
+  "facing_parts": "face, gaze, chest, staff crystal and boot toes",
+  "view": "side view (profile to slight three-quarter)",
+  "class": "hero",
+  "finish": "hd",
+  "key": "#FF00FF",
+  "genre": "a 2D platformer",
+  "pronoun": "they",
+  "identity_ref": {
+    "path": "../../../master/elf/master.png",
+    "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+    "what": "the approved base elf hero; keep the exact same face, long pointed ears, golden-blonde hair, four-and-a-half-heads build, and HD 2D cel-shaded outline style",
+    "copy": "her exact face, ears, hair, body build, outline weight, and shading style — upgrading ONLY the outfit into Grove Arcanist robes and adding the crystal ironwood staff"
+  },
+  "style_ref": null,
+  "allowed_text": null,
+  "extra_bans": [
+    "sword",
+    "bow",
+    "arrows",
+    "wizard hat",
+    "hood pulled up",
+    "soft glow aura",
+    "floating runes",
+    "floating particles",
+    "ground shadow",
+    "pink",
+    "purple"
+  ],
+  "opaque_parts": "hair, pointed ears, shoulder mantle, gold trim, robe hem, crystal staff, boots",
+  "extra": null
+}

@@ -1,0 +1,14 @@
+Create ONE square sprite sheet (1:1 aspect ratio) containing exactly 4 poses of ONE crystal staff spell-casting attack of the EXACT same elf Grove Arcanist mage from the attached reference image, arranged in a clean invisible 2x2 grid (read left to right, top row first).
+
+Reference role: The attached image is the approved master still of this elf Grove Arcanist. Keep the EXACT same face, amber-hazel eyes, golden-blonde half-up tail hair, very long uncovered pointed ears swept backward, deep-emerald and teal-moss gold-embroidered arch-robe, high gold-edged shoulder mantle (NO hood over head), wide gold-cuffed sleeves, amber leaf belt medallion, dark-mahogany buckled mage boots, and twisted dark-ironwood staff topped with the solid faceted golden-amber and emerald crystal wrapped in wooden leaf tines. Match exact HD 2D cel-shaded style, dark outline weight, and colours in all 4 poses.
+
+Facing RIGHT in all 4 poses. Body and staff ONLY — NO floating orbs, NO spells, NO lightning, NO runes, NO soft glow aura, NO motion blur, NO ground line, NO shadow, NO text, NO numbers, NO grid lines, NO borders, NO pink, NO purple, NO magenta on the character.
+
+The 4 phases (left to right, top row first):
+1 (top-left) - Gather / Wind-up: leaning slightly back-left, gripping the ironwood staff with the NEAR hand pulled back near the shoulder lifting the crystal head slightly back-up, FAR hand raised lightly near the chest ready to channel.
+2 (top-right) - Cast thrust peak: dramatic forward lean to the RIGHT; NEAR arm thrusting the ironwood staff horizontally forward pointing the crystal head straight RIGHT (clean staff silhouette!), FAR hand extended gracefully behind for balance, robe hem and gold cuffs sweeping back-left.
+3 (bottom-left) - Release recoil / Follow-through: slight upward recoil absorbing the cast; staff angled upward-forward diagonally, hair tail and layered arch-robe hem fluttering backward-left.
+4 (bottom-right) - Recovery: settling cleanly upright back into the exact commanding mage idle stance from the attached reference image, staff planted beside/forward.
+
+4 equal invisible cells (2x2), consistent body scale and ground baseline per row, generous empty solid magenta margin (at least 15%) on EVERY side of EVERY cell, nothing touching any cell boundary or outer edge.
+Background: pure flat solid magenta #FF00FF everywhere outside the 4 poses.

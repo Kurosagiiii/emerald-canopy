@@ -1,0 +1,29 @@
+{
+  "schema": "generate2dsprite.master_run.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "command": "prompt",
+  "created": "2026-12-28T15:40:34.596Z",
+  "name": "elf",
+  "class": "hero",
+  "finish": "hd",
+  "facing": "right",
+  "key": "#FF00FF",
+  "prompt": {
+    "path": "prompt.txt",
+    "sha256": "9736debe75ec984b0b5513da09f84024ecf4254989adcec626ccca3fe8d7c056",
+    "bytes": 3178
+  },
+  "spec": {
+    "path": "spec.json",
+    "sha256": "1b5fb8acd0c30e7f4d73e9b43f2b1e830a4f44c7ec03a0df5a6e2840b7733941",
+    "bytes": 2888
+  },
+  "references": [],
+  "media": null,
+  "takes": [],
+  "status": "ok",
+  "warnings": []
+}

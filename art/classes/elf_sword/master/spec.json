@@ -1,0 +1,38 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "elf_sword",
+  "subject": "the evolved elf Bladewarden sword fighter, full body",
+  "identity": "the EXACT SAME compact elf adventurer from the reference image (about four and a half heads tall, identical face, amber-hazel eyes, warm golden-blonde half-up tail hair, very long uncovered pointed ears swept backward, fair warm skin), upgraded into an agile elven SWORD KNIGHT (Bladewarden): wearing sleek engraved forest-green and brushed dark-silver leaf-motif light breastplate and layered shoulder pauldrons over a rich emerald-green split-hem combat tunic with subtle antique-gold trim, sturdy dark-brown leather belt with emerald gem buckle, reinforced dark-leather forearm bracers, fitted charcoal-brown trousers, and sturdy knee-high chestnut-brown leather boots capped with brushed-steel shin guards; wielding ONE sleek leaf-shaped elven longsword (bright polished silver blade with a crisp emerald-toned fuller groove and carved brass leaf crossguard) gripped firmly in the NEAR hand angled slightly forward-right and downward clear of the torso silhouette; FAR hand open slightly back for poised balance; zero pink, purple, or magenta tones anywhere",
+  "pose": "confident grounded sword-ready idle stance, upright athletic balance facing RIGHT, NEAR foot slightly ahead, FAR foot behind one shade darker, sword held cleanly out in front angled low-forward so the entire blade silhouette reads sharply against magenta",
+  "recap": "compact elf Bladewarden sword fighter with the same golden-blonde half-up tail, long uncovered pointed ears, amber-hazel eyes, leaf-motif dark-silver and forest-green shoulder armor and breastplate over an emerald split tunic, steel-capped chestnut-brown boots, and a sleek leaf-shaped elven longsword in the near hand",
+  "facing": "right",
+  "facing_parts": "face, gaze, chest, sword tip and boot toes",
+  "view": "side view (profile to slight three-quarter)",
+  "class": "hero",
+  "finish": "hd",
+  "key": "#FF00FF",
+  "genre": "a 2D platformer",
+  "pronoun": "they",
+  "identity_ref": {
+    "path": "../../../master/elf/master.png",
+    "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+    "what": "the approved base elf hero; keep the exact same face, long pointed ears, golden-blonde hair, four-and-a-half-heads build, and HD 2D cel-shaded outline style",
+    "copy": "her exact face, ears, hair, body build, outline weight, and shading style — upgrading ONLY the outfit into Bladewarden sword armor and adding the elven longsword"
+  },
+  "style_ref": null,
+  "allowed_text": null,
+  "extra_bans": [
+    "bow",
+    "staff",
+    "shield",
+    "hood pulled up",
+    "helmet",
+    "magic glow aura",
+    "floating particles",
+    "ground shadow",
+    "pink",
+    "purple"
+  ],
+  "opaque_parts": "hair, pointed ears, pauldrons, emerald tunic, sword blade, boots",
+  "extra": null
+}

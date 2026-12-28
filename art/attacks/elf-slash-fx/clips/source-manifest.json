@@ -1,0 +1,30 @@
+{
+  "schema": "generate2dsprite.animation_clips.v2",
+  "frames": [
+    {"name": "slash-fx-1-ignition", "file": "slash-fx-1.png"},
+    {"name": "slash-fx-2-expansion", "file": "slash-fx-2.png"},
+    {"name": "slash-fx-3-peak", "file": "slash-fx-3.png"},
+    {"name": "slash-fx-4-dissipate", "file": "slash-fx-4.png"}
+  ],
+  "anchor_px": [128, 128],
+  "clips": {
+    "slash_fx": {
+      "frames": [0, 1, 2, 3],
+      "ticks": [2, 2, 3, 4],
+      "loop_policy": "oneshot",
+      "entry_frame": 0,
+      "events": [
+        {"at": 0, "name": "in"},
+        {"at": 2, "name": "impact"},
+        {"at": 3, "name": "end"}
+      ],
+      "role": "fx"
+    }
+  },
+  "states": {
+    "fx": "slash_fx"
+  },
+  "sampling": "linear",
+  "pixel_art": false,
+  "art_source": "host_image"
+}

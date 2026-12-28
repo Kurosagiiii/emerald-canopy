@@ -1,0 +1,38 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "elf_archer",
+  "subject": "the evolved elf Windbow Ranger archer, full body",
+  "identity": "the EXACT SAME compact elf adventurer from the reference image (about four and a half heads tall, identical face, amber-hazel eyes, warm golden-blonde half-up tail hair, very long uncovered pointed ears swept backward, fair warm skin), upgraded into a nimble elite elven ARCHER (Windbow Ranger): wearing a layered moss-green and warm-tan stitched leather scout tunic with an asymmetric carved leather left-shoulder pauldron, flowing short hunter-green ranger cape sweeping slightly behind (NO hood pulled over head — long ears completely uncovered!), broad dark-brown utility belt with pouches and brass leaf clasp, stitched archery bracer on the bow forearm, fitted dark-olive leggings, and supple high laced chestnut-brown tracker boots; a dark-brown leather quiver strapped cleanly across the back holding white-and-emerald fletched arrows; gripping ONE graceful carved emerald-and-yew elven recurve bow held upright-forward in the extended FAR hand aimed slightly right, NEAR hand poised lightly near the bowstring with NO floating loose arrow; zero pink, purple, or magenta tones anywhere",
+  "pose": "alert poised archer idle stance facing RIGHT, knees lightly bent balanced on an invisible flat ground line, NEAR foot slightly back, FAR foot slightly forward one shade darker, holding the elven recurve bow cleanly clear in front of the silhouette",
+  "recap": "compact elf Windbow Ranger archer with the same golden-blonde half-up tail, long uncovered pointed ears, amber-hazel eyes, moss-green and tan leather scout tunic, hunter-green short cape, leather shoulder guard, hip pouches, back quiver of emerald-fletched arrows, tracker boots, and carved yew-and-emerald recurve bow",
+  "facing": "right",
+  "facing_parts": "face, gaze, chest, bow limb and boot toes",
+  "view": "side view (profile to slight three-quarter)",
+  "class": "hero",
+  "finish": "hd",
+  "key": "#FF00FF",
+  "genre": "a 2D platformer",
+  "pronoun": "they",
+  "identity_ref": {
+    "path": "../../../master/elf/master.png",
+    "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+    "what": "the approved base elf hero; keep the exact same face, long pointed ears, golden-blonde hair, four-and-a-half-heads build, and HD 2D cel-shaded outline style",
+    "copy": "her exact face, ears, hair, body build, outline weight, and shading style — upgrading ONLY the outfit into Windbow Ranger scout gear with quiver and recurve bow"
+  },
+  "style_ref": null,
+  "allowed_text": null,
+  "extra_bans": [
+    "sword",
+    "staff",
+    "shield",
+    "hood pulled up",
+    "flying arrows",
+    "magic glow aura",
+    "floating particles",
+    "ground shadow",
+    "pink",
+    "purple"
+  ],
+  "opaque_parts": "hair, pointed ears, cape, quiver arrows, recurve bow, bowstring, boots",
+  "extra": null
+}

@@ -1,0 +1,343 @@
+{
+  "schema": "generate2dsprite.animation_clips.v2",
+  "frames": [
+    {
+      "name": "idle-0",
+      "file": "frames/idle-0.png"
+    },
+    {
+      "name": "idle-1",
+      "file": "frames/idle-1.png"
+    },
+    {
+      "name": "idle-2",
+      "file": "frames/idle-2.png"
+    },
+    {
+      "name": "idle-3",
+      "file": "frames/idle-3.png"
+    },
+    {
+      "name": "ninja_run-0",
+      "file": "frames/ninja_run-0.png"
+    },
+    {
+      "name": "ninja_run-1",
+      "file": "frames/ninja_run-1.png"
+    },
+    {
+      "name": "ninja_run-2",
+      "file": "frames/ninja_run-2.png"
+    },
+    {
+      "name": "ninja_run-3",
+      "file": "frames/ninja_run-3.png"
+    },
+    {
+      "name": "jump-0",
+      "file": "frames/jump-0.png"
+    },
+    {
+      "name": "jump-1",
+      "file": "frames/jump-1.png"
+    },
+    {
+      "name": "jump-2",
+      "file": "frames/jump-2.png"
+    },
+    {
+      "name": "jump-3",
+      "file": "frames/jump-3.png"
+    },
+    {
+      "name": "hurt-0",
+      "file": "frames/hurt-0.png"
+    },
+    {
+      "name": "hurt-1",
+      "file": "frames/hurt-1.png"
+    },
+    {
+      "name": "hurt-2",
+      "file": "frames/hurt-2.png"
+    },
+    {
+      "name": "hurt-3",
+      "file": "frames/hurt-3.png"
+    },
+    {
+      "name": "attack-0",
+      "file": "frames/attack-0.png"
+    },
+    {
+      "name": "attack-1",
+      "file": "frames/attack-1.png"
+    },
+    {
+      "name": "attack-2",
+      "file": "frames/attack-2.png"
+    },
+    {
+      "name": "attack-3",
+      "file": "frames/attack-3.png"
+    },
+    {
+      "name": "attack-4",
+      "file": "frames/attack-4.png"
+    },
+    {
+      "name": "attack-5",
+      "file": "frames/attack-5.png"
+    }
+  ],
+  "anchor_px": [
+    135,
+    274
+  ],
+  "clips": {
+    "idle": {
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "ticks": [
+        12,
+        10,
+        12,
+        10
+      ],
+      "loop_policy": "cycle",
+      "entry_frame": 0,
+      "role": "player",
+      "transitions": [
+        {
+          "to": "ninja_run",
+          "entry_frame": 0,
+          "dissolve_ms": 33,
+          "mode": "premultiplied"
+        },
+        {
+          "to": "attack",
+          "entry_frame": 0,
+          "dissolve_ms": 33,
+          "mode": "premultiplied"
+        },
+        {
+          "to": "jump",
+          "entry_frame": 0,
+          "dissolve_ms": 33,
+          "mode": "premultiplied"
+        }
+      ]
+    },
+    "ninja_run": {
+      "frames": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "ticks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "loop_policy": "cycle",
+      "entry_frame": 0,
+      "events": [
+        {
+          "at": 0,
+          "name": "step_l"
+        }
+      ],
+      "role": "player",
+      "transitions": [
+        {
+          "to": "idle",
+          "entry_frame": 0,
+          "dissolve_ms": 50,
+          "mode": "premultiplied"
+        },
+        {
+          "to": "jump",
+          "entry_frame": 0,
+          "dissolve_ms": 33,
+          "mode": "premultiplied"
+        },
+        {
+          "to": "attack",
+          "entry_frame": 0,
+          "dissolve_ms": 33,
+          "mode": "premultiplied"
+        }
+      ]
+    },
+    "jump": {
+      "frames": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "ticks": [
+        8,
+        8,
+        8,
+        10
+      ],
+      "loop_policy": "oneshot",
+      "entry_frame": 0,
+      "events": [
+        {
+          "at": 0,
+          "name": "in"
+        },
+        {
+          "at": 3,
+          "name": "impact"
+        },
+        {
+          "at": 3,
+          "name": "end"
+        }
+      ],
+      "role": "player",
+      "transitions": [
+        {
+          "to": "idle",
+          "entry_frame": 0,
+          "dissolve_ms": 50,
+          "mode": "premultiplied"
+        }
+      ]
+    },
+    "hurt": {
+      "frames": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "ticks": [
+        6,
+        8,
+        9,
+        8
+      ],
+      "loop_policy": "oneshot",
+      "entry_frame": 0,
+      "events": [
+        {
+          "at": 0,
+          "name": "impact"
+        },
+        {
+          "at": 3,
+          "name": "end"
+        }
+      ],
+      "hitstop_ticks": 2,
+      "role": "player",
+      "transitions": [
+        {
+          "to": "idle",
+          "entry_frame": 0,
+          "dissolve_ms": 50,
+          "mode": "premultiplied"
+        }
+      ]
+    },
+    "attack": {
+      "frames": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "ticks": [
+        6,
+        8,
+        3,
+        7,
+        6,
+        6
+      ],
+      "loop_policy": "oneshot",
+      "entry_frame": 0,
+      "events": [
+        {
+          "at": 0,
+          "name": "in"
+        },
+        {
+          "at": 1,
+          "name": "tell"
+        },
+        {
+          "at": 2,
+          "name": "hit",
+          "data": {
+            "damage": 1
+          }
+        },
+        {
+          "at": 2,
+          "name": "sfx",
+          "data": {
+            "cue": "slash_whoosh"
+          }
+        },
+        {
+          "at": 3,
+          "name": "active_end"
+        },
+        {
+          "at": 4,
+          "name": "cancel"
+        },
+        {
+          "at": 5,
+          "name": "end"
+        }
+      ],
+      "keys": {
+        "wind_start": 0,
+        "wind_peak": 1,
+        "strike": 2,
+        "recover": 4,
+        "end": 5
+      },
+      "hitstop_ticks": 3,
+      "role": "player",
+      "transitions": [
+        {
+          "to": "idle",
+          "entry_frame": 0,
+          "dissolve_ms": 50,
+          "mode": "premultiplied"
+        }
+      ]
+    }
+  },
+  "states": {
+    "idle": "idle",
+    "moving": "ninja_run",
+    "jump": "jump",
+    "hurt": "hurt",
+    "attack": "attack"
+  },
+  "sampling": "linear",
+  "pixel_art": false,
+  "art_source": "host_image",
+  "body_height_px": 256,
+  "shadow": {
+    "rx": 48,
+    "ry": 12,
+    "opacity": 0.35
+  }
+}

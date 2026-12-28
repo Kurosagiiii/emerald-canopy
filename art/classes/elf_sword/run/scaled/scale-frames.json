@@ -1,0 +1,407 @@
+{
+  "schema": "generate2dsprite.scale_frames.v1",
+  "scale": 0.30117647058823527,
+  "scale_from": "neutral",
+  "target_body_px": 256.0,
+  "resampler": "lanczos",
+  "canvas": [
+    334,
+    279
+  ],
+  "anchor_px": [
+    177,
+    268
+  ],
+  "padding": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "base_canvas": null,
+  "base_anchor_px": null,
+  "needed_padding": null,
+  "margin": 10,
+  "anchor_mode": "stance",
+  "source_anchor": [
+    721.0,
+    957.0
+  ],
+  "reference_frame": 0,
+  "root_lock": "stance",
+  "lock": [],
+  "row_baseline": true,
+  "shift_quantum": 1,
+  "alpha_threshold": 16,
+  "frames_per_row": 2,
+  "torso": {
+    "colors": [],
+    "band": [
+      0.4,
+      0.6
+    ],
+    "method": "trunk"
+  },
+  "frames": [
+    {
+      "source": {
+        "path": "../raw-sheet.jpg",
+        "sha256": "3a6e95f05547e3ec95e6b8457c7bbe878b9102ef454c6421928c660ccf5fa0e9",
+        "bytes": 1667223
+      },
+      "cell": [
+        0,
+        0
+      ],
+      "output": {
+        "path": "frames/frame-00.png",
+        "sha256": "feaea2056d921a0f330e2be32402b0f9cdcb4cdaace78e02391f480b5c6749a9",
+        "bytes": 59434
+      },
+      "shift": [
+        0,
+        0
+      ],
+      "output_bbox": [
+        10,
+        12,
+        207,
+        268
+      ],
+      "turn_slide_px": 0.0,
+      "turn_slide_output_px": 1.0,
+      "measure": {
+        "bbox": [
+          168,
+          107,
+          819,
+          957
+        ],
+        "ground": 957,
+        "body_height": 850,
+        "stance_x": 721.0,
+        "torso_x": 529.34,
+        "centroid_x": 531.02,
+        "hip_x": 473.5
+      }
+    },
+    {
+      "source": {
+        "path": "../raw-sheet.jpg",
+        "sha256": "3a6e95f05547e3ec95e6b8457c7bbe878b9102ef454c6421928c660ccf5fa0e9",
+        "bytes": 1667223
+      },
+      "cell": [
+        0,
+        1
+      ],
+      "output": {
+        "path": "frames/frame-01.png",
+        "sha256": "26ffa38ff86580b3f044aa557b15b1f5bab3cc15bd7dc059e6688cc8ef591f65",
+        "bytes": 58415
+      },
+      "shift": [
+        124,
+        0
+      ],
+      "output_bbox": [
+        157,
+        10,
+        324,
+        269
+      ],
+      "turn_slide_px": 0.471,
+      "turn_slide_output_px": 0.0,
+      "measure": {
+        "bbox": [
+          243,
+          102,
+          796,
+          960
+        ],
+        "ground": 960,
+        "body_height": 858,
+        "stance_x": 308.5,
+        "torso_x": 527.89,
+        "centroid_x": 522.74,
+        "hip_x": 508.5
+      }
+    },
+    {
+      "source": {
+        "path": "../raw-sheet.jpg",
+        "sha256": "3a6e95f05547e3ec95e6b8457c7bbe878b9102ef454c6421928c660ccf5fa0e9",
+        "bytes": 1667223
+      },
+      "cell": [
+        1,
+        0
+      ],
+      "output": {
+        "path": "frames/frame-02.png",
+        "sha256": "c2f9da149d9bdce2f1a348614ccb56ed3814d62fbcb1509976b679ad9b0f0709",
+        "bytes": 58849
+      },
+      "shift": [
+        2,
+        2
+      ],
+      "output_bbox": [
+        12,
+        12,
+        206,
+        269
+      ],
+      "turn_slide_px": 0.988,
+      "turn_slide_output_px": 1.0,
+      "measure": {
+        "bbox": [
+          168,
+          100,
+          810,
+          954
+        ],
+        "ground": 954,
+        "body_height": 854,
+        "stance_x": 716.0,
+        "torso_x": 526.9,
+        "centroid_x": 529.39,
+        "hip_x": 471.5
+      }
+    },
+    {
+      "source": {
+        "path": "../raw-sheet.jpg",
+        "sha256": "3a6e95f05547e3ec95e6b8457c7bbe878b9102ef454c6421928c660ccf5fa0e9",
+        "bytes": 1667223
+      },
+      "cell": [
+        1,
+        1
+      ],
+      "output": {
+        "path": "frames/frame-03.png",
+        "sha256": "2edba036a55f3d26c6c933a8efdd007b2877998ae18a6578f6f74e232edd2d98",
+        "bytes": 55957
+      },
+      "shift": [
+        102,
+        2
+      ],
+      "output_bbox": [
+        143,
+        13,
+        300,
+        269
+      ],
+      "turn_slide_px": 0.198,
+      "turn_slide_output_px": 1.0,
+      "measure": {
+        "bbox": [
+          272,
+          106,
+          789,
+          952
+        ],
+        "ground": 952,
+        "body_height": 846,
+        "stance_x": 382.0,
+        "torso_x": 530.06,
+        "centroid_x": 525.2,
+        "hip_x": 510.0
+      }
+    }
+  ],
+  "transitions": {
+    "pairs": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "before": [
+      13.838,
+      13.477,
+      13.607,
+      14.839
+    ],
+    "after": [
+      54.983,
+      54.423,
+      52.883,
+      53.343
+    ],
+    "metric": "forge_core.transition_mae (premultiplied RGBA) on one shared crop"
+  },
+  "seam": {
+    "before": {
+      "frames": 4,
+      "seam": 14.838849874602966,
+      "adjacent_median": 13.606861660140043,
+      "adjacent_p95": 13.814640718570091,
+      "adjacent_max": 13.837727280617875,
+      "seam_over_median": 1.0905416873658613,
+      "seam_over_p95": 1.0741393986928736,
+      "method": "premultiplied RGBA mean absolute difference (0-255); seam = last -> first"
+    },
+    "after": {
+      "frames": 4,
+      "seam": 53.34305524413243,
+      "adjacent_median": 54.422882342814916,
+      "adjacent_p95": 54.92698432669676,
+      "adjacent_max": 54.98299565823919,
+      "seam_over_median": 0.9801585830776005,
+      "seam_over_p95": 0.9711630066354384,
+      "method": "premultiplied RGBA mean absolute difference (0-255); seam = last -> first"
+    }
+  },
+  "input": {
+    "sheet": {
+      "sha256": "3a6e95f05547e3ec95e6b8457c7bbe878b9102ef454c6421928c660ccf5fa0e9",
+      "size": [
+        2048,
+        2048
+      ],
+      "source_mode": "RGB",
+      "bit_depth": 8,
+      "conversion": "RGB -> RGBA",
+      "keyed": {
+        "key": "magenta",
+        "quality": "soft",
+        "key_rgb": [
+          255,
+          1,
+          254
+        ],
+        "opaque_key_px": 0
+      }
+    },
+    "slicing": {
+      "method": "ownership (forge_core.ownership_slice, haze drop): solid components to the cell holding most of their pixels, soft pixels to the owner they reach through soft pixels; nominal cell origin plus one shared padding",
+      "haze": "drop",
+      "threshold": 127,
+      "min_area": 64,
+      "attach_radius": 6,
+      "cells_used": 4,
+      "unused_cells_px": 0,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "canvas": [
+        1024,
+        1024
+      ],
+      "frame_origins_in_sheet": [
+        [
+          0,
+          0
+        ],
+        [
+          1024,
+          0
+        ],
+        [
+          0,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "dropped_px": 0,
+      "dropped_max_alpha": 0
+    }
+  },
+  "profile": null,
+  "qa": {
+    "status": "pass",
+    "method": "one pinned resample per frame (forge_core.resample_rgba) on a work canvas holding every frame, then one crop; the crop is checked to keep every visible pixel",
+    "notProven": [
+      "That the locked feature (torso, stance, hip) is the right root for this action.",
+      "Pose quality and smoothness: review scale-review.png and play the clip."
+    ],
+    "checks": [
+      {
+        "id": "no_clipping",
+        "status": "pass",
+        "value": 0,
+        "threshold": 0,
+        "note": "every visible source pixel is on the canvas"
+      },
+      {
+        "id": "integer_nearest",
+        "status": "skipped",
+        "value": null,
+        "threshold": "N or 1/N"
+      },
+      {
+        "id": "registration",
+        "status": "pass",
+        "value": {
+          "horizontal": "stance",
+          "vertical": "row-baseline",
+          "row_grounds": {
+            "0": 960,
+            "1": 954
+          },
+          "feature_values": [
+            721.0,
+            308.5,
+            716.0,
+            382.0
+          ]
+        },
+        "threshold": null,
+        "note": "per-frame whole-pixel shifts against the reference frame"
+      },
+      {
+        "id": "turn_slide",
+        "status": "pass",
+        "value": {
+          "design": 0.988,
+          "output": 1.0
+        },
+        "threshold": null,
+        "note": "2 x |stance x - anchor x| in output px, before (design) and after pixel sampling (output); 0 means a mirrored turn keeps the feet in place"
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../raw-sheet.jpg",
+        "sha256": "3a6e95f05547e3ec95e6b8457c7bbe878b9102ef454c6421928c660ccf5fa0e9",
+        "bytes": 1667223
+      }
+    ],
+    "outputs": [
+      {
+        "path": "scale-review.png",
+        "sha256": "65b7e78110a5692830484a73ba895a848ce4c64059c68cfa679f4a2fa2f47dfc",
+        "bytes": 198775
+      }
+    ],
+    "tool": {
+      "name": "scale_frames.py",
+      "version": "1.1.2"
+    }
+  },
+  "tool": {
+    "name": "scale_frames.py",
+    "version": "1.1.2"
+  }
+}

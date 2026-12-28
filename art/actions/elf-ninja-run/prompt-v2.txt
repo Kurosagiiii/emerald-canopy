@@ -1,0 +1,30 @@
+Create ONE wide landscape sprite sheet (16:9 aspect ratio) containing exactly 8 poses of ONE high-speed forward-leaning sprint dash (torso pitched sharply forward, BOTH arms stretched straight back behind the body) of the SAME elf character from the attached reference image, arranged in a clean invisible grid of 2 rows x 4 columns, read left to right, top row first.
+
+Reference role: The attached image (`master.png`) is the approved master still of this exact character. Reproduce the exact same compact elf adventurer about four and a half heads tall with very long uncovered pointed ears swept backward, warm golden-blonde hair in a tidy half-up tail, fair warm skin, bright amber-hazel eyes, wearing a rich forest-green adventurer robe with the hood down behind the shoulders, moss-green trim, dark-brown leather belt with a small antique-brass buckle, brown leather wrist cuffs, mid-calf split hem, dark charcoal-brown leggings, and sturdy laced chestnut-brown knee-high boots with folded cuffs and dark umber soles, unarmed. Match the attached image's exact HD 2D hand-painted cel-shaded sprite style, crisp sharp dark outlines, colours, and proportions in every single pose.
+
+FORWARD-LEANING ARMS-BACK SPRINT POSE (critical across ALL 8 frames):
+- Torso pitched sharply forward at a low, fast ~40-degree leaning dash angle facing RIGHT, chin tucked forward, sharp focused eyes locked straight RIGHT.
+- BOTH arms swept STRAIGHT BACK behind the torso (elbows straight, wrists relaxed, open fingers trailing behind toward the LEFT edge; NEAR arm normal bright forest-green sleeve in front, FAR arm clearly darker olive-green sleeve slightly offset behind/higher so both arms stay clearly visible). Never bend arms forward across the chest!
+- Long pointed ears, golden-blonde hair tail, and the split tail of the forest-green robe trail straight backward almost horizontally to the LEFT from running momentum.
+
+No weapons, no effects, no motion blur, no speed lines, no dust, no wind streaks, no text, no numbers, no labels, no watermark, no signature, no UI, no grid lines, no cell borders, no separator lines, no boxes, no ground line, no ground shadow, no pink, no purple, no magenta on the character.
+
+CRITICAL NEAR/FAR LEG ALTERNATION (do NOT repeat top row in bottom row!):
+- NEAR leg (viewer's side, drawn IN FRONT of the robe hem) = NORMAL BRIGHT warm chestnut-brown boot.
+- FAR leg (away side, drawn BEHIND the body/robe) = CLEARLY ONE SHADE DARKER espresso-brown boot.
+
+Top row (poses 0-3, NEAR bright leg drives forward FIRST):
+0 (row 1, col 1) - Contact (NEAR bright forward): NEAR bright leg lunges far forward to the RIGHT with heel landing low; FAR dark leg trails far straight back behind to the LEFT with toe off the ground; both arms straight back.
+1 (row 1, col 2) - Down / Drive (NEAR bright planted): NEAR bright leg planted bent directly under the leaning torso bearing full weight; FAR dark leg bent tightly folded high behind; body slightly lower; both arms straight back.
+2 (row 1, col 3) - Passing / Push-off (NEAR pushing back): NEAR bright leg pushes straight backward off the toe; FAR dark knee drives forward past the NEAR leg underneath the robe hem; both arms straight back.
+3 (row 1, col 4) - Flight (airborne, FAR dark reaching): BOTH boots lifted completely off the ground; body at its highest point; FAR dark leg reaches far forward to the RIGHT; NEAR bright leg trails high straight back behind; both arms straight back.
+
+Bottom row (poses 4-7, FAR dark leg drives forward FIRST — exact OPPOSITE half-cycle of top row!):
+4 (row 2, col 1) - Contact (FAR dark forward): FAR dark leg lunges far forward to the RIGHT with heel landing low; NEAR bright leg trails far straight back behind to the LEFT with toe off the ground; both arms straight back.
+5 (row 2, col 2) - Down / Drive (FAR dark planted): FAR dark leg planted bent directly under the leaning torso bearing full weight; NEAR bright leg bent tightly folded high behind; body slightly lower; both arms straight back.
+6 (row 2, col 3) - Passing / Push-off (FAR pushing back): FAR dark leg pushes straight backward off the toe; NEAR bright knee drives forward past the FAR leg underneath the robe hem; both arms straight back.
+7 (row 2, col 4) - Flight (airborne, NEAR bright reaching): BOTH boots lifted completely off the ground; body at its highest point; NEAR bright leg reaches far forward to the RIGHT; FAR dark leg trails high straight back behind; both arms straight back.
+
+Cell containment: 8 equal invisible cells (2 rows x 4 columns). Place ONE complete character centred inside each invisible cell at identical anatomical scale and head size, keeping natural vertical run bob (contact/down lower, flight higher). Leave generous empty solid magenta margin (at least 12–15%) on EVERY side of EVERY invisible cell so no fingertips, robe tails, hair, ears, or boots ever touch or cross a cell boundary or canvas edge. Solid fully opaque pixels inside the character.
+
+Background: pure flat solid magenta #FF00FF everywhere outside the 8 poses, no gradients, no checkerboard, no shadows.

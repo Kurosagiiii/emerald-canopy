@@ -1,0 +1,169 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "created": "2026-12-28T18:17:48.523Z",
+  "name": "elf_archer",
+  "subject": "the evolved elf Windbow Ranger archer, full body",
+  "identity_recap": "compact elf Windbow Ranger archer with the same golden-blonde half-up tail, long uncovered pointed ears, amber-hazel eyes, moss-green and tan leather scout tunic, hunter-green short cape, leather shoulder guard, hip pouches, back quiver of emerald-fletched arrows, tracker boots, and carved yew-and-emerald recurve bow",
+  "facing": "right",
+  "view": "side view (profile to slight three-quarter)",
+  "finish": "hd",
+  "class": "hero",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 788,
+    "top_margin_px": 138,
+    "lead_px": 0,
+    "preset": "hero",
+    "subject_bbox": [
+      232,
+      138,
+      792,
+      926
+    ],
+    "anchor": [
+      512.5,
+      926.0
+    ],
+    "opaque_area_px": 184972,
+    "width_limited": false
+  },
+  "key": "#FF00FF",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "a526727badeb812c79fc9678167e062ba718425b28ddbc0527eec2864c7e7508",
+      "bytes": 399120,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "ecd7fb4353cfb81b902882e3eecad945393d26454f736f3ced9a4781a3fcfdee",
+      "bytes": 463488,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.jpg",
+      "sha256": "e0d9189defb59a0071e1a2c76ed7392c05c8ee202e7907f35daee8acedb32ff0",
+      "bytes": 1297579,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "4f7524a46084f8f24f22899bdb171e22a71162f7bb916eab8fb7423b0fbdafb5",
+      "bytes": 2952
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "8ed62a427da6475a257b76ec7aab4d15923afe1162596e6d2730cc555fa2e148",
+      "bytes": 3355
+    }
+  },
+  "references": [
+    {
+      "role": "identity",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619,
+      "what": "the approved base elf hero; keep the exact same face, long pointed ears, golden-blonde hair, four-and-a-half-heads build, and HD 2D cel-shaded outline style"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "source_subject_bbox": [
+      460,
+      270,
+      1584,
+      1852
+    ],
+    "crop_box": [
+      454,
+      264,
+      1590,
+      1858
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.49810366624525915,
+    "offset": [
+      2.9380530973451755,
+      3.512010113780036
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "box",
+    "premultiplied": true,
+    "alpha_floor_px": 0,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      255,
+      0,
+      255
+    ]
+  },
+  "route": "google-flow-nano-banana-3",
+  "provenance": {
+    "command": "prompt",
+    "run": "../prompt",
+    "take": null,
+    "source_name": "raw-flow.jpg",
+    "source_sha256": "e0d9189defb59a0071e1a2c76ed7392c05c8ee202e7907f35daee8acedb32ff0",
+    "media": null,
+    "media_cli_source": null,
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        255.0,
+        1.0,
+        254.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.8185462951660156,
+      "distance_from_declared": 1.41
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.052231832190078535,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 754425
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

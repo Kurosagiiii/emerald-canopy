@@ -1,0 +1,37 @@
+{
+  "schema": "generate2dsprite.master_run.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "command": "prompt",
+  "created": "2026-12-28T16:32:41.074Z",
+  "name": "thornhorn_boss",
+  "class": "boss",
+  "finish": "hd",
+  "facing": "left",
+  "key": "#FF00FF",
+  "prompt": {
+    "path": "prompt.txt",
+    "sha256": "662adb138db7bccfbbfe8fc3f6f9bca9ebf6b4bf9641a41e7eab91d92b0bce87",
+    "bytes": 3298
+  },
+  "spec": {
+    "path": "spec.json",
+    "sha256": "bacc5399e555f003890d8c24ebe24c2d1e1ec431e2d693cc338b1cee8a992dad",
+    "bytes": 2808
+  },
+  "references": [
+    {
+      "role": "style",
+      "ordinal": "FIRST",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619
+    }
+  ],
+  "media": null,
+  "takes": [],
+  "status": "ok",
+  "warnings": []
+}

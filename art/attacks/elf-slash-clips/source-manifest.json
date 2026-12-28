@@ -1,0 +1,56 @@
+{
+  "schema": "generate2dsprite.animation_clips.v2",
+  "frames": [
+    {"name": "key-1-anticipation", "file": "frames/frame-00.png"},
+    {"name": "key-2-windup", "file": "frames/frame-01.png"},
+    {"name": "key-3-slash-peak", "file": "frames/frame-02.png"},
+    {"name": "key-4-follow-through", "file": "frames/frame-03.png"},
+    {"name": "key-5-recovery", "file": "frames/frame-04.png"},
+    {"name": "key-6-standing", "file": "frames/frame-05.png"}
+  ],
+  "anchor_px": [107, 274],
+  "clips": {
+    "attack": {
+      "frames": [0, 1, 2, 3, 4, 5],
+      "ticks": [6, 8, 3, 7, 6, 6],
+      "loop_policy": "oneshot",
+      "entry_frame": 0,
+      "events": [
+        {"at": 0, "name": "in"},
+        {"at": 1, "name": "tell"},
+        {"at": 2, "name": "hit", "data": {"damage": 1}},
+        {"at": 2, "name": "sfx", "data": {"cue": "slash_whoosh"}},
+        {"at": 3, "name": "active_end"},
+        {"at": 4, "name": "cancel"},
+        {"at": 5, "name": "end"}
+      ],
+      "keys": {
+        "wind_start": 0,
+        "wind_peak": 1,
+        "strike": 2,
+        "recover": 4,
+        "end": 5
+      },
+      "hitstop_ticks": 3,
+      "role": "player",
+      "transitions": [
+        {"to": "idle", "entry_frame": 0, "dissolve_ms": 50, "mode": "premultiplied"}
+      ]
+    },
+    "idle": {
+      "frames": [5],
+      "ticks": [30],
+      "loop_policy": "cycle",
+      "role": "player"
+    }
+  },
+  "states": {
+    "attack": "attack",
+    "idle": "idle"
+  },
+  "sampling": "linear",
+  "pixel_art": false,
+  "art_source": "host_image",
+  "body_height_px": 256,
+  "shadow": {"rx": 48, "ry": 12, "opacity": 0.35}
+}

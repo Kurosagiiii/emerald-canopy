@@ -1,0 +1,30 @@
+{
+  "elf_base": {
+    "fw": 239,
+    "fh": 277,
+    "ax": 149,
+    "ay": 267,
+    "frames": 4
+  },
+  "elf_sword": {
+    "fw": 245,
+    "fh": 292,
+    "ax": 118,
+    "ay": 282,
+    "frames": 4
+  },
+  "elf_archer": {
+    "fw": 258,
+    "fh": 291,
+    "ax": 134,
+    "ay": 281,
+    "frames": 4
+  },
+  "elf_magic": {
+    "fw": 233,
+    "fh": 270,
+    "ax": 101,
+    "ay": 260,
+    "frames": 4
+  }
+}

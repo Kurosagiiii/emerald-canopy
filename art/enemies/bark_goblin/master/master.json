@@ -1,0 +1,169 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "created": "2026-12-28T17:20:27.575Z",
+  "name": "bark_goblin",
+  "subject": "a forest bark goblin skirmisher, full body",
+  "identity_recap": "wiry hunched olive-ash bark goblin skirmisher about three heads tall with jagged ears, scowling amber eyes, bark shoulder pauldrons, russet leather harness, hide boots, and a crude notched rusted-iron cleaver in its near hand",
+  "facing": "left",
+  "view": "side view (profile to slight three-quarter)",
+  "finish": "hd",
+  "class": "mob",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 471,
+    "top_margin_px": 406,
+    "lead_px": 100,
+    "preset": "mob",
+    "subject_bbox": [
+      472,
+      406,
+      752,
+      877
+    ],
+    "anchor": [
+      623.0,
+      877.0
+    ],
+    "opaque_area_px": 72821,
+    "width_limited": false
+  },
+  "key": "#FF00FF",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "4856a6c3bfb35e77ca58f8ec52a0749ac95e822ce18f2422d40ef7a5ee0a6321",
+      "bytes": 181729,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "48ce4b55902a2b48ed08e989ac512ac31a7743c151646455299c7a5f1c1bb18d",
+      "bytes": 210269,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.jpg",
+      "sha256": "807a355180518f33971e5a01d17decfc7028660e6c8f37389ed2ed5bb44a3e79",
+      "bytes": 1323892,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "a2d82dcbbf663d2118afd21932fbdd9cc96d6716156c02fa4521e7ff3151509a",
+      "bytes": 2313
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "64876a3d2c18bc2feaecacfaad13b937ca84c583fd350f7d6801995a7cd370fa",
+      "bytes": 3019
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619,
+      "what": "the approved player hero sprite; match only its crisp HD 2D hand-painted cel shading, controlled palette saturation, and dark outline weight"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "source_subject_bbox": [
+      658,
+      541,
+      1445,
+      1864
+    ],
+    "crop_box": [
+      652,
+      535,
+      1451,
+      1870
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.35600907029478457,
+    "offset": [
+      237.65646258503403,
+      213.39909297052154
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "box",
+    "premultiplied": true,
+    "alpha_floor_px": 0,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      255,
+      0,
+      255
+    ]
+  },
+  "route": "google-flow-nano-banana-3",
+  "provenance": {
+    "command": "prompt",
+    "run": "../prompt-v2",
+    "take": null,
+    "source_name": "raw-flow.jpg",
+    "source_sha256": "807a355180518f33971e5a01d17decfc7028660e6c8f37389ed2ed5bb44a3e79",
+    "media": null,
+    "media_cli_source": null,
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        255.0,
+        1.0,
+        255.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.8607058525085449,
+      "distance_from_declared": 1.0
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.04333729917543772,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 580793
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

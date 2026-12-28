@@ -1,0 +1,14 @@
+Create ONE square sprite sheet (1:1 aspect ratio) containing exactly 4 poses of ONE heavy two-fist ground slam attack of the EXACT same mossy stone guardian golem from the attached reference image (`master.png`), arranged in a clean invisible 2x2 grid (read left to right, top row first).
+
+Reference role: The attached image is the approved master still of this moss golem. Keep the exact same bulky square-shouldered slate-grey granite block body bound by dark-brown twisting roots, lush olive-moss drapes on shoulders and brow, narrow golden-amber visor eyes, carved amber chest rune, massive oversized stone gauntlet fists, and short pillar stone feet. Match exact HD 2D cel-shaded style, dark outline weight, and colours.
+
+Facing LEFT in all 4 poses. NO shockwave effects, NO rocks flying, NO dust clouds, NO glow blur, NO ground line, NO shadow, NO text, NO numbers, NO grid lines, NO borders, NO pink, NO purple, NO magenta on the character.
+
+The 4 phases (left to right, top row first):
+1 (top-left) - Wind-up tell: massive torso arched slightly back and up, BOTH huge granite fists raised HIGH overhead behind the mossy shoulders coiled to crush downward, solid amber visor eyes glaring LEFT, pillar feet planted firmly wide.
+2 (top-right) - Overhead smash / Mid-drop: colossal fists swinging fiercely downward-left together, hunched stone shoulders driving downward, knees bending hard into the slam.
+3 (bottom-left) - Ground slam impact: BOTH massive stone fists slammed flat down onto the invisible ground line in front of the bent knees to the LEFT, back hunched low, moss drapes shifted forward over the brow from impact, amber chest rune visible.
+4 (bottom-right) - Recovery: prying massive fists back up cleanly into the exact heavy grounded guard stance from the attached reference image.
+
+4 equal invisible cells (2x2), consistent scale and ground baseline per row, generous empty solid magenta margin (at least 15%) on every side of every cell, nothing touching any cell edge or outer border.
+Background: pure flat solid magenta #FF00FF everywhere outside the 4 poses.

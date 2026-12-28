@@ -1,0 +1,17 @@
+Create ONE square sprite sheet (1:1 aspect ratio) containing exactly 4 poses of the SAME character arranged in a clean invisible grid of 2 rows x 2 columns, read left to right, top row first.
+
+Reference role: The attached image is the approved master still of this exact character. Reproduce the exact same compact elf adventurer about four and a half heads tall with very long uncovered pointed ears swept backward, warm golden-blonde hair in a tidy half-up tail, fair warm skin, bright amber-hazel eyes, wearing a rich forest-green adventurer robe with the hood down behind the shoulders, moss-green trim, dark-brown leather belt with a small antique-brass buckle, brown leather wrist cuffs, mid-calf split hem, dark charcoal-brown leggings, and sturdy laced chestnut-brown knee-high boots with folded cuffs and dark umber soles, unarmed. Match the attached image's exact HD 2D hand-painted game sprite style, crisp sharp edges, dark outline weight, cel shading, colours, and proportions in every pose.
+
+No weapons, no effects, no text, no numbers, no labels, no watermark, no signature, no UI, no grid lines, no cell borders, no separator lines, no boxes, no ground line, no ground shadow, no pink, no purple, no magenta on the character.
+
+Facing and limb rule: SIDE VIEW facing RIGHT in all 4 poses. Both feet stay completely PLANTED in the exact same spot on the invisible ground line across all 4 poses (never step or slide horizontally). NEAR arm/leg (viewer side) at normal brightness in front; FAR arm/leg (away side) one shade darker behind. Keep head size, robe length, ear length, and stance width identical in all 4 poses.
+
+The 4 poses of a subtle breathing IDLE loop (left to right, top row first):
+1 (top-left) - Neutral: exact match to the approved standing pose in the attached reference image; calm upright posture, knees slightly relaxed, arms relaxed slightly away from the sides, hands open, golden hair tail resting neutrally.
+2 (top-right) - Inhale peak: chest and shoulders gently lifted up a tiny bit, head raised slightly and chin level, robe collar and belt resting slightly higher, arms lifted slightly outward from the torso, golden hair tail and split robe hem slightly settled backward.
+3 (bottom-left) - Accent / alert breeze: torso at neutral height with a gentle calm exhale, slight gentle rightward breeze lifts the tips of the golden hair tail and back split edge of the green robe slightly to the LEFT, NEAR fingers relaxed slightly more open, eyes calm and focused RIGHT.
+4 (bottom-right) - Return settle: shoulders and chest drop slightly lower than neutral on exhale (knees softly cushioned), hair tail and robe hem settling smoothly back downward to bridge seamlessly back into pose 1.
+
+Cell containment: 4 equal invisible square cells (2 rows x 2 columns). Place ONE complete character centred inside each cell at identical scale, feet on one shared invisible horizontal baseline per row, at least 15 percent empty magenta margin on EVERY side of EVERY cell. Nothing touches or crosses any cell boundary or canvas edge. Solid fully opaque pixels inside the character.
+
+Background: solid flat pure magenta #FF00FF everywhere outside the 4 poses, no gradients, no checkerboard, no shadows.

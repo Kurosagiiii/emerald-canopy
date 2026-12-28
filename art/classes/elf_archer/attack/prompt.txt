@@ -1,0 +1,14 @@
+Create ONE square sprite sheet (1:1 aspect ratio) containing exactly 4 poses of ONE recurve bow shooting attack of the EXACT same elf Windbow Ranger archer from the attached reference image, arranged in a clean invisible 2x2 grid (read left to right, top row first).
+
+Reference role: The attached image is the approved master still of this elf Windbow Ranger. Keep the EXACT same face, amber-hazel eyes, golden-blonde half-up tail hair, very long uncovered pointed ears swept backward, moss-green and tan stitched leather scout tunic, short hunter-green cape (NO hood over head), back quiver with white-and-emerald fletched arrows, utility belt pouches, archery bracer, chestnut-brown tracker boots, and carved emerald-and-yew recurve bow held in the FAR hand. Match exact HD 2D cel-shaded style, dark outline weight, and colours in all 4 poses.
+
+Facing RIGHT in all 4 poses. NO loose flying arrows, NO glow aura, NO wind trail, NO motion blur, NO ground line, NO shadow, NO text, NO numbers, NO grid lines, NO borders, NO pink, NO purple, NO magenta on the character.
+
+The 4 phases (left to right, top row first):
+1 (top-left) - Nock & Raise: raising the carved recurve bow straight forward to the RIGHT with the FAR arm extended; NEAR hand pulling a white-and-emerald fletched arrow back from the shoulder quiver toward the bowstring; alert braced stance.
+2 (top-right) - Full draw peak: bow deeply curved under full tension aimed straight RIGHT; NEAR elbow pulled far back behind the cheek drawing the bowstring taut with the notched emerald-fletched arrow resting straight across the bow; focused eyes locked RIGHT.
+3 (bottom-left) - Release recoil: bowstring snapped straight (arrow already gone — empty bow!), NEAR hand opened backward past the ear from release recoil, short hunter-green cape flaring backward to the LEFT.
+4 (bottom-right) - Recovery: relaxing cleanly back into the exact poised archer idle stance from the attached reference image.
+
+4 equal invisible cells (2x2), consistent body scale and ground baseline per row, generous empty solid magenta margin (at least 15%) on EVERY side of EVERY cell, nothing touching any cell boundary or outer edge.
+Background: pure flat solid magenta #FF00FF everywhere outside the 4 poses.

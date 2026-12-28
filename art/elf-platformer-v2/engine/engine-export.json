@@ -1,0 +1,1175 @@
+{
+  "schema": "generate2dsprite.engine_export.v1",
+  "name": "elf_platformer_v2",
+  "tool": {
+    "name": "export_engine.py",
+    "version": "1.1.2"
+  },
+  "source": {
+    "path": "../clips/animation-clips.json",
+    "sha256": "de2e541fc5b259ee9ef0fb6c6f866390607cba7341d01c6f2fc0efb6d470d082",
+    "bytes": 54586,
+    "schema": "generate2dsprite.animation_clips.v2"
+  },
+  "targets": [
+    "aseprite-json",
+    "godot-spriteframes",
+    "godot-sprite3d"
+  ],
+  "frame_size": [
+    292,
+    290
+  ],
+  "anchor_px": [
+    135.0,
+    274.0
+  ],
+  "sampling": "linear",
+  "pixel_art": false,
+  "art_source": "host_image",
+  "shadow": {
+    "rx": 48,
+    "ry": 12,
+    "opacity": 0.35
+  },
+  "default_clip": "idle",
+  "atlas": {
+    "max_size": 4096,
+    "padding": 2,
+    "extrude": 1,
+    "pages": [
+      {
+        "index": 0,
+        "size": [
+          1482,
+          1472
+        ],
+        "cells": 22,
+        "clips": [
+          "idle",
+          "ninja_run",
+          "jump",
+          "hurt",
+          "attack"
+        ]
+      }
+    ]
+  },
+  "scale": {
+    "pixel_size": 0.006640625,
+    "subject_height_px": 256.0,
+    "world_height": 1.7,
+    "source": "--world-height",
+    "subject_height_source": "body_height_px"
+  },
+  "clips": {
+    "idle": {
+      "frames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "duration_ms": [
+        200,
+        167,
+        200,
+        166
+      ],
+      "total_duration_ms": 733,
+      "loop": true,
+      "loop_policy": "cycle",
+      "events_ms": [],
+      "page": 0,
+      "transition_hints": [
+        {
+          "to": "ninja_run",
+          "entry_frame": 0,
+          "entry_ms": 0,
+          "dissolve_ms": 33,
+          "dissolve_ticks": 2,
+          "mode": "premultiplied"
+        },
+        {
+          "to": "attack",
+          "entry_frame": 0,
+          "entry_ms": 0,
+          "dissolve_ms": 33,
+          "dissolve_ticks": 2,
+          "mode": "premultiplied"
+        },
+        {
+          "to": "jump",
+          "entry_frame": 0,
+          "entry_ms": 0,
+          "dissolve_ms": 33,
+          "dissolve_ticks": 2,
+          "mode": "premultiplied"
+        }
+      ],
+      "entry_frame": 0,
+      "entry_ms": 0,
+      "role": "player",
+      "tick_grid": {
+        "hz": 60,
+        "max_drift_ms": 0.333,
+        "frame_ticks": [
+          12,
+          10,
+          12,
+          10
+        ],
+        "zero_tick_positions": [],
+        "even": false,
+        "cycle_ticks": 43.98,
+        "cycle_aligned": false,
+        "method": "cumulative integer-ms frame boundaries rounded half-up to the nearest tick"
+      },
+      "ticks": [
+        12,
+        10,
+        12,
+        10
+      ],
+      "tick_hz": 60,
+      "aseprite": {
+        "file": "elf_platformer_v2.json",
+        "from": 0,
+        "to": 3
+      },
+      "godot": {
+        "speed": 60.0,
+        "basis": "ticks at 60 Hz",
+        "relative_durations": [
+          12.0,
+          10.0,
+          12.0,
+          10.0
+        ]
+      },
+      "sprite3d": {
+        "action": "idle",
+        "contract": "action-idle.json",
+        "speed": 60.0,
+        "basis": "ticks at 60 Hz"
+      }
+    },
+    "ninja_run": {
+      "frames": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "duration_ms": [
+        67,
+        66,
+        67,
+        67
+      ],
+      "total_duration_ms": 267,
+      "loop": true,
+      "loop_policy": "cycle",
+      "events_ms": [
+        {
+          "name": "step_l",
+          "at_ms": 0,
+          "at": 0,
+          "position": 0
+        }
+      ],
+      "page": 0,
+      "transition_hints": [
+        {
+          "to": "idle",
+          "entry_frame": 0,
+          "entry_ms": 0,
+          "dissolve_ms": 50,
+          "dissolve_ticks": 3,
+          "mode": "premultiplied"
+        },
+        {
+          "to": "jump",
+          "entry_frame": 0,
+          "entry_ms": 0,
+          "dissolve_ms": 33,
+          "dissolve_ticks": 2,
+          "mode": "premultiplied"
+        },
+        {
+          "to": "attack",
+          "entry_frame": 0,
+          "entry_ms": 0,
+          "dissolve_ms": 33,
+          "dissolve_ticks": 2,
+          "mode": "premultiplied"
+        }
+      ],
+      "entry_frame": 0,
+      "entry_ms": 0,
+      "role": "player",
+      "tick_grid": {
+        "hz": 60,
+        "max_drift_ms": 0.333,
+        "frame_ticks": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "zero_tick_positions": [],
+        "even": true,
+        "cycle_ticks": 16.02,
+        "cycle_aligned": false,
+        "method": "cumulative integer-ms frame boundaries rounded half-up to the nearest tick"
+      },
+      "ticks": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "tick_hz": 60,
+      "aseprite": {
+        "file": "elf_platformer_v2.json",
+        "from": 4,
+        "to": 7
+      },
+      "godot": {
+        "speed": 60.0,
+        "basis": "ticks at 60 Hz",
+        "relative_durations": [
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ]
+      },
+      "sprite3d": {
+        "action": "ninja_run",
+        "contract": "action-ninja_run.json",
+        "speed": 60.0,
+        "basis": "ticks at 60 Hz"
+      }
+    },
+    "jump": {
+      "frames": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "duration_ms": [
+        133,
+        134,
+        133,
+        167
+      ],
+      "total_duration_ms": 567,
+      "loop": false,
+      "loop_policy": "oneshot",
+      "events_ms": [
+        {
+          "name": "in",
+          "at_ms": 0,
+          "at": 0,
+          "position": 0
+        },
+        {
+          "name": "impact",
+          "at_ms": 400,
+          "at": 3,
+          "position": 3
+        },
+        {
+          "name": "end",
+          "at_ms": 400,
+          "at": 3,
+          "position": 3
+        }
+      ],
+      "page": 0,
+      "transition_hints": [
+        {
+          "to": "idle",
+          "entry_frame": 0,
+          "entry_ms": 0,
+          "dissolve_ms": 50,
+          "dissolve_ticks": 3,
+          "mode": "premultiplied"
+        }
+      ],
+      "entry_frame": 0,
+      "entry_ms": 0,
+      "role": "player",
+      "tick_grid": {
+        "hz": 60,
+        "max_drift_ms": 0.333,
+        "frame_ticks": [
+          8,
+          8,
+          8,
+          10
+        ],
+        "zero_tick_positions": [],
+        "even": false,
+        "cycle_ticks": 34.02,
+        "cycle_aligned": false,
+        "method": "cumulative integer-ms frame boundaries rounded half-up to the nearest tick"
+      },
+      "ticks": [
+        8,
+        8,
+        8,
+        10
+      ],
+      "tick_hz": 60,
+      "aseprite": {
+        "file": "elf_platformer_v2.json",
+        "from": 8,
+        "to": 11
+      },
+      "godot": {
+        "speed": 60.0,
+        "basis": "ticks at 60 Hz",
+        "relative_durations": [
+          8.0,
+          8.0,
+          8.0,
+          10.0
+        ]
+      },
+      "sprite3d": {
+        "action": "jump",
+        "contract": "action-jump.json",
+        "speed": 60.0,
+        "basis": "ticks at 60 Hz"
+      }
+    },
+    "hurt": {
+      "frames": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "duration_ms": [
+        100,
+        133,
+        150,
+        134
+      ],
+      "total_duration_ms": 517,
+      "loop": false,
+      "loop_policy": "oneshot",
+      "events_ms": [
+        {
+          "name": "impact",
+          "at_ms": 0,
+          "at": 0,
+          "position": 0
+        },
+        {
+          "name": "end",
+          "at_ms": 383,
+          "at": 3,
+          "position": 3
+        }
+      ],
+      "page": 0,
+      "transition_hints": [
+        {
+          "to": "idle",
+          "entry_frame": 0,
+          "entry_ms": 0,
+          "dissolve_ms": 50,
+          "dissolve_ticks": 3,
+          "mode": "premultiplied"
+        }
+      ],
+      "entry_frame": 0,
+      "entry_ms": 0,
+      "hitstop_ticks": 2,
+      "hitstop_ms": 33,
+      "role": "player",
+      "tick_grid": {
+        "hz": 60,
+        "max_drift_ms": 0.333,
+        "frame_ticks": [
+          6,
+          8,
+          9,
+          8
+        ],
+        "zero_tick_positions": [],
+        "even": false,
+        "cycle_ticks": 31.02,
+        "cycle_aligned": false,
+        "method": "cumulative integer-ms frame boundaries rounded half-up to the nearest tick"
+      },
+      "ticks": [
+        6,
+        8,
+        9,
+        8
+      ],
+      "tick_hz": 60,
+      "aseprite": {
+        "file": "elf_platformer_v2.json",
+        "from": 12,
+        "to": 15
+      },
+      "godot": {
+        "speed": 60.0,
+        "basis": "ticks at 60 Hz",
+        "relative_durations": [
+          6.0,
+          8.0,
+          9.0,
+          8.0
+        ]
+      },
+      "sprite3d": {
+        "action": "hurt",
+        "contract": "action-hurt.json",
+        "speed": 60.0,
+        "basis": "ticks at 60 Hz"
+      }
+    },
+    "attack": {
+      "frames": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "duration_ms": [
+        100,
+        133,
+        50,
+        117,
+        100,
+        100
+      ],
+      "total_duration_ms": 600,
+      "loop": false,
+      "loop_policy": "oneshot",
+      "events_ms": [
+        {
+          "name": "in",
+          "at_ms": 0,
+          "at": 0,
+          "position": 0
+        },
+        {
+          "name": "tell",
+          "at_ms": 100,
+          "at": 1,
+          "position": 1
+        },
+        {
+          "name": "hit",
+          "at_ms": 233,
+          "at": 2,
+          "position": 2,
+          "data": {
+            "damage": 1
+          }
+        },
+        {
+          "name": "sfx",
+          "at_ms": 233,
+          "at": 2,
+          "position": 2,
+          "data": {
+            "cue": "slash_whoosh"
+          }
+        },
+        {
+          "name": "active_end",
+          "at_ms": 283,
+          "at": 3,
+          "position": 3
+        },
+        {
+          "name": "cancel",
+          "at_ms": 400,
+          "at": 4,
+          "position": 4
+        },
+        {
+          "name": "end",
+          "at_ms": 500,
+          "at": 5,
+          "position": 5
+        }
+      ],
+      "page": 0,
+      "transition_hints": [
+        {
+          "to": "idle",
+          "entry_frame": 0,
+          "entry_ms": 0,
+          "dissolve_ms": 50,
+          "dissolve_ticks": 3,
+          "mode": "premultiplied"
+        }
+      ],
+      "keys": {
+        "wind_start": 0,
+        "wind_peak": 1,
+        "strike": 2,
+        "recover": 4,
+        "end": 5
+      },
+      "keys_ms": {
+        "wind_start": 0,
+        "wind_peak": 100,
+        "strike": 233,
+        "recover": 400,
+        "end": 500
+      },
+      "entry_frame": 0,
+      "entry_ms": 0,
+      "hitstop_ticks": 3,
+      "hitstop_ms": 50,
+      "role": "player",
+      "tick_grid": {
+        "hz": 60,
+        "max_drift_ms": 0.333,
+        "frame_ticks": [
+          6,
+          8,
+          3,
+          7,
+          6,
+          6
+        ],
+        "zero_tick_positions": [],
+        "even": false,
+        "cycle_ticks": 36.0,
+        "cycle_aligned": true,
+        "method": "cumulative integer-ms frame boundaries rounded half-up to the nearest tick"
+      },
+      "ticks": [
+        6,
+        8,
+        3,
+        7,
+        6,
+        6
+      ],
+      "tick_hz": 60,
+      "aseprite": {
+        "file": "elf_platformer_v2.json",
+        "from": 16,
+        "to": 21
+      },
+      "godot": {
+        "speed": 60.0,
+        "basis": "ticks at 60 Hz",
+        "relative_durations": [
+          6.0,
+          8.0,
+          3.0,
+          7.0,
+          6.0,
+          6.0
+        ]
+      },
+      "sprite3d": {
+        "action": "attack",
+        "contract": "action-attack.json",
+        "speed": 60.0,
+        "basis": "ticks at 60 Hz"
+      }
+    }
+  },
+  "states": {
+    "idle": "idle",
+    "moving": "ninja_run",
+    "jump": "jump",
+    "hurt": "hurt",
+    "attack": "attack"
+  },
+  "unused_frames": [],
+  "mapping": {
+    "anchor_px": [
+      135.0,
+      274.0
+    ],
+    "frame_size": [
+      292,
+      290
+    ],
+    "anchor_normalized_top_left": [
+      0.4623287671232877,
+      0.9448275862068966
+    ],
+    "sampling": "linear",
+    "godot": {
+      "animated_sprite_2d": {
+        "centered": false,
+        "offset": [
+          -135.0,
+          -274.0
+        ],
+        "texture_filter": 2
+      },
+      "animated_sprite_3d": {
+        "centered": true,
+        "offset": [
+          11.0,
+          129.0
+        ],
+        "pixel_size": 0.006640625,
+        "texture_filter": 3
+      }
+    },
+    "unity": {
+      "pivot": [
+        0.4623287671232877,
+        0.05517241379310345
+      ],
+      "pixels_per_unit": 150.58823529411765,
+      "filter_mode": "Bilinear"
+    },
+    "phaser": {
+      "origin": [
+        0.4623287671232877,
+        0.9448275862068966
+      ],
+      "pixel_art": false
+    },
+    "pixi": {
+      "anchor": [
+        0.4623287671232877,
+        0.9448275862068966
+      ],
+      "scale_mode": "linear"
+    },
+    "pitch_compensation": {
+      "applies_to": "yaw-only (fixed-y) billboards seen by a pitched camera",
+      "formula": "scale_y = 1 / cos(camera_pitch), applied about the anchor"
+    }
+  },
+  "files": [
+    {
+      "path": "aseprite/elf_platformer_v2.png",
+      "sha256": "531f59e89401e754a3f145bea2b95c229ed4af4e4d83d3a0b48924935045502d",
+      "bytes": 1197646
+    },
+    {
+      "path": "aseprite/elf_platformer_v2.json",
+      "sha256": "a122e65d5153da870b2f840cd25140f8b7abfb309ec4f6038a50d751a58942bb",
+      "bytes": 10920
+    },
+    {
+      "path": "godot/elf_platformer_v2-atlas-00.png",
+      "sha256": "531f59e89401e754a3f145bea2b95c229ed4af4e4d83d3a0b48924935045502d",
+      "bytes": 1197646
+    },
+    {
+      "path": "godot/elf_platformer_v2.tres",
+      "sha256": "32d2e45c9f82a40d7a56b6d0e370825cc3c0322284d08381a99313e7112f8c8b",
+      "bytes": 5168
+    },
+    {
+      "path": "godot/elf_platformer_v2.tscn",
+      "sha256": "47cf442b8c30be311e354e97bce4027ea03fb00b9a626931bfbdf00808bc5933",
+      "bytes": 317
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-000.png",
+      "sha256": "0be78d8de24de7762768f4bd46b65c48f45c45ff400733e0ed73f4893183b60c",
+      "bytes": 46683
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-001.png",
+      "sha256": "ab33be8ecf8bbec2bf12ec52291ecb025205a1568b510e624790d1d7aeba8b83",
+      "bytes": 51353
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-002.png",
+      "sha256": "b96f958e11d74e9b6ee56a09df6d35448572e6d9a744c30117eb8880af14c926",
+      "bytes": 49034
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-003.png",
+      "sha256": "3a357fe673060b60c303bcf6486ae8813e93399ae38f54ec3b7409062dae572f",
+      "bytes": 48089
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-004.png",
+      "sha256": "3aeaeae9fd36360e4db75d1fcf1d3b5747068e7f6b9a93fe0a989d9840458a27",
+      "bytes": 58068
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-005.png",
+      "sha256": "6d58bb3db0476b43eef0e134dca8e9943f27b4547a0566da951ce48a7eee3a3f",
+      "bytes": 53787
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-006.png",
+      "sha256": "a052df4cab3ef83a3af5fe657cf29a8c1c83aa1cea884b6197696cd878319ce9",
+      "bytes": 58464
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-007.png",
+      "sha256": "cd313aba7e29a2da6fe0c284a9b36662ebda32d7f9b95bbd02f1a4b29eb0e6b4",
+      "bytes": 58043
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-008.png",
+      "sha256": "869fa2b14018b9b342105538a4f559876b0164970a656becc534690734d5be57",
+      "bytes": 61349
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-009.png",
+      "sha256": "b6f6e87ac548d281726734f0458000b307129b87878fce64c48840ed50cb88d9",
+      "bytes": 55687
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-010.png",
+      "sha256": "3d70b9d8e2b9b3c4767a7d3031be542110004d2df4b5d31e733f21be857d6190",
+      "bytes": 58405
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-011.png",
+      "sha256": "a721e40675ebdf6ed805c88914e6ce29ba806cd5d5d535147ff90e78d2c2e488",
+      "bytes": 57614
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-012.png",
+      "sha256": "8a899891f99104ac0f82bd68f9886c9535ab38a197dfeaa0daf133c0a1f3c8fd",
+      "bytes": 52734
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-013.png",
+      "sha256": "91eece3540c736c89ca9ee7a87cb7c53e569f12309208647748df7ca3e567ddd",
+      "bytes": 57005
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-014.png",
+      "sha256": "bed17e04e3b56886a8ec4b0dccf48b7e8f693f473288f5b81c48262365190b3e",
+      "bytes": 54097
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-015.png",
+      "sha256": "fcc70a1f9103f7742d0def09b223f2396066cf48ad38deb8591ba14f85081bc3",
+      "bytes": 50877
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-016.png",
+      "sha256": "5a7a50280e8400728e8933707b4a4a3088cf4b8488cfd26e323a25e1a6b8ed35",
+      "bytes": 53253
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-017.png",
+      "sha256": "2dbb9965ca31fe669d245fcd112003d8456e3158733eab7f6458e70519175592",
+      "bytes": 58815
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-018.png",
+      "sha256": "6414e1184c96a7b380f5e1f5390beb7348c3925bb1de24359a15b468dfce9548",
+      "bytes": 55987
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-019.png",
+      "sha256": "4aa3bda0bda91216604f86a351848f81b16ca9f9d31bd71b7a7645db512b7683",
+      "bytes": 56929
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-020.png",
+      "sha256": "913e019c68017d9bbf8ca2d973f04b27f895b758e13845a1bb242ad836961055",
+      "bytes": 56009
+    },
+    {
+      "path": "godot-sprite3d/frames/frame-021.png",
+      "sha256": "14b95611255ea21ec3cbd5db8c4d625023fb25124be4a2bc9c9bc0095eb99461",
+      "bytes": 46950
+    },
+    {
+      "path": "godot-sprite3d/action-idle.json",
+      "sha256": "a977fb4f48166cab2d879e81944435d12dbe8dbc97f4476b8fc081f7b998d67e",
+      "bytes": 1055
+    },
+    {
+      "path": "godot-sprite3d/action-ninja_run.json",
+      "sha256": "9b24617cac7852a92132bab2846ae557c2d2277ddb1f0c31b6c39d0d370b01ee",
+      "bytes": 1146
+    },
+    {
+      "path": "godot-sprite3d/action-jump.json",
+      "sha256": "ac6c708bf270f35ce7bcdc21174a95ddb7c285bac65df43ff6c6ad2f1205f4cf",
+      "bytes": 1327
+    },
+    {
+      "path": "godot-sprite3d/action-hurt.json",
+      "sha256": "9c4ca01291db1c223b7e339af646a9f2382638e885b5271570b016e38531a521",
+      "bytes": 1240
+    },
+    {
+      "path": "godot-sprite3d/action-attack.json",
+      "sha256": "93c50443ccd1de80a9b425f74c97e7c82b837c86a521036ca6b397cac0a476fa",
+      "bytes": 1997
+    },
+    {
+      "path": "godot-sprite3d/elf_platformer_v2.tres",
+      "sha256": "f035a8439ae038e09417f47e84f5d7bcacb20347e74374308919d293fc02c165",
+      "bytes": 3341
+    },
+    {
+      "path": "godot-sprite3d/elf_platformer_v2.tscn",
+      "sha256": "fe64760834b4165599c96b7e82bd5a4283cf4929ec0d9c72f99e79157222ffee",
+      "bytes": 336
+    },
+    {
+      "path": "godot-sprite3d/bundle.json",
+      "sha256": "51bec7062f87fdf49ed7193165e79cb2b3b29b184d36ff4532d5be3c2e59516e",
+      "bytes": 747
+    }
+  ],
+  "qa": {
+    "status": "pass",
+    "method": "round trip: every written atlas, Aseprite JSON, SpriteFrames .tres, scene .tscn and Sprite3D contract was parsed back and compared with the source frames (exact RGBA), integer durations, loop flags, events and the shared anchor",
+    "notProven": [
+      "Imports into the Aseprite, Godot 4, Phaser, PixiJS and Unity editors or runtimes were not run; only parse-level round trips were checked.",
+      "Engine import settings (filter, compression, mipmaps) are not written; set them as engine-export.md describes.",
+      "Animation quality, timing feel and silhouette consistency are not judged."
+    ],
+    "checks": [
+      {
+        "id": "aseprite_roundtrip",
+        "status": "pass",
+        "value": {
+          "pages": 1,
+          "frames": 22
+        },
+        "threshold": null
+      },
+      {
+        "id": "aseprite_pivot_rounding_px",
+        "status": "pass",
+        "value": 0.0,
+        "threshold": 0
+      },
+      {
+        "id": "godot_spriteframes_roundtrip",
+        "status": "pass",
+        "value": {
+          "animations": 5
+        },
+        "threshold": null
+      },
+      {
+        "id": "godot_spriteframes_duration_error_ms",
+        "status": "pass",
+        "value": 0.6666666666666714,
+        "threshold": 1.0
+      },
+      {
+        "id": "godot_sprite3d_frames_roundtrip",
+        "status": "pass",
+        "value": {
+          "animations": 5
+        },
+        "threshold": null
+      },
+      {
+        "id": "godot_sprite3d_frames_duration_error_ms",
+        "status": "pass",
+        "value": 0.6666666666666714,
+        "threshold": 1.0
+      },
+      {
+        "id": "sprite3d_paths_relative",
+        "status": "pass",
+        "value": {
+          "contracts": 5
+        },
+        "threshold": null
+      },
+      {
+        "id": "atlas_max_side_px",
+        "status": "pass",
+        "value": 1482,
+        "threshold": 4096
+      },
+      {
+        "id": "source_frame_hashes",
+        "status": "pass",
+        "value": {
+          "verified": 22,
+          "frames": 22
+        },
+        "threshold": null
+      }
+    ],
+    "inputs": [
+      {
+        "path": "../clips/animation-clips.json",
+        "sha256": "de2e541fc5b259ee9ef0fb6c6f866390607cba7341d01c6f2fc0efb6d470d082",
+        "bytes": 54586
+      },
+      {
+        "path": "../clips/frames/frame-00.png",
+        "sha256": "0be78d8de24de7762768f4bd46b65c48f45c45ff400733e0ed73f4893183b60c",
+        "bytes": 46683
+      },
+      {
+        "path": "../clips/frames/frame-01.png",
+        "sha256": "ab33be8ecf8bbec2bf12ec52291ecb025205a1568b510e624790d1d7aeba8b83",
+        "bytes": 51353
+      },
+      {
+        "path": "../clips/frames/frame-02.png",
+        "sha256": "b96f958e11d74e9b6ee56a09df6d35448572e6d9a744c30117eb8880af14c926",
+        "bytes": 49034
+      },
+      {
+        "path": "../clips/frames/frame-03.png",
+        "sha256": "3a357fe673060b60c303bcf6486ae8813e93399ae38f54ec3b7409062dae572f",
+        "bytes": 48089
+      },
+      {
+        "path": "../clips/frames/frame-04.png",
+        "sha256": "3aeaeae9fd36360e4db75d1fcf1d3b5747068e7f6b9a93fe0a989d9840458a27",
+        "bytes": 58068
+      },
+      {
+        "path": "../clips/frames/frame-05.png",
+        "sha256": "6d58bb3db0476b43eef0e134dca8e9943f27b4547a0566da951ce48a7eee3a3f",
+        "bytes": 53787
+      },
+      {
+        "path": "../clips/frames/frame-06.png",
+        "sha256": "a052df4cab3ef83a3af5fe657cf29a8c1c83aa1cea884b6197696cd878319ce9",
+        "bytes": 58464
+      },
+      {
+        "path": "../clips/frames/frame-07.png",
+        "sha256": "cd313aba7e29a2da6fe0c284a9b36662ebda32d7f9b95bbd02f1a4b29eb0e6b4",
+        "bytes": 58043
+      },
+      {
+        "path": "../clips/frames/frame-08.png",
+        "sha256": "869fa2b14018b9b342105538a4f559876b0164970a656becc534690734d5be57",
+        "bytes": 61349
+      },
+      {
+        "path": "../clips/frames/frame-09.png",
+        "sha256": "b6f6e87ac548d281726734f0458000b307129b87878fce64c48840ed50cb88d9",
+        "bytes": 55687
+      },
+      {
+        "path": "../clips/frames/frame-10.png",
+        "sha256": "3d70b9d8e2b9b3c4767a7d3031be542110004d2df4b5d31e733f21be857d6190",
+        "bytes": 58405
+      },
+      {
+        "path": "../clips/frames/frame-11.png",
+        "sha256": "a721e40675ebdf6ed805c88914e6ce29ba806cd5d5d535147ff90e78d2c2e488",
+        "bytes": 57614
+      },
+      {
+        "path": "../clips/frames/frame-12.png",
+        "sha256": "8a899891f99104ac0f82bd68f9886c9535ab38a197dfeaa0daf133c0a1f3c8fd",
+        "bytes": 52734
+      },
+      {
+        "path": "../clips/frames/frame-13.png",
+        "sha256": "91eece3540c736c89ca9ee7a87cb7c53e569f12309208647748df7ca3e567ddd",
+        "bytes": 57005
+      },
+      {
+        "path": "../clips/frames/frame-14.png",
+        "sha256": "bed17e04e3b56886a8ec4b0dccf48b7e8f693f473288f5b81c48262365190b3e",
+        "bytes": 54097
+      },
+      {
+        "path": "../clips/frames/frame-15.png",
+        "sha256": "fcc70a1f9103f7742d0def09b223f2396066cf48ad38deb8591ba14f85081bc3",
+        "bytes": 50877
+      },
+      {
+        "path": "../clips/frames/frame-16.png",
+        "sha256": "5a7a50280e8400728e8933707b4a4a3088cf4b8488cfd26e323a25e1a6b8ed35",
+        "bytes": 53253
+      },
+      {
+        "path": "../clips/frames/frame-17.png",
+        "sha256": "2dbb9965ca31fe669d245fcd112003d8456e3158733eab7f6458e70519175592",
+        "bytes": 58815
+      },
+      {
+        "path": "../clips/frames/frame-18.png",
+        "sha256": "6414e1184c96a7b380f5e1f5390beb7348c3925bb1de24359a15b468dfce9548",
+        "bytes": 55987
+      },
+      {
+        "path": "../clips/frames/frame-19.png",
+        "sha256": "4aa3bda0bda91216604f86a351848f81b16ca9f9d31bd71b7a7645db512b7683",
+        "bytes": 56929
+      },
+      {
+        "path": "../clips/frames/frame-20.png",
+        "sha256": "913e019c68017d9bbf8ca2d973f04b27f895b758e13845a1bb242ad836961055",
+        "bytes": 56009
+      },
+      {
+        "path": "../clips/frames/frame-21.png",
+        "sha256": "14b95611255ea21ec3cbd5db8c4d625023fb25124be4a2bc9c9bc0095eb99461",
+        "bytes": 46950
+      }
+    ],
+    "outputs": [
+      {
+        "path": "aseprite/elf_platformer_v2.png",
+        "sha256": "531f59e89401e754a3f145bea2b95c229ed4af4e4d83d3a0b48924935045502d"
+      },
+      {
+        "path": "aseprite/elf_platformer_v2.json",
+        "sha256": "a122e65d5153da870b2f840cd25140f8b7abfb309ec4f6038a50d751a58942bb"
+      },
+      {
+        "path": "godot/elf_platformer_v2-atlas-00.png",
+        "sha256": "531f59e89401e754a3f145bea2b95c229ed4af4e4d83d3a0b48924935045502d"
+      },
+      {
+        "path": "godot/elf_platformer_v2.tres",
+        "sha256": "32d2e45c9f82a40d7a56b6d0e370825cc3c0322284d08381a99313e7112f8c8b"
+      },
+      {
+        "path": "godot/elf_platformer_v2.tscn",
+        "sha256": "47cf442b8c30be311e354e97bce4027ea03fb00b9a626931bfbdf00808bc5933"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-000.png",
+        "sha256": "0be78d8de24de7762768f4bd46b65c48f45c45ff400733e0ed73f4893183b60c"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-001.png",
+        "sha256": "ab33be8ecf8bbec2bf12ec52291ecb025205a1568b510e624790d1d7aeba8b83"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-002.png",
+        "sha256": "b96f958e11d74e9b6ee56a09df6d35448572e6d9a744c30117eb8880af14c926"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-003.png",
+        "sha256": "3a357fe673060b60c303bcf6486ae8813e93399ae38f54ec3b7409062dae572f"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-004.png",
+        "sha256": "3aeaeae9fd36360e4db75d1fcf1d3b5747068e7f6b9a93fe0a989d9840458a27"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-005.png",
+        "sha256": "6d58bb3db0476b43eef0e134dca8e9943f27b4547a0566da951ce48a7eee3a3f"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-006.png",
+        "sha256": "a052df4cab3ef83a3af5fe657cf29a8c1c83aa1cea884b6197696cd878319ce9"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-007.png",
+        "sha256": "cd313aba7e29a2da6fe0c284a9b36662ebda32d7f9b95bbd02f1a4b29eb0e6b4"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-008.png",
+        "sha256": "869fa2b14018b9b342105538a4f559876b0164970a656becc534690734d5be57"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-009.png",
+        "sha256": "b6f6e87ac548d281726734f0458000b307129b87878fce64c48840ed50cb88d9"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-010.png",
+        "sha256": "3d70b9d8e2b9b3c4767a7d3031be542110004d2df4b5d31e733f21be857d6190"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-011.png",
+        "sha256": "a721e40675ebdf6ed805c88914e6ce29ba806cd5d5d535147ff90e78d2c2e488"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-012.png",
+        "sha256": "8a899891f99104ac0f82bd68f9886c9535ab38a197dfeaa0daf133c0a1f3c8fd"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-013.png",
+        "sha256": "91eece3540c736c89ca9ee7a87cb7c53e569f12309208647748df7ca3e567ddd"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-014.png",
+        "sha256": "bed17e04e3b56886a8ec4b0dccf48b7e8f693f473288f5b81c48262365190b3e"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-015.png",
+        "sha256": "fcc70a1f9103f7742d0def09b223f2396066cf48ad38deb8591ba14f85081bc3"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-016.png",
+        "sha256": "5a7a50280e8400728e8933707b4a4a3088cf4b8488cfd26e323a25e1a6b8ed35"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-017.png",
+        "sha256": "2dbb9965ca31fe669d245fcd112003d8456e3158733eab7f6458e70519175592"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-018.png",
+        "sha256": "6414e1184c96a7b380f5e1f5390beb7348c3925bb1de24359a15b468dfce9548"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-019.png",
+        "sha256": "4aa3bda0bda91216604f86a351848f81b16ca9f9d31bd71b7a7645db512b7683"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-020.png",
+        "sha256": "913e019c68017d9bbf8ca2d973f04b27f895b758e13845a1bb242ad836961055"
+      },
+      {
+        "path": "godot-sprite3d/frames/frame-021.png",
+        "sha256": "14b95611255ea21ec3cbd5db8c4d625023fb25124be4a2bc9c9bc0095eb99461"
+      },
+      {
+        "path": "godot-sprite3d/action-idle.json",
+        "sha256": "a977fb4f48166cab2d879e81944435d12dbe8dbc97f4476b8fc081f7b998d67e"
+      },
+      {
+        "path": "godot-sprite3d/action-ninja_run.json",
+        "sha256": "9b24617cac7852a92132bab2846ae557c2d2277ddb1f0c31b6c39d0d370b01ee"
+      },
+      {
+        "path": "godot-sprite3d/action-jump.json",
+        "sha256": "ac6c708bf270f35ce7bcdc21174a95ddb7c285bac65df43ff6c6ad2f1205f4cf"
+      },
+      {
+        "path": "godot-sprite3d/action-hurt.json",
+        "sha256": "9c4ca01291db1c223b7e339af646a9f2382638e885b5271570b016e38531a521"
+      },
+      {
+        "path": "godot-sprite3d/action-attack.json",
+        "sha256": "93c50443ccd1de80a9b425f74c97e7c82b837c86a521036ca6b397cac0a476fa"
+      },
+      {
+        "path": "godot-sprite3d/elf_platformer_v2.tres",
+        "sha256": "f035a8439ae038e09417f47e84f5d7bcacb20347e74374308919d293fc02c165"
+      },
+      {
+        "path": "godot-sprite3d/elf_platformer_v2.tscn",
+        "sha256": "fe64760834b4165599c96b7e82bd5a4283cf4929ec0d9c72f99e79157222ffee"
+      },
+      {
+        "path": "godot-sprite3d/bundle.json",
+        "sha256": "51bec7062f87fdf49ed7193165e79cb2b3b29b184d36ff4532d5be3c2e59516e"
+      }
+    ],
+    "tool": {
+      "name": "export_engine.py",
+      "version": "1.1.2"
+    }
+  }
+}

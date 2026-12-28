@@ -1,0 +1,14 @@
+Create ONE square sprite sheet (1:1 aspect ratio) containing exactly 4 poses of ONE hop-lunge attack of the EXACT same thorny forest briar slime monster from the attached reference image (`master.png`), arranged in a clean invisible 2x2 grid (read left to right, top row first).
+
+Reference role: The attached image is the approved master still of this briar slime. Keep the exact same squat deep-jade and forest-moss green opaque goo body, glossy cel-shaded highlights, dark-green leaf veins, gnarled dark-brown wooden briar thorns, twig bits, fierce golden-amber slit eyes, dark outline weight, and HD 2D hand-painted cel-shaded style in all 4 poses.
+
+Facing LEFT in all 4 poses. No ground line, no ground shadow, no puddle, no detached droplets, no text, no numbers, no grid lines, no borders, no FX trails, no pink, no purple, no magenta on the creature. Solid fully opaque pixels.
+
+The 4 phases (left to right, top row first):
+1 (top-left) - Coil / Wind-up tell: compressed flat and wide low to the ground, brow furrowed fiercely, thorns bunched backward to the RIGHT storing spring tension.
+2 (top-right) - Lunge strike peak: launched forward and slightly upward to the LEFT in an elongated ramming bullet shape, wooden thorns bristling sharply back-right and front rim jutting left, fierce amber eyes wide and locked LEFT.
+3 (bottom-left) - Impact / Follow-through: landing squash pitched slightly forward-left, front face bulging outward, upper thorns snapping slightly forward from momentum.
+4 (bottom-right) - Recovery: settling cleanly back into the exact grounded coiled idle dome pose from the attached reference image.
+
+4 equal invisible cells (2x2), generous empty solid magenta margin (at least 15%) on EVERY side of every cell, nothing touching any cell line or outer edge.
+Background: pure flat solid magenta #FF00FF everywhere outside the 4 poses.

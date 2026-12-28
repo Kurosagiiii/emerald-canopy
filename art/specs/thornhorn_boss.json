@@ -1,0 +1,31 @@
+{
+  "name": "thornhorn_boss",
+  "subject": "Thornhorn, a towering corrupted ancient stag treant stage boss, full body",
+  "identity": "drawn as an imposing, towering fantasy 2D platformer stage boss about five and a half heads tall with a broad hunched armored silhouette built to tower twice as tall as an elf hero; colossal gnarled dark-ironwood torso plated in cracked obsidian-grey bark and thick creeping olive-moss curtains; towering asymmetric blackened-ironwood stag antlers arching high and back over its shoulders, tangled with clusters of solid bright molten-amber sap crystals and draped vines; carved hollow stag-skull mask face plate of pale aged birch-bone with blazing solid golden-amber eyes and a cracked jaw ridge; massive glowing solid-amber heart-sap core caged behind crossed ironwood ribs in the center of the chest; colossal clawed root-and-stone gauntlet arms hanging dramatically with NEAR arm thicker and brighter in front and FAR arm one shade darker behind; heavy armored bark-and-hoof greaves rooted firmly into the ground; zero pink, purple, or magenta tones anywhere",
+  "recap": "towering corrupted ancient stag treant boss about five and a half heads tall with colossal blackened-ironwood antlers tangled with amber sap crystals, pale birch-bone stag-skull mask with molten-amber eyes, moss-draped dark ironwood bark armor, glowing amber heart-sap core behind chest ribs, huge clawed root-and-stone gauntlets, and heavy bark-hoof legs",
+  "pose": "commanding grounded boss idle stance, broad shoulders hunched forward menacingly toward the left, heavy hoof-greaves braced wide on an invisible flat ground line, NEAR clawed gauntlet raised slightly at hip height ready to slam, FAR clawed arm behind one shade darker",
+  "facing": "left",
+  "facing_parts": "stag-skull mask, glowing amber eyes, chest core, horns and hooves",
+  "view": "side view (profile to slight three-quarter)",
+  "class": "boss",
+  "finish": "hd",
+  "key": "#FF00FF",
+  "genre": "a 2D platformer",
+  "pronoun": "it",
+  "style_ref": {
+    "path": "../master/elf/master.png",
+    "what": "the approved player hero sprite; match only its crisp HD 2D hand-painted cel shading, controlled palette saturation, and dark outline weight",
+    "do_not_copy": "the hero's smaller elf height, face, blonde hair, green cloth robe, or boots"
+  },
+  "opaque_parts": "antlers, vines, amber crystals, moss drapes, skull mask, claws, hooves",
+  "extra_bans": [
+    "no floating particles",
+    "no detached leaves",
+    "no soft glow aura",
+    "no fire",
+    "no blood",
+    "no ground shadow",
+    "no pink",
+    "no purple"
+  ]
+}

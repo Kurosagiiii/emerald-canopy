@@ -1,0 +1,35 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "moss_golem",
+  "subject": "a heavy mossy stone guardian golem mob, full body",
+  "identity": "drawn as a bulky, broad-shouldered heavy tank platformer mob about three heads tall and nearly as wide as it is tall; assembled from angular cracked slate-grey and warm-charcoal granite blocks bound together by thick twisting dark-brown forest roots; thick cushions of lush olive-moss draping across its heavy hunched shoulders and brow slab; carved stone face plate featuring a narrow visor slit lit by solid flat golden-amber glowing eyes (no soft blur or aura); a small matching amber rune glyph carved straight into its chest slab; massive oversized square stone gauntlet fists hanging heavily past its knees; short pillar-like stone feet planted flat on the ground; zero pink, purple, or magenta tones anywhere",
+  "pose": "heavy grounded guard stance, massive stone feet planted wide on an invisible flat ground line, thick granite shoulders hunched forward toward the left, NEAR fist slightly forward at normal brightness, FAR fist slightly behind one shade darker",
+  "recap": "bulky square-shouldered slate-grey mossy stone golem mob about three heads tall bound by dark-brown roots, moss draping over its brow and shoulders, narrow golden-amber visor slit, carved amber chest rune, and oversized stone gauntlet fists",
+  "facing": "left",
+  "facing_parts": "stone brow, visor slit, chest rune, shoulders and stone toes",
+  "view": "side view (profile to slight three-quarter)",
+  "class": "mob",
+  "finish": "hd",
+  "key": "#FF00FF",
+  "genre": "a 2D platformer",
+  "pronoun": "it",
+  "identity_ref": null,
+  "style_ref": {
+    "path": "../../../master/elf/master.png",
+    "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+    "what": "the approved player hero sprite; match only its crisp HD 2D hand-painted cel shading, controlled palette saturation, and dark outline weight",
+    "do_not_copy": "the hero's slender elf proportions, hair, green cloth robe, or boots"
+  },
+  "allowed_text": null,
+  "extra_bans": [
+    "floating rocks",
+    "detached pebbles",
+    "soft glow aura",
+    "laser beams",
+    "ground shadow",
+    "pink",
+    "purple"
+  ],
+  "opaque_parts": "moss drapes, stone slabs, roots, amber rune, heavy fists",
+  "extra": null
+}

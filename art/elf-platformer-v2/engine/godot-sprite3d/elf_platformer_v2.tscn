@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="elf_platformer_v2.tres" id="1_frames"]
+
+[node name="elf_platformer_v2" type="AnimatedSprite3D"]
+offset = Vector2(11.0, 129.0)
+pixel_size = 0.006640625
+billboard = 2
+texture_filter = 3
+sprite_frames = ExtResource("1_frames")
+animation = &"idle"
+autoplay = "idle"

@@ -1,0 +1,169 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "created": "2026-12-28T18:17:45.903Z",
+  "name": "elf_sword",
+  "subject": "the evolved elf Bladewarden sword fighter, full body",
+  "identity_recap": "compact elf Bladewarden sword fighter with the same golden-blonde half-up tail, long uncovered pointed ears, amber-hazel eyes, leaf-motif dark-silver and forest-green shoulder armor and breastplate over an emerald split tunic, steel-capped chestnut-brown boots, and a sleek leaf-shaped elven longsword in the near hand",
+  "facing": "right",
+  "view": "side view (profile to slight three-quarter)",
+  "finish": "hd",
+  "class": "hero",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 788,
+    "top_margin_px": 138,
+    "lead_px": 0,
+    "preset": "hero",
+    "subject_bbox": [
+      295,
+      138,
+      729,
+      926
+    ],
+    "anchor": [
+      453.5,
+      926.0
+    ],
+    "opaque_area_px": 139938,
+    "width_limited": false
+  },
+  "key": "#FF00FF",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "dc1804c6e5383d9e510b413af8a234917bf1161148ce3da4e3a3922437b99ab1",
+      "bytes": 320731,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "973fad749d74c939eb02b3c1a1ef3afd0c387cfa4516946e4880f449653808c6",
+      "bytes": 372471,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.jpg",
+      "sha256": "9323394be32eaa1eefb6b17d9cddb57ef4a986c6477e0b29981921a372adfa38",
+      "bytes": 1272042,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "b05e7dcbf9af51269d8917dadd113a4d7a7125a8552ee120c66564ea88e0ef69",
+      "bytes": 2915
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "adb50d8594afe8c2956a6070df0761e8b9dcce3186fb40bf0b5fae34786fe205",
+      "bytes": 3319
+    }
+  },
+  "references": [
+    {
+      "role": "identity",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619,
+      "what": "the approved base elf hero; keep the exact same face, long pointed ears, golden-blonde hair, four-and-a-half-heads build, and HD 2D cel-shaded outline style"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "source_subject_bbox": [
+      706,
+      276,
+      1573,
+      1852
+    ],
+    "crop_box": [
+      700,
+      270,
+      1579,
+      1858
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.5,
+    "offset": [
+      -57.75,
+      0.0
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "box",
+    "premultiplied": true,
+    "alpha_floor_px": 0,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      255,
+      0,
+      255
+    ]
+  },
+  "route": "google-flow-nano-banana-3",
+  "provenance": {
+    "command": "prompt",
+    "run": "../prompt",
+    "take": null,
+    "source_name": "raw-flow.jpg",
+    "source_sha256": "9323394be32eaa1eefb6b17d9cddb57ef4a986c6477e0b29981921a372adfa38",
+    "media": null,
+    "media_cli_source": null,
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        255.0,
+        1.0,
+        254.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.8647615909576416,
+      "distance_from_declared": 1.41
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.04147694947156856,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 564217
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

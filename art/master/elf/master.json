@@ -1,0 +1,161 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "created": "2026-12-28T15:55:54.935Z",
+  "name": "elf",
+  "subject": "an elf adventurer, full body",
+  "identity_recap": "compact elf adventurer about four and a half heads tall with very long uncovered pointed ears swept backward, warm golden-blonde hair in a tidy half-up tail, fair warm skin, bright amber-hazel eyes, wearing a rich forest-green adventurer robe with the hood down behind the shoulders, moss-green trim, dark-brown leather belt with a small antique-brass buckle, brown leather wrist cuffs, mid-calf split hem, dark charcoal-brown leggings, and sturdy laced chestnut-brown knee-high boots with folded cuffs and dark umber soles, unarmed",
+  "facing": "right",
+  "view": "side view (profile to slight three-quarter)",
+  "finish": "hd",
+  "class": "hero",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 788,
+    "top_margin_px": 138,
+    "lead_px": 0,
+    "preset": "hero",
+    "subject_bbox": [
+      352,
+      138,
+      672,
+      926
+    ],
+    "anchor": [
+      511.0,
+      926.0
+    ],
+    "opaque_area_px": 130219,
+    "width_limited": false
+  },
+  "key": "#FF00FF",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "7d8ca50b5f7c17419a6a4b01bb5208e3d09d5a5d3265cdea13f86033d62a8706",
+      "bytes": 312324,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.jpg",
+      "sha256": "2687324028afa5987c77f948add5b149170f2625d2df06d7534e2473a30b1a8b",
+      "bytes": 442680,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "1b5fb8acd0c30e7f4d73e9b43f2b1e830a4f44c7ec03a0df5a6e2840b7733941",
+      "bytes": 2888
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "9736debe75ec984b0b5513da09f84024ecf4254989adcec626ccca3fe8d7c056",
+      "bytes": 3178
+    }
+  },
+  "references": [],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "source_subject_bbox": [
+      330,
+      73,
+      700,
+      988
+    ],
+    "crop_box": [
+      324,
+      67,
+      706,
+      994
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.8612021857923498,
+    "offset": [
+      68.48087431693989,
+      75.13224043715846
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 2169,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      255,
+      0,
+      255
+    ]
+  },
+  "route": "host-image_gen",
+  "provenance": {
+    "command": "prompt",
+    "run": "../elf-prompt",
+    "take": null,
+    "source_name": "take-3.jpg",
+    "source_sha256": "2687324028afa5987c77f948add5b149170f2625d2df06d7534e2473a30b1a8b",
+    "media": null,
+    "media_cli_source": null,
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        253.0,
+        4.0,
+        251.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.8297080993652344,
+      "distance_from_declared": 6.0
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.04670037028896065,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 177429
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

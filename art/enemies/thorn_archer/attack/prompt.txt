@@ -1,0 +1,14 @@
+Create ONE square sprite sheet (1:1 aspect ratio) containing exactly 4 poses of ONE bow shot attack of the EXACT same hooded thornwood archer sprite from the attached reference image (`master.png`), arranged in a clean invisible 2x2 grid (read left to right, top row first).
+
+Reference role: The attached image is the approved master still of this thornwood archer. Keep the exact same lean charred-bark archer about three and a half heads tall, dark shadowed face inside the ragged ochre-brown leaf cowl with two crisp pale-gold eyes, olive-bark short cloak, hip quiver with twig arrows, wrapped linen calves, umber moccasin boots, and bent gnarled yew shortbow held in the FAR hand. Match exact HD 2D cel-shaded style, dark outline weight, and colours.
+
+Facing LEFT in all 4 poses. NO loose flying arrows, NO energy beam, NO glow aura, NO motion blur, NO ground line, NO shadow, NO text, NO numbers, NO grid lines, NO borders, NO pink, NO purple, NO magenta on the character.
+
+The 4 phases (left to right, top row first):
+1 (top-left) - Nock & Raise: raising the gnarled yew shortbow straight forward toward the LEFT with the FAR arm extended, NEAR hand pulling an arrow back from the hip quiver up to the bowstring, body braced sideways.
+2 (top-right) - Full draw tell: bow deeply curved at peak tension aimed straight LEFT, NEAR elbow pulled far back behind the cheek drawing the bowstring taut with a dark twig arrow resting cleanly on the bow, glowing pale-gold eyes narrowed focused LEFT.
+3 (bottom-left) - Release / Recoil: bowstring snapped straight forward (arrow already gone — empty bow!), NEAR hand opened backward past the shoulder from release recoil, slight backward torso snap, short cloak flaring back-right.
+4 (bottom-right) - Recovery: lowering the bow cleanly back into the exact alert nimble perch stance from the attached reference image.
+
+4 equal invisible cells (2x2), consistent scale and ground baseline per row, generous empty solid magenta margin (at least 15%) on every side of every cell, nothing touching any cell edge or outer border.
+Background: pure flat solid magenta #FF00FF everywhere outside the 4 poses.

@@ -1,0 +1,169 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "created": "2026-12-28T17:20:33.468Z",
+  "name": "moss_golem",
+  "subject": "a heavy mossy stone guardian golem mob, full body",
+  "identity_recap": "bulky square-shouldered slate-grey mossy stone golem mob about three heads tall bound by dark-brown roots, moss draping over its brow and shoulders, narrow golden-amber visor slit, carved amber chest rune, and oversized stone gauntlet fists",
+  "facing": "left",
+  "view": "side view (profile to slight three-quarter)",
+  "finish": "hd",
+  "class": "mob",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 471,
+    "top_margin_px": 406,
+    "lead_px": 100,
+    "preset": "mob",
+    "subject_bbox": [
+      409,
+      406,
+      815,
+      877
+    ],
+    "anchor": [
+      616.0,
+      877.0
+    ],
+    "opaque_area_px": 126342,
+    "width_limited": false
+  },
+  "key": "#FF00FF",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "61ec11b654f9de09523dc3913f04524cae5fc16fcd35cb6ecb078549a416332d",
+      "bytes": 278088,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "5cd304ab7a53ee697a45f3d61d6ff98e267b069ad9402c1cc4b97751d0b41f4b",
+      "bytes": 316278,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.jpg",
+      "sha256": "5839cd1bb3c0b088e0340517e21d0793108076cf069f66591ecc01de0f7598d9",
+      "bytes": 1583803,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "6d853fb4f574fa792e7f7b5a1666eec1bded818a675fa2f60a2ce32f21f910ed",
+      "bytes": 2343
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "70a72bd83b2a2b83a76d890ab4b2d1c6b3a9d96dced3ddc9b7e38257d494630d",
+      "bytes": 3035
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619,
+      "what": "the approved player hero sprite; match only its crisp HD 2D hand-painted cel shading, controlled palette saturation, and dark outline weight"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "source_subject_bbox": [
+      337,
+      275,
+      1710,
+      1867
+    ],
+    "crop_box": [
+      331,
+      269,
+      1716,
+      1873
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.29585427135678394,
+    "offset": [
+      309.19315326633165,
+      324.6400753768844
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "box",
+    "premultiplied": true,
+    "alpha_floor_px": 7,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      255,
+      0,
+      255
+    ]
+  },
+  "route": "google-flow-nano-banana-3",
+  "provenance": {
+    "command": "prompt",
+    "run": "../prompt-v2",
+    "take": null,
+    "source_name": "raw-flow.jpg",
+    "source_sha256": "5839cd1bb3c0b088e0340517e21d0793108076cf069f66591ecc01de0f7598d9",
+    "media": null,
+    "media_cli_source": null,
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        255.0,
+        1.0,
+        254.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.6530756950378418,
+      "distance_from_declared": 1.41
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.01978034096430799,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 1450885
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

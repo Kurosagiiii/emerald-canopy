@@ -1,0 +1,101 @@
+{
+  "schema": "generate2dsprite.godot_sprite3d.v1",
+  "clip": "attack",
+  "frame_size": [
+    268,
+    293
+  ],
+  "output_origin": [
+    107.0,
+    274.0
+  ],
+  "sprite3d_offset": [
+    27.0,
+    127.5
+  ],
+  "reference_subject_height_px": 256.0,
+  "world_height": 1.7,
+  "recommended_pixel_size": 0.006640625,
+  "rendered_subject_height_world": 1.7,
+  "scale_source": "--world-height",
+  "billboard": "fixed-y",
+  "texture_filter": "linear",
+  "duration_ms": 100,
+  "fps": 10.0,
+  "frames": [
+    "frames/frame-000.png",
+    "frames/frame-001.png",
+    "frames/frame-002.png",
+    "frames/frame-003.png",
+    "frames/frame-004.png",
+    "frames/frame-005.png"
+  ],
+  "frame_sha256": [
+    "d773da8849139ef6e83373a627febf221b1aee706c43d16c8ad81aac631e3e2c",
+    "dfb7316e751faeb52633d2684851f11b5525675f613ca2f00374e624152f5cb6",
+    "6134578ceb8ee047a2bf09f1af0ef1e8dbb84ca180c9f7bbade30fff22478a26",
+    "8cd2ba721b50456ef646b3b4065232856263ef62df29dd831392b21d043d77e2",
+    "e1f13153696bbac6be7462fb86156297433a4e2685c484247fbb60a65b4d01ed",
+    "21b0a7ccaa4782c856f79372c078f875c50921bb141ac020c4fdd69d549e0cf0"
+  ],
+  "durations_ms": [
+    100,
+    133,
+    50,
+    117,
+    100,
+    100
+  ],
+  "loop": false,
+  "loop_policy": "oneshot",
+  "events_ms": [
+    {
+      "name": "in",
+      "at_ms": 0,
+      "at": 0,
+      "position": 0
+    },
+    {
+      "name": "tell",
+      "at_ms": 100,
+      "at": 1,
+      "position": 1
+    },
+    {
+      "name": "hit",
+      "at_ms": 233,
+      "at": 2,
+      "position": 2,
+      "data": {
+        "damage": 1
+      }
+    },
+    {
+      "name": "sfx",
+      "at_ms": 233,
+      "at": 2,
+      "position": 2,
+      "data": {
+        "cue": "slash_whoosh"
+      }
+    },
+    {
+      "name": "active_end",
+      "at_ms": 283,
+      "at": 3,
+      "position": 3
+    },
+    {
+      "name": "cancel",
+      "at_ms": 400,
+      "at": 4,
+      "position": 4
+    },
+    {
+      "name": "end",
+      "at_ms": 500,
+      "at": 5,
+      "position": 5
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "generate2dsprite.master_run.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "command": "prompt",
+  "created": "2026-12-28T18:12:54.692Z",
+  "name": "elf_sword",
+  "class": "hero",
+  "finish": "hd",
+  "facing": "right",
+  "key": "#FF00FF",
+  "prompt": {
+    "path": "prompt.txt",
+    "sha256": "adb50d8594afe8c2956a6070df0761e8b9dcce3186fb40bf0b5fae34786fe205",
+    "bytes": 3319
+  },
+  "spec": {
+    "path": "spec.json",
+    "sha256": "b05e7dcbf9af51269d8917dadd113a4d7a7125a8552ee120c66564ea88e0ef69",
+    "bytes": 2915
+  },
+  "references": [
+    {
+      "role": "identity",
+      "ordinal": "FIRST",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619
+    }
+  ],
+  "media": null,
+  "takes": [],
+  "status": "ok",
+  "warnings": []
+}

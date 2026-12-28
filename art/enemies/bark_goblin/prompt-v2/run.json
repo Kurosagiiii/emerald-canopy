@@ -1,0 +1,37 @@
+{
+  "schema": "generate2dsprite.master_run.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "command": "prompt",
+  "created": "2026-12-28T16:33:28.540Z",
+  "name": "bark_goblin",
+  "class": "mob",
+  "finish": "hd",
+  "facing": "left",
+  "key": "#FF00FF",
+  "prompt": {
+    "path": "prompt.txt",
+    "sha256": "64876a3d2c18bc2feaecacfaad13b937ca84c583fd350f7d6801995a7cd370fa",
+    "bytes": 3019
+  },
+  "spec": {
+    "path": "spec.json",
+    "sha256": "a2d82dcbbf663d2118afd21932fbdd9cc96d6716156c02fa4521e7ff3151509a",
+    "bytes": 2313
+  },
+  "references": [
+    {
+      "role": "style",
+      "ordinal": "FIRST",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619
+    }
+  ],
+  "media": null,
+  "takes": [],
+  "status": "ok",
+  "warnings": []
+}

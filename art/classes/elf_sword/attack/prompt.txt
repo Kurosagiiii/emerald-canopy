@@ -1,0 +1,14 @@
+Create ONE square sprite sheet (1:1 aspect ratio) containing exactly 4 poses of ONE forward melee longsword cleave attack of the EXACT same elf Bladewarden sword fighter from the attached reference image, arranged in a clean invisible 2x2 grid (read left to right, top row first).
+
+Reference role: The attached image is the approved master still of this elf Bladewarden. Keep the EXACT same face, amber-hazel eyes, golden-blonde half-up tail hair, very long uncovered pointed ears swept backward, forest-green and brushed dark-silver leaf-motif breastplate and shoulder pauldrons, emerald split-hem tunic, emerald belt gem, forearm bracers, steel-capped chestnut-brown boots, and sleek leaf-shaped silver longsword with emerald fuller groove and brass leaf crossguard. Match exact HD 2D cel-shaded style, dark outline weight, and colours in all 4 poses.
+
+Facing RIGHT in all 4 poses. Body and sword ONLY — NO slash arc, NO swoosh, NO glow trail, NO motion blur, NO sparks, NO ground line, NO shadow, NO text, NO numbers, NO grid lines, NO borders, NO pink, NO purple, NO magenta on the character. Keep sword blade length identical across all 4 poses!
+
+The 4 phases (left to right, top row first):
+1 (top-left) - Wind-up: coiled back leaning slightly left; NEAR hand raised high UP and back behind the shoulder lifting the elven longsword overhead angled back-left ready to slash forward right; FAR arm tucked forward-low for balance, knees bent wide.
+2 (top-right) - Forward cleave strike peak: explosive lunge RIGHT; torso driven forward, NEAR arm fully extended straight FORWARD to the RIGHT swinging the silver longsword horizontally across chest height (tip pointing straight RIGHT, crisp full blade silhouette), FAR arm swept back for counter-balance, rear heel lifted slightly.
+3 (bottom-left) - Follow-through: momentum carries low past the swing; torso leaned forward-right, NEAR arm and longsword swept downward-forward below knee height pointing low-right, hair tail streaming left.
+4 (bottom-right) - Recovery: pulling cleanly back upright into the exact grounded sword-ready idle stance from the attached reference image.
+
+4 equal invisible cells (2x2), consistent body scale and ground baseline per row, generous empty solid magenta margin (at least 15%) on EVERY side of EVERY cell, nothing touching or crossing any cell boundary or outer edge.
+Background: pure flat solid magenta #FF00FF everywhere outside the 4 poses.

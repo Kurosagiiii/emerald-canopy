@@ -1,0 +1,35 @@
+{
+  "schema": "generate2dsprite.godot_sprite3d_bundle.v1",
+  "default_action": "idle",
+  "world_height": 1.7,
+  "world_height_max_drift": 0.0,
+  "pixel_size": 0.006640625,
+  "pixel_size_max_drift": 0.0,
+  "actions": {
+    "idle": {
+      "contract": "action-idle.json",
+      "loop": true,
+      "clip": "idle"
+    },
+    "run_draft": {
+      "contract": "action-run_draft.json",
+      "loop": true,
+      "clip": "run_draft"
+    },
+    "jump": {
+      "contract": "action-jump.json",
+      "loop": false,
+      "clip": "jump"
+    },
+    "hurt": {
+      "contract": "action-hurt.json",
+      "loop": false,
+      "clip": "hurt"
+    },
+    "attack": {
+      "contract": "action-attack.json",
+      "loop": false,
+      "clip": "attack"
+    }
+  }
+}

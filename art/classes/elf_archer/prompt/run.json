@@ -1,0 +1,37 @@
+{
+  "schema": "generate2dsprite.master_run.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "command": "prompt",
+  "created": "2026-12-28T18:12:55.011Z",
+  "name": "elf_archer",
+  "class": "hero",
+  "finish": "hd",
+  "facing": "right",
+  "key": "#FF00FF",
+  "prompt": {
+    "path": "prompt.txt",
+    "sha256": "8ed62a427da6475a257b76ec7aab4d15923afe1162596e6d2730cc555fa2e148",
+    "bytes": 3355
+  },
+  "spec": {
+    "path": "spec.json",
+    "sha256": "4f7524a46084f8f24f22899bdb171e22a71162f7bb916eab8fb7423b0fbdafb5",
+    "bytes": 2952
+  },
+  "references": [
+    {
+      "role": "identity",
+      "ordinal": "FIRST",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619
+    }
+  ],
+  "media": null,
+  "takes": [],
+  "status": "ok",
+  "warnings": []
+}

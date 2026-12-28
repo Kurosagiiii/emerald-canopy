@@ -1,0 +1,28 @@
+Create ONE wide landscape sprite sheet (2:1 aspect ratio, or closest wide 16:9 if 2:1 unavailable) containing exactly 8 poses of ONE running cycle of the SAME character arranged in a clean invisible grid of 2 rows x 4 columns, read left to right, top row first.
+
+Reference role: The attached image is the approved master still of this exact character. Reproduce the exact same compact elf adventurer about four and a half heads tall with very long uncovered pointed ears swept backward, warm golden-blonde hair in a tidy half-up tail, fair warm skin, bright amber-hazel eyes, wearing a rich forest-green adventurer robe with the hood down behind the shoulders, moss-green trim, dark-brown leather belt with a small antique-brass buckle, brown leather wrist cuffs, mid-calf split hem, dark charcoal-brown leggings, and sturdy laced chestnut-brown knee-high boots with folded cuffs and dark umber soles, unarmed. Match the attached image's exact HD 2D hand-painted game sprite style, crisp sharp edges, dark outline weight, cel shading, colours, and proportions in every pose.
+
+No weapons, no effects, no motion blur, no speed lines, no dust, no text, no numbers, no labels, no watermark, no signature, no UI, no grid lines, no cell borders, no separator lines, no boxes, no ground line, no ground shadow, no pink, no purple, no magenta on the character.
+
+CRITICAL Facing & NEAR/FAR limb rule (never confuse left/right):
+SIDE VIEW facing RIGHT in all 8 poses, torso leaning forward at a lively platformer run angle, golden hair tail and split robe hem streaming back to the LEFT.
+- NEAR limbs (viewer's side, drawn in FRONT of the body) = NORMAL BRIGHT chestnut-brown boot and normal bright green sleeve.
+- FAR limbs (away side, drawn BEHIND the body) = CLEARLY ONE SHADE DARKER brown boot and darker green sleeve.
+Frames 4-7 MUST NOT repeat frames 0-3: the leg and arm in front strictly SWAP between the two half-cycles!
+
+The 8 phases of ONE continuous side-view RUN cycle (left to right, top row first):
+Top row (NEAR leg leads forward first):
+1 (row 1, col 1) - Contact (NEAR forward): NEAR leg (bright) reaches forward to the RIGHT with heel touching the invisible ground line; FAR leg (darker) trails back behind with foot lifted; NEAR arm swings back, FAR arm (darker) swings forward.
+2 (row 1, col 2) - Down / squash (NEAR planted): NEAR leg (bright) directly under the body, knee bent carrying full weight, body at its lowest point; FAR leg (darker) folds up tightly behind; arms close to torso passing each other.
+3 (row 1, col 3) - Passing (NEAR pushes off): NEAR leg (bright) extends straight behind pushing off the toe; FAR knee (darker) swings forward past the NEAR leg under the robe; NEAR arm begins swinging forward, FAR arm back.
+4 (row 1, col 4) - Flight (airborne, FAR reaching): BOTH boots clearly lifted off the invisible ground line; body at its highest point; FAR leg (darker) reaches forward to the RIGHT preparing to land, NEAR leg (bright) trails high behind; NEAR arm forward, FAR arm back.
+
+Bottom row (FAR leg leads forward — exact opposite half-cycle, DO NOT copy top row!):
+5 (row 2, col 1) - Contact (FAR forward): FAR leg (darker) reaches forward to the RIGHT with heel touching the invisible ground line; NEAR leg (bright) trails back behind with foot lifted; FAR arm (darker) swings back, NEAR arm (bright) swings forward.
+6 (row 2, col 2) - Down / squash (FAR planted): FAR leg (darker) directly under the body, knee bent carrying full weight, body at its lowest point; NEAR leg (bright) folds up tightly behind; arms close to torso passing each other.
+7 (row 2, col 3) - Passing (FAR pushes off): FAR leg (darker) extends straight behind pushing off the toe; NEAR knee (bright) swings forward past the FAR leg under the robe; FAR arm begins swinging forward, NEAR arm back.
+8 (row 2, col 4) - Flight (airborne, NEAR reaching): BOTH boots clearly lifted off the invisible ground line; body at its highest point; NEAR leg (bright) reaches forward to the RIGHT preparing to land, FAR leg (darker) trails high behind; FAR arm forward, NEAR arm back.
+
+Cell containment: 8 equal invisible square cells (2 rows x 4 columns). Place ONE complete character centred inside each invisible cell at identical anatomical scale and head-to-boot size, keeping natural vertical run bob (contact/down low, flight high off the row baseline). Leave at least 15 percent empty solid magenta margin on EVERY side of EVERY invisible cell so no hair, ear, hand, robe tail, or boot touches or crosses any cell boundary or canvas edge. Solid fully opaque pixels inside the character.
+
+Background: solid flat pure magenta #FF00FF everywhere outside the 8 poses, no gradients, no checkerboard, no shadows.

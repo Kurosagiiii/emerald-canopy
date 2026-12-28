@@ -1,0 +1,35 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "thorn_archer",
+  "subject": "a hooded thornwood archer sprite mob, full body",
+  "identity": "drawn as a lean, nimble ranged platformer mob about three and a half heads tall; slender charred-bark limbs with dark moss wraps, face completely hidden in deep dark shadow beneath a ragged ochre-brown and dead-leaf hooded cowl except for two crisp glowing pale-gold eyes; patched olive-bark short cloak and woven grass belt with a small leather hip quiver holding dark-fletched twig arrows; wrapped linen calves and pointed dark-umber leather moccasin boots; gripping a bent gnarled yew shortbow in the extended FAR hand aimed slightly downward-left, NEAR hand resting near the bowstring in a relaxed poised stance with NO loose floating arrow; zero pink, purple, or magenta tones anywhere",
+  "pose": "alert nimble perch stance, knees lightly bent balanced on an invisible flat ground line, NEAR foot planted slightly back, FAR foot forward one shade darker, torso angled slightly left keeping the bow silhouette clear of the body",
+  "recap": "lean charred-bark thornwood archer mob about three and a half heads tall with a ragged ochre-brown leaf-hooded cowl hiding its face except for two glowing pale-gold eyes, olive-bark cloak, leather hip quiver, and gnarled yew shortbow aimed left",
+  "facing": "left",
+  "facing_parts": "hood opening, pale-gold eyes, chest, bow limb and boot toes",
+  "view": "side view (profile to slight three-quarter)",
+  "class": "mob",
+  "finish": "hd",
+  "key": "#FF00FF",
+  "genre": "a 2D platformer",
+  "pronoun": "it",
+  "identity_ref": null,
+  "style_ref": {
+    "path": "../../../master/elf/master.png",
+    "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+    "what": "the approved player hero sprite; match only its crisp HD 2D hand-painted cel shading, controlled palette saturation, and dark outline weight",
+    "do_not_copy": "do NOT copy the hero's face, blonde hair, green robe, height, or unarmed hands"
+  },
+  "allowed_text": null,
+  "extra_bans": [
+    "human face",
+    "flying arrows",
+    "magic glow",
+    "energy beam",
+    "ground shadow",
+    "pink",
+    "purple"
+  ],
+  "opaque_parts": "leaf hood, bowstring, shortbow, quiver feathers, cloak hem",
+  "extra": null
+}

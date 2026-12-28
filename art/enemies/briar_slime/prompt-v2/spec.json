@@ -1,0 +1,35 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "briar_slime",
+  "subject": "a thorny forest briar slime monster, full body",
+  "identity": "drawn as a squat, low, gelatinous dome-shaped platformer mob about one and a half heads tall and wider than it is tall; rich deep-jade and forest-moss green goo body with crisp cel-shaded glossy highlights and subtle internal darker-green leaf veins (solid fully opaque pixels, no transparency); thick gnarled dark-brown wooden briar thorns poking asymmetrically out of its upper back and sides; two fierce narrow glowing golden-amber slit eyes nestled low on its front left face beneath a furrowed brow ridge; heavy flattened base rim ready to squash and hop on the ground; small dried twig bits embedded in its lower back; zero pink, purple, or magenta tones anywhere",
+  "pose": "grounded coiled hop-ready stance, slightly squashed wide against an invisible flat ground line, subtle forward tilt toward the left",
+  "recap": "squat dome-shaped deep-jade and forest-moss thorny briar slime mob with opaque glossy cel shading, dark-brown wooden briar thorns jutting from its back, and two fierce golden-amber slit eyes facing left",
+  "facing": "left",
+  "facing_parts": "eyes, brow ridge and leading front dome",
+  "view": "side view (profile to slight three-quarter)",
+  "class": "mob",
+  "finish": "hd",
+  "key": "#FF00FF",
+  "genre": "a 2D platformer",
+  "pronoun": "it",
+  "identity_ref": null,
+  "style_ref": {
+    "path": "../../../master/elf/master.png",
+    "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+    "what": "the approved player hero sprite; match only its crisp HD 2D hand-painted cel shading, controlled palette saturation, and dark outline weight",
+    "do_not_copy": "the hero's humanoid elf body, height, face, ears, hair, robe, or boots"
+  },
+  "allowed_text": null,
+  "extra_bans": [
+    "semi-transparency",
+    "puddle under body",
+    "dripping detached droplets",
+    "human limbs",
+    "ground shadow",
+    "pink",
+    "purple"
+  ],
+  "opaque_parts": "slime dome, glossy highlights, wooden thorns, base rim",
+  "extra": null
+}

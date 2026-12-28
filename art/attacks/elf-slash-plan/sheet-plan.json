@@ -1,0 +1,253 @@
+{
+  "schema": "generate2dsprite.sheet_plan.v1",
+  "request": {
+    "frames": 6,
+    "cycle": "none",
+    "facing": "right",
+    "aspect": "3:2",
+    "envelope_aspect": 1.0,
+    "safe": 0.15,
+    "gutter": 0.04,
+    "budget_px": 1572864,
+    "max_empty": 1
+  },
+  "predicted_size": [
+    1536,
+    1024
+  ],
+  "aspect": "3:2",
+  "layout": {
+    "rows": 2,
+    "cols": 3,
+    "empty_cells": 0,
+    "cell": [
+      512.0,
+      512.0
+    ],
+    "divides_exactly": true,
+    "safe_box": [
+      358.4,
+      358.4
+    ],
+    "envelope_px": [
+      358.4,
+      358.4
+    ]
+  },
+  "candidates": [
+    {
+      "aspect": "3:2",
+      "predicted_size": [
+        1536,
+        1024
+      ],
+      "rows": 2,
+      "cols": 3,
+      "empty_cells": 0,
+      "cell": [
+        512.0,
+        512.0
+      ],
+      "divides_exactly": true,
+      "safe_box": [
+        358.4,
+        358.4
+      ],
+      "envelope_px": [
+        358.4,
+        358.4
+      ]
+    }
+  ],
+  "cells": [
+    {
+      "cell": [
+        0,
+        0
+      ],
+      "box": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "safe_box": [
+        76.8,
+        76.8,
+        435.2,
+        435.2
+      ],
+      "gutter_px": 20,
+      "ground_y": 435.2,
+      "root_x": 273.9,
+      "used": true
+    },
+    {
+      "cell": [
+        0,
+        1
+      ],
+      "box": [
+        512,
+        0,
+        1024,
+        512
+      ],
+      "safe_box": [
+        588.8,
+        76.8,
+        947.2,
+        435.2
+      ],
+      "gutter_px": 20,
+      "ground_y": 435.2,
+      "root_x": 785.9,
+      "used": true
+    },
+    {
+      "cell": [
+        0,
+        2
+      ],
+      "box": [
+        1024,
+        0,
+        1536,
+        512
+      ],
+      "safe_box": [
+        1100.8,
+        76.8,
+        1459.2,
+        435.2
+      ],
+      "gutter_px": 20,
+      "ground_y": 435.2,
+      "root_x": 1297.9,
+      "used": true
+    },
+    {
+      "cell": [
+        1,
+        0
+      ],
+      "box": [
+        0,
+        512,
+        512,
+        1024
+      ],
+      "safe_box": [
+        76.8,
+        588.8,
+        435.2,
+        947.2
+      ],
+      "gutter_px": 20,
+      "ground_y": 947.2,
+      "root_x": 273.9,
+      "used": true
+    },
+    {
+      "cell": [
+        1,
+        1
+      ],
+      "box": [
+        512,
+        512,
+        1024,
+        1024
+      ],
+      "safe_box": [
+        588.8,
+        588.8,
+        947.2,
+        947.2
+      ],
+      "gutter_px": 20,
+      "ground_y": 947.2,
+      "root_x": 785.9,
+      "used": true
+    },
+    {
+      "cell": [
+        1,
+        2
+      ],
+      "box": [
+        1024,
+        512,
+        1536,
+        1024
+      ],
+      "safe_box": [
+        1100.8,
+        588.8,
+        1459.2,
+        947.2
+      ],
+      "gutter_px": 20,
+      "ground_y": 947.2,
+      "root_x": 1297.9,
+      "used": true
+    }
+  ],
+  "phases": [],
+  "prompt": "prompt.txt",
+  "qa": {
+    "status": "pass",
+    "method": "geometry of the drawn guide plus sheet_qc.leg_lead/alternation_verdict on its own skeleton drawn clean on transparency",
+    "notProven": [
+      "That an image model follows the guide: not A/B tested (report v2 P2-4).",
+      "The host size rule was observed on 3 calls of one host tool; other tools differ."
+    ],
+    "checks": [
+      {
+        "id": "min_envelope",
+        "status": "pass",
+        "value": 358.4,
+        "threshold": 0.0,
+        "note": "predicted motion-envelope height per pose, in host pixels"
+      },
+      {
+        "id": "leg_alternation",
+        "status": "skipped",
+        "value": null,
+        "threshold": null,
+        "note": "no skeleton without --cycle"
+      }
+    ],
+    "inputs": [],
+    "outputs": [
+      {
+        "path": "guide.png",
+        "sha256": "c50f359d244591d733f67133b4c9f0eec893cd718911d7bc61603b953cefc339",
+        "bytes": 7349
+      },
+      {
+        "path": "guide.svg",
+        "sha256": "3ef2bd363de0c8369d26ea0d311195981c8f05fea8ce21d52c5d57a251b685b6",
+        "bytes": 2349
+      },
+      {
+        "path": "guide-annotated.png",
+        "sha256": "c50f359d244591d733f67133b4c9f0eec893cd718911d7bc61603b953cefc339",
+        "bytes": 7349
+      },
+      {
+        "path": "prompt.txt",
+        "sha256": "5264ca6ca6970c611ec41386e059732e7483a60043329412f3a6d6d6d36e3d5b",
+        "bytes": 920
+      }
+    ],
+    "tool": {
+      "name": "plan_guide.py",
+      "version": "1.1.2"
+    }
+  },
+  "tool": {
+    "name": "plan_guide.py",
+    "version": "1.1.2"
+  }
+}

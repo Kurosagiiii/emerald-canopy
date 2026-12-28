@@ -1,0 +1,35 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "bark_goblin",
+  "subject": "a forest bark goblin skirmisher, full body",
+  "identity": "drawn as a wiry, hunched compact platformer mob about three heads tall (clearly shorter and scrappier than an elf hero); mottled olive-ash and dusty lichen-green skin, wide flat nose, sharp scowling amber eyes, grinning row of tiny crooked teeth, jagged torn pointed goblin ears angled back; rough dark-brown bark shoulder pauldrons strapped with frayed twine over a patched russet-leather harness and ragged charcoal-olive loincloth; wrapped dark leather shin bindings and worn flat-toed brown hide boots; wielding a crude notched rusted-iron cleaver held low in the NEAR hand ready to swing forward to the left; FAR hand curled in a tense claw slightly back for balance; zero pink, purple, or magenta tones anywhere",
+  "pose": "aggressive hunched skirmisher idle stance, knees bent wide on an invisible flat ground line, NEAR leg forward at normal brightness, FAR leg behind one shade darker, torso leaning toward the left ready to dash and slash, cleaver held low and clear of the silhouette",
+  "recap": "wiry hunched olive-ash bark goblin skirmisher about three heads tall with jagged ears, scowling amber eyes, bark shoulder pauldrons, russet leather harness, hide boots, and a crude notched rusted-iron cleaver in its near hand",
+  "facing": "left",
+  "facing_parts": "face, scowl, gaze, chest, cleaver edge and boot toes",
+  "view": "side view (profile to slight three-quarter)",
+  "class": "mob",
+  "finish": "hd",
+  "key": "#FF00FF",
+  "genre": "a 2D platformer",
+  "pronoun": "it",
+  "identity_ref": null,
+  "style_ref": {
+    "path": "../../../master/elf/master.png",
+    "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+    "what": "the approved player hero sprite; match only its crisp HD 2D hand-painted cel shading, controlled palette saturation, and dark outline weight",
+    "do_not_copy": "do NOT copy the hero's taller elf proportions, blonde hair, green robe, or face"
+  },
+  "allowed_text": null,
+  "extra_bans": [
+    "bow",
+    "shield",
+    "magic glow",
+    "blood",
+    "ground shadow",
+    "pink",
+    "purple"
+  ],
+  "opaque_parts": "jagged ears, bark pauldrons, cleaver blade, ragged cloth, boots",
+  "extra": null
+}

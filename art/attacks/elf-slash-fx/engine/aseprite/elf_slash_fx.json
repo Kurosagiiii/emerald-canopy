@@ -1,0 +1,151 @@
+{
+  "frames": [
+    {
+      "filename": "0",
+      "frame": {
+        "x": 3,
+        "y": 3,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 33
+    },
+    {
+      "filename": "1",
+      "frame": {
+        "x": 263,
+        "y": 3,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 34
+    },
+    {
+      "filename": "2",
+      "frame": {
+        "x": 3,
+        "y": 263,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 50
+    },
+    {
+      "filename": "3",
+      "frame": {
+        "x": 263,
+        "y": 263,
+        "w": 256,
+        "h": 256
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 256
+      },
+      "sourceSize": {
+        "w": 256,
+        "h": 256
+      },
+      "duration": 66
+    }
+  ],
+  "meta": {
+    "app": "agent-sprite-forge export_engine.py",
+    "version": "1.1.2",
+    "image": "elf_slash_fx.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 522,
+      "h": 522
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "slash_fx",
+        "from": 0,
+        "to": 3,
+        "direction": "forward",
+        "color": "#000000ff",
+        "repeat": "1",
+        "data": "{\"events\":[{\"name\":\"in\",\"frame\":0,\"at_ms\":0},{\"name\":\"impact\",\"frame\":2,\"at_ms\":67},{\"name\":\"end\",\"frame\":3,\"at_ms\":117}]}"
+      }
+    ],
+    "layers": [
+      {
+        "name": "sprite",
+        "opacity": 255,
+        "blendMode": "normal"
+      }
+    ],
+    "slices": [
+      {
+        "name": "anchor",
+        "color": "#0000ffff",
+        "data": "{\"anchor_px\":[128.0,128.0]}",
+        "keys": [
+          {
+            "frame": 0,
+            "bounds": {
+              "x": 0,
+              "y": 0,
+              "w": 256,
+              "h": 256
+            },
+            "pivot": {
+              "x": 128,
+              "y": 128
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "animations": {
+    "slash_fx": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ]
+  }
+}

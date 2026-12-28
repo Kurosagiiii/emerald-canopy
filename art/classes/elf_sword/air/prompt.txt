@@ -1,0 +1,9 @@
+Create ONE square sprite sheet (2048x2048) arranged as a clean 2x2 grid (2 columns, 2 rows, 4 equal empty square cells of 1024x1024) showing a 4-frame MID-AIR JUMP SWORD ATTACK sequence of the attached Bladewarden elf sword fighter. Keep the exact same face, long uncovered pointed ears, golden-blonde half-up tail hair, green-and-silver leaf armor, emerald split-hem tunic, brown steel-capped boots, and polished silver leaf-shaped longsword, same HD 2D cel-shaded art style and dark outline weight. No text, no numbers, no labels, no grid lines, no boxes, no ground shadow, no slash arcs, no magic glow, no particles, no pink, no purple.
+
+All 4 cells clearly FACING RIGHT suspended in mid-air (knees tucked/split dynamically airborne — NOT standing flat on the ground!), generous empty magenta margin around EVERY pose and sword tip (keep EVERY blade tip strictly inside its own 1024x1024 cell, NEVER crossing centerlines or borders, figures ~62% cell height).
+- Top-left (Frame 1 - Airborne Spin Wind-up): mid-air tucked jump, knees pulled high, torso twisted backward, NEAR hand gripping silver longsword raised HIGH above-back-left ready to cleave downward-forward!
+- Top-right (Frame 2 - Mid-Air Crescent Cleave Peak): explosive forward-leaning airborne slash, front knee tucked high, back leg extended trailing behind, NEAR arm driving the silver longsword straight forward-right slightly downward across chest height!
+- Bottom-left (Frame 3 - Mid-Air Low Follow-Through): agile aerial spin follow-through, blade swept cleanly low-forward-down pointing diagonally down-right, tunic flaring up from upward-fall airflow, legs split mid-air.
+- Bottom-right (Frame 4 - Airborne Landing Ready): composed descending leap stance facing right, boots pointed downward slightly staggered ready to land, sword angled cleanly back-low at hip clear of body.
+
+Background: solid flat pure magenta #FF00FF everywhere outside the 4 figures. Solid opaque pixels only.

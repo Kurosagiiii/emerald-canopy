@@ -1,0 +1,37 @@
+{
+  "schema": "generate2dsprite.master_run.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "command": "prompt",
+  "created": "2026-12-28T16:32:40.091Z",
+  "name": "briar_slime",
+  "class": "mob",
+  "finish": "hd",
+  "facing": "left",
+  "key": "#FF00FF",
+  "prompt": {
+    "path": "prompt.txt",
+    "sha256": "5d1f080c4f59c78d497de6deae97eefefd061973853ab26af2fc626186f54f15",
+    "bytes": 2882
+  },
+  "spec": {
+    "path": "spec.json",
+    "sha256": "cb307ec189c24637829f89f4b3be17a35d23ad206d27caa0c0208428760a8e85",
+    "bytes": 2153
+  },
+  "references": [
+    {
+      "role": "style",
+      "ordinal": "FIRST",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619
+    }
+  ],
+  "media": null,
+  "takes": [],
+  "status": "ok",
+  "warnings": []
+}

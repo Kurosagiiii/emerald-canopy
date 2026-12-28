@@ -1,0 +1,531 @@
+{
+  "schema": "generate2dsprite.sheet_qc.v1",
+  "check": "frames",
+  "status": "warn",
+  "method": "solid alpha > 127; head ratio by multi-scale template match of the head band against the median frame; best-shift silhouette IoU; phases from ground clearance and stride width; NEAR/FAR lead from the lightness of the two feet (FAR one shade darker); torso x from the trunk columns of the torso band; seams from forge_core.transition_mae (premultiplied RGBA)",
+  "notProven": [
+    "Pose quality, anatomy, appeal and readability at game scale: look at frames-review.png and the game-size frames.",
+    "That the head band holds only the head: arms raised into it change the match.",
+    "NEAR/FAR leads in auto mode rely on the 'FAR limbs one shade darker' convention; declare the colours to be sure.",
+    "Phase labels come from feet clearance and stride width, not from the pose."
+  ],
+  "checks": [
+    {
+      "id": "identity_head_ratio",
+      "status": "pass",
+      "value": {
+        "0": 1.0,
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "threshold": [
+        0.95,
+        1.05
+      ],
+      "frames": [],
+      "note": "head scale against the median frame (frame 0 template)"
+    },
+    {
+      "id": "identity_residual",
+      "status": "pass",
+      "value": {
+        "0": null,
+        "1": 1.0,
+        "2": 0.56,
+        "3": 1.16
+      },
+      "threshold": 1.5,
+      "frames": [],
+      "note": "head match residual over the median: face or costume drift"
+    },
+    {
+      "id": "near_duplicates",
+      "status": "pass",
+      "value": [],
+      "threshold": 0.95,
+      "note": "pairs with best-shift silhouette IoU at or above the threshold and similar colours"
+    },
+    {
+      "id": "phase_coverage",
+      "status": "skipped",
+      "value": null,
+      "threshold": null,
+      "note": "needs --cycle run or walk and an even frame count of at least 4"
+    },
+    {
+      "id": "leg_alternation",
+      "status": "skipped",
+      "value": null,
+      "threshold": null,
+      "note": "needs --cycle run or walk and an even frame count of at least 4"
+    },
+    {
+      "id": "torso_drift",
+      "status": "warn",
+      "value": 19.42,
+      "threshold": 2.0,
+      "method": "trunk",
+      "median_x": 264.5,
+      "note": "range of the torso x in game px; scale_frames --root-lock torso-x removes it"
+    },
+    {
+      "id": "row_baseline",
+      "status": "pass",
+      "value": 0.0,
+      "threshold": 0.5,
+      "baselines": {
+        "0": 467,
+        "1": 467
+      },
+      "note": "ground line of each sheet row; scale_frames --row-baseline aligns them"
+    },
+    {
+      "id": "seam",
+      "status": "pass",
+      "value": 1.06,
+      "threshold": 1.5,
+      "transitions": [],
+      "note": "largest frame-to-frame change over the median step; review these joins first"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "../raw-sheet.jpg",
+      "sha256": "1e95938191f45c49889e26b5afd2578942b89a6011025607c1f2cfabd2b6695b",
+      "bytes": 446097
+    }
+  ],
+  "outputs": [
+    {
+      "path": "frames-review.png",
+      "sha256": "333569fd0401773aa92a9630ae1db25405a54b34a910891e25018048ec30658b",
+      "bytes": 57806
+    }
+  ],
+  "tool": {
+    "name": "sheet_qc.py",
+    "version": "1.1.2"
+  },
+  "grid": {
+    "rows": 2,
+    "cols": 2
+  },
+  "input": {
+    "sheet": {
+      "sha256": "1e95938191f45c49889e26b5afd2578942b89a6011025607c1f2cfabd2b6695b",
+      "size": [
+        1024,
+        1024
+      ],
+      "source_mode": "RGB",
+      "bit_depth": 8,
+      "conversion": "RGB -> RGBA",
+      "keyed": {
+        "key": "magenta",
+        "quality": "soft",
+        "key_rgb": [
+          255,
+          2,
+          254
+        ],
+        "opaque_key_px": 0
+      }
+    },
+    "slicing": {
+      "method": "ownership (forge_core.ownership_slice, haze drop): solid components to the cell holding most of their pixels, soft pixels to the owner they reach through soft pixels; nominal cell origin plus one shared padding",
+      "haze": "drop",
+      "threshold": 127,
+      "min_area": 64,
+      "attach_radius": 6,
+      "cells_used": 4,
+      "unused_cells_px": 0,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "canvas": [
+        512,
+        512
+      ],
+      "frame_origins_in_sheet": [
+        [
+          0,
+          0
+        ],
+        [
+          512,
+          0
+        ],
+        [
+          0,
+          512
+        ],
+        [
+          512,
+          512
+        ]
+      ],
+      "dropped_px": 0,
+      "dropped_max_alpha": 0
+    }
+  },
+  "params": {
+    "cycle": "none",
+    "facing": "right",
+    "game_pixel": 1.0,
+    "frames_per_row": 2,
+    "loop": true,
+    "alpha_threshold": 127,
+    "reference_frame": 0,
+    "head_frac": 0.35,
+    "torso_band": [
+      0.4,
+      0.6
+    ],
+    "torso_colors": [],
+    "near_colors": [],
+    "far_colors": [],
+    "colour_tolerance": 30.0,
+    "leg_band": 0.3
+  },
+  "cells": [
+    {
+      "frame": 0,
+      "row": 0,
+      "bbox": [
+        185,
+        70,
+        346,
+        467
+      ],
+      "height_px": 397,
+      "width_px": 161,
+      "solid_px": 33264,
+      "ground": 467,
+      "head": {
+        "head_ratio": 1.0,
+        "scale": 1.0,
+        "residual": 0.0,
+        "residual_over_median": null,
+        "template": true,
+        "head_box": [
+          206,
+          70,
+          307,
+          209
+        ]
+      },
+      "colour_l1_to_median": 0.0483,
+      "phase": {
+        "label": "contact",
+        "clearance_game_px": 0.0,
+        "stride_ratio": 1.0
+      },
+      "lead": {
+        "mode": "auto-luminance",
+        "front_minus_back_L": 0.0055,
+        "separation_game_px": 100.65,
+        "lead": "unclear",
+        "reason": "the feet differ by less than one shade"
+      },
+      "torso_x": 272.7,
+      "torso_method": "trunk",
+      "cell": [
+        0,
+        0
+      ],
+      "source": "raw-sheet.jpg"
+    },
+    {
+      "frame": 1,
+      "row": 0,
+      "bbox": [
+        162,
+        69,
+        334,
+        467
+      ],
+      "height_px": 398,
+      "width_px": 172,
+      "solid_px": 35510,
+      "ground": 467,
+      "head": {
+        "head_ratio": 1.0,
+        "scale": 1.0,
+        "residual": 13.46,
+        "residual_over_median": 1.0,
+        "template": false,
+        "head_box": [
+          183,
+          69,
+          291,
+          208
+        ]
+      },
+      "colour_l1_to_median": 0.0509,
+      "phase": {
+        "label": "contact",
+        "clearance_game_px": 0.0,
+        "stride_ratio": 0.994
+      },
+      "lead": {
+        "mode": "auto-luminance",
+        "front_minus_back_L": -0.0038,
+        "separation_game_px": 100.46,
+        "lead": "unclear",
+        "reason": "the feet differ by less than one shade"
+      },
+      "torso_x": 256.5,
+      "torso_method": "trunk",
+      "cell": [
+        0,
+        1
+      ],
+      "source": "raw-sheet.jpg"
+    },
+    {
+      "frame": 2,
+      "row": 1,
+      "bbox": [
+        185,
+        70,
+        346,
+        467
+      ],
+      "height_px": 397,
+      "width_px": 161,
+      "solid_px": 34511,
+      "ground": 467,
+      "head": {
+        "head_ratio": 1.0,
+        "scale": 1.0,
+        "residual": 7.52,
+        "residual_over_median": 0.56,
+        "template": false,
+        "head_box": [
+          204,
+          70,
+          308,
+          209
+        ]
+      },
+      "colour_l1_to_median": 0.0459,
+      "phase": {
+        "label": "contact",
+        "clearance_game_px": 0.0,
+        "stride_ratio": 1.0
+      },
+      "lead": {
+        "mode": "auto-luminance",
+        "front_minus_back_L": 0.0059,
+        "separation_game_px": 100.85,
+        "lead": "unclear",
+        "reason": "the feet differ by less than one shade"
+      },
+      "torso_x": 272.5,
+      "torso_method": "trunk",
+      "cell": [
+        1,
+        0
+      ],
+      "source": "raw-sheet.jpg"
+    },
+    {
+      "frame": 3,
+      "row": 1,
+      "bbox": [
+        168,
+        76,
+        329,
+        467
+      ],
+      "height_px": 391,
+      "width_px": 161,
+      "solid_px": 34176,
+      "ground": 467,
+      "head": {
+        "head_ratio": 1.0,
+        "scale": 1.0,
+        "residual": 15.59,
+        "residual_over_median": 1.16,
+        "template": false,
+        "head_box": [
+          186,
+          76,
+          294,
+          213
+        ]
+      },
+      "colour_l1_to_median": 0.0561,
+      "phase": {
+        "label": "contact",
+        "clearance_game_px": 0.0,
+        "stride_ratio": 1.0
+      },
+      "lead": {
+        "mode": "auto-luminance",
+        "front_minus_back_L": 0.004,
+        "separation_game_px": 100.9,
+        "lead": "unclear",
+        "reason": "the feet differ by less than one shade"
+      },
+      "torso_x": 253.3,
+      "torso_method": "trunk",
+      "cell": [
+        1,
+        1
+      ],
+      "source": "raw-sheet.jpg"
+    }
+  ],
+  "identity": {
+    "median_scale": 1.0,
+    "median_residual": 13.46,
+    "reduction": 4,
+    "template": "frame 0",
+    "scales": [
+      0.9,
+      0.92,
+      0.94,
+      0.96,
+      0.98,
+      1.0,
+      1.02,
+      1.04,
+      1.06,
+      1.08,
+      1.1
+    ]
+  },
+  "near_duplicates": {
+    "pairs": [
+      {
+        "pair": [
+          0,
+          2
+        ],
+        "iou_best_shift": 0.9408,
+        "best_shift_src_px": [
+          0,
+          0
+        ],
+        "colour_l1": 0.0834
+      },
+      {
+        "pair": [
+          1,
+          3
+        ],
+        "iou_best_shift": 0.8217,
+        "best_shift_src_px": [
+          0,
+          -4
+        ],
+        "colour_l1": 0.0959
+      },
+      {
+        "pair": [
+          2,
+          3
+        ],
+        "iou_best_shift": 0.6968,
+        "best_shift_src_px": [
+          4,
+          0
+        ],
+        "colour_l1": 0.0895
+      },
+      {
+        "pair": [
+          0,
+          3
+        ],
+        "iou_best_shift": 0.6886,
+        "best_shift_src_px": [
+          4,
+          0
+        ],
+        "colour_l1": 0.0923
+      },
+      {
+        "pair": [
+          1,
+          2
+        ],
+        "iou_best_shift": 0.6598,
+        "best_shift_src_px": [
+          -4,
+          0
+        ],
+        "colour_l1": 0.0847
+      },
+      {
+        "pair": [
+          0,
+          1
+        ],
+        "iou_best_shift": 0.6343,
+        "best_shift_src_px": [
+          4,
+          4
+        ],
+        "colour_l1": 0.086
+      }
+    ],
+    "max_shift_src_px": 4
+  },
+  "half_cycle": null,
+  "alternation": {
+    "verdict": "unknown: no pair of half-cycle frames shows a clear NEAR/FAR lead",
+    "pairs": [],
+    "near_leading": 0,
+    "far_leading": 0,
+    "unclear": 4
+  },
+  "torso": {
+    "drift_game_px": 19.42
+  },
+  "row_baselines": {
+    "0": 467,
+    "1": 467
+  },
+  "seam_ranking": [
+    {
+      "from": 0,
+      "to": 1,
+      "mae": 11.06,
+      "over_median": 1.06
+    },
+    {
+      "from": 1,
+      "to": 2,
+      "mae": 10.83,
+      "over_median": 1.03
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "mae": 10.13,
+      "over_median": 0.97
+    },
+    {
+      "from": 3,
+      "to": 0,
+      "mae": 10.12,
+      "over_median": 0.97
+    }
+  ],
+  "seam": {
+    "frames": 4,
+    "seam": 10.123763275146484,
+    "adjacent_median": 10.825286031236836,
+    "adjacent_p95": 11.032115156136307,
+    "adjacent_max": 11.055096170014025,
+    "seam_over_median": 0.9351959150025156,
+    "seam_over_p95": 0.917662944219307,
+    "method": "premultiplied RGBA mean absolute difference (0-255); seam = last -> first"
+  }
+}

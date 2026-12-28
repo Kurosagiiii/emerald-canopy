@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="SpriteFrames" path="elf_slash.tres" id="1_frames"]
+
+[node name="elf_slash" type="AnimatedSprite3D"]
+offset = Vector2(27.0, 127.5)
+pixel_size = 0.006640625
+billboard = 2
+texture_filter = 3
+sprite_frames = ExtResource("1_frames")
+animation = &"idle"
+autoplay = "idle"

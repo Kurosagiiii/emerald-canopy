@@ -1,0 +1,16 @@
+Create ONE square sprite sheet (1:1 aspect ratio) containing exactly 4 poses of ONE cleaver slash attack of the EXACT same forest bark goblin skirmisher from the attached reference image (`master.png`), arranged in a clean invisible 2x2 grid (read left to right, top row first).
+
+Reference role: The attached image is the approved master still of this bark goblin. Keep the exact same hunched olive-ash goblin about three heads tall, jagged ears, amber eyes, bark shoulder pauldrons with twine, patched russet-leather harness, ragged loincloth, leather shin wraps, hide boots, and crude notched rusted-iron cleaver in its NEAR hand. Match exact HD 2D cel-shaded style, dark outline weight, and colours in all 4 poses.
+
+Facing LEFT in all 4 poses. Body and cleaver only — NO slash arc, NO swoosh, NO motion blur, NO sparks, NO blood, NO ground line, NO shadow, NO text, NO numbers, NO grid lines, NO borders, NO pink, NO purple, NO magenta on the character.
+
+NEAR limbs bright in front, FAR limbs one shade darker behind. Keep cleaver length identical in all 4 poses.
+
+The 4 phases (left to right, top row first):
+1 (top-left) - Wind-up tell: crouched coil leaning back-right; NEAR arm raised high UP and back-right lifting the notched rusted-iron cleaver overhead ready to chop left; scowling mouth snarling wide, FAR clawed arm tucked low for balance, knees bent wide.
+2 (top-right) - Dash cleave strike peak: aggressive forward lunge to the LEFT; torso driven low and forward, NEAR arm swinging the rusted-iron cleaver sharply straight forward-left at chest height (full extended reach, crisp blade profile), FAR leg stretched pushing back behind, FAR arm swept back for counter-balance.
+3 (bottom-left) - Follow-through: momentum carries past the chop; NEAR arm and cleaver swept low downward near the front knee/ground line, torso pitched sharply forward-left, jagged ears swept back, both boots planted wide.
+4 (bottom-right) - Recovery: pulling back upright cleanly into the exact hunched skirmisher ready stance from the attached reference image, cleaver held low in the NEAR hand.
+
+4 equal invisible cells (2x2), consistent body scale and ground baseline per row, generous empty solid magenta margin (at least 15%) on every side of every cell, nothing touching any cell edge or outer border.
+Background: pure flat solid magenta #FF00FF everywhere outside the 4 poses.

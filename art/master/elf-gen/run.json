@@ -1,0 +1,62 @@
+{
+  "schema": "generate2dsprite.master_run.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "command": "generate",
+  "created": "2026-12-28T15:40:17.732Z",
+  "name": "elf",
+  "class": "hero",
+  "finish": "hd",
+  "facing": "right",
+  "key": "#FF00FF",
+  "prompt": {
+    "path": "prompt.txt",
+    "sha256": "4533093a7a738866acbc27339d2afcabd37bc08d45b88c4f255d9c8c280416bc",
+    "bytes": 3182
+  },
+  "spec": {
+    "path": "spec.json",
+    "sha256": "d74114758984735f73191f964b20c1ad5647087ae526b40af2e00b101f95bc5b",
+    "bytes": 2892
+  },
+  "references": [],
+  "media": {
+    "cli": "route_media.py",
+    "cli_source": "sibling",
+    "cli_sha256": "01411fe70d82472fc4733bd7d56a9e080d623fade1a0b0d7ac29516749a33916",
+    "route_requested": null,
+    "size": "1024x1024",
+    "args": [],
+    "timeout_s": 1800.0
+  },
+  "takes": [
+    {
+      "take": 1,
+      "exit_code": 1,
+      "seconds": 0.708,
+      "media": null,
+      "status": "fail",
+      "error": "api:gemini: quota: API HTTP 429 RESOURCE_EXHAUSTED/429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: [url] To monitor your current usage, head to: [url] * Quota exceeded for metric: generativelanguage.googleapis.[blob], limit: 0, model: gemini-3.1-flash-image, description: Gener; request was not retried"
+    },
+    {
+      "take": 2,
+      "exit_code": 1,
+      "seconds": 0.652,
+      "media": null,
+      "status": "fail",
+      "error": "api:gemini: quota: API HTTP 429 RESOURCE_EXHAUSTED/429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: [url] To monitor your current usage, head to: [url] * Quota exceeded for metric: generativelanguage.googleapis.[blob], limit: 0, model: gemini-3.1-flash-image, description: Gener; request was not retried"
+    },
+    {
+      "take": 3,
+      "exit_code": 1,
+      "seconds": 0.667,
+      "media": null,
+      "status": "fail",
+      "error": "api:gemini: quota: API HTTP 429 RESOURCE_EXHAUSTED/429: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: [url] To monitor your current usage, head to: [url] * Quota exceeded for metric: generativelanguage.googleapis.[blob], limit: 0, model: gemini-3.1-flash-image, description: Gener; request was not retried"
+    }
+  ],
+  "status": "fail",
+  "warnings": []
+}

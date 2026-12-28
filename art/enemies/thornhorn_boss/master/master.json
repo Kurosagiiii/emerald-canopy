@@ -1,0 +1,169 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "created": "2026-12-28T17:20:36.786Z",
+  "name": "thornhorn_boss",
+  "subject": "Thornhorn, a towering corrupted ancient stag treant stage boss, full body",
+  "identity_recap": "towering corrupted ancient stag treant boss about five and a half heads tall with colossal blackened-ironwood antlers tangled with amber sap crystals, pale birch-bone stag-skull mask with molten-amber eyes, moss-draped dark ironwood bark armor, glowing amber heart-sap core behind chest ribs, huge clawed root-and-stone gauntlets, and heavy bark-hoof legs",
+  "facing": "left",
+  "view": "side view (profile to slight three-quarter)",
+  "finish": "hd",
+  "class": "boss",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 728,
+    "top_margin_px": 221,
+    "lead_px": 0,
+    "preset": "boss",
+    "subject_bbox": [
+      258,
+      221,
+      766,
+      949
+    ],
+    "anchor": [
+      532.5,
+      949.0
+    ],
+    "opaque_area_px": 186071,
+    "width_limited": false
+  },
+  "key": "#FF00FF",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "af2921feb9cd85d60c06984566cf513496d86d3a2268263d115fadb6f879c3ae",
+      "bytes": 440801,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "204c935cbdebd9b46b49794a37f5aa71556de3915432b35a26627ff60899946b",
+      "bytes": 508003,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.jpg",
+      "sha256": "98fa5acdeebb1aaafafcf301e496dee77733db9a42d6cd7d1a43c7cb7f7c3f13",
+      "bytes": 1735007,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "14e834d4da4f4b9c71a48a85e92fecdd88aff3830dc5b39bc6f48db0b9f8301c",
+      "bytes": 2796
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "794f512cb753f84a6937b3e54857d3985929095c30b5c79968e532b2a4d054d5",
+      "bytes": 3286
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619,
+      "what": "the approved player hero sprite; match only its crisp HD 2D hand-painted cel shading, controlled palette saturation, and dark outline weight"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "source_subject_bbox": [
+      398,
+      121,
+      1652,
+      1922
+    ],
+    "crop_box": [
+      392,
+      115,
+      1658,
+      1928
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.4042198778456413,
+    "offset": [
+      97.67462520821766,
+      172.0893947806774
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "box",
+    "premultiplied": true,
+    "alpha_floor_px": 0,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      255,
+      0,
+      255
+    ]
+  },
+  "route": "google-flow-nano-banana-3",
+  "provenance": {
+    "command": "prompt",
+    "run": "../prompt-v2",
+    "take": null,
+    "source_name": "raw-flow.jpg",
+    "source_sha256": "98fa5acdeebb1aaafafcf301e496dee77733db9a42d6cd7d1a43c7cb7f7c3f13",
+    "media": null,
+    "media_cli_source": null,
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        255.0,
+        1.0,
+        254.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.7229695320129395,
+      "distance_from_declared": 1.41
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.05312452578226957,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 1153215
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

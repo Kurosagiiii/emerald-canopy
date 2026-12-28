@@ -1,0 +1,37 @@
+{
+  "schema": "generate2dsprite.master_run.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "command": "prompt",
+  "created": "2026-12-28T16:33:28.784Z",
+  "name": "thorn_archer",
+  "class": "mob",
+  "finish": "hd",
+  "facing": "left",
+  "key": "#FF00FF",
+  "prompt": {
+    "path": "prompt.txt",
+    "sha256": "912406872a43178b9572647e9c5f9c8493b1b4b50d36556db55f8a16aaf2267a",
+    "bytes": 2982
+  },
+  "spec": {
+    "path": "spec.json",
+    "sha256": "2af88fdb68e4f57d9475b01cdfc8dffc395672c98f97a8392cab97558567955d",
+    "bytes": 2296
+  },
+  "references": [
+    {
+      "role": "style",
+      "ordinal": "FIRST",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619
+    }
+  ],
+  "media": null,
+  "takes": [],
+  "status": "ok",
+  "warnings": []
+}

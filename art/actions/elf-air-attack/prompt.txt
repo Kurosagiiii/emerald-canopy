@@ -1,0 +1,9 @@
+Create ONE square sprite sheet (2048x2048) arranged as a clean 2x2 grid (2 columns, 2 rows, 4 equal empty square cells of 1024x1024) showing a 4-frame MID-AIR JUMP ATTACK sequence of the attached base elf adventurer (unarmed martial forest slash, NO sword, NO bow, NO staff!). Keep the exact same face, long uncovered pointed ears, golden-blonde half-up tail hair, green hooded tunic (hood down), brown boots, same HD 2D cel-shaded art style and dark outline weight. No text, no numbers, no labels, no grid lines, no boxes, no ground shadow, no slash trails, no magic glow, no particles, no pink, no purple.
+
+All 4 cells clearly FACING RIGHT suspended in mid-air (NO flat ground line — knees bent/tucked or legs kicked dynamically airborne!), generous empty magenta margin around EVERY figure (~66% cell height, nothing touching edges or centerlines).
+- Top-left (Frame 1 - Mid-Air Coil Wind-up): airborne tucked leap, knees bent high beneath torso, torso twisted slightly back, NEAR arm pulled high back-left fist/hand coiled to strike, hair and cloak lifting upward.
+- Top-right (Frame 2 - Mid-Air Diving Strike Peak): airborne forward lunge, NEAR leg kicked forward-bent, FAR leg extended back-up, NEAR arm extended sharply forward-right downward in a slashing knife-hand strike!
+- Bottom-left (Frame 3 - Mid-Air Follow-Through): body pivoted forward downward, striking arm swept low across body toward lower-left, legs trailing agilely behind in the air, hair swept up.
+- Bottom-right (Frame 4 - Aerial Fall Recovery): composed airborne descending pose, knees lightly bent ready to land, arms spread lightly for balance, cloak flaring gently upward.
+
+Background: solid flat pure magenta #FF00FF everywhere outside the 4 figures. Solid opaque pixels only.

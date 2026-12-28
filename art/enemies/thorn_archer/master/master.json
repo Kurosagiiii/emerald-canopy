@@ -1,0 +1,169 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "created": "2026-12-28T17:20:30.312Z",
+  "name": "thorn_archer",
+  "subject": "a hooded thornwood archer sprite mob, full body",
+  "identity_recap": "lean charred-bark thornwood archer mob about three and a half heads tall with a ragged ochre-brown leaf-hooded cowl hiding its face except for two glowing pale-gold eyes, olive-bark cloak, leather hip quiver, and gnarled yew shortbow aimed left",
+  "facing": "left",
+  "view": "side view (profile to slight three-quarter)",
+  "finish": "hd",
+  "class": "mob",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 471,
+    "top_margin_px": 406,
+    "lead_px": 100,
+    "preset": "mob",
+    "subject_bbox": [
+      477,
+      406,
+      747,
+      877
+    ],
+    "anchor": [
+      637.0,
+      877.0
+    ],
+    "opaque_area_px": 56281,
+    "width_limited": false
+  },
+  "key": "#FF00FF",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "67bba6439d9273bed13790a5cefd61403fd5eb87fd24ad4c90a681f2ebef276c",
+      "bytes": 144486,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "bd4bd1a273354b9c4b425820f5f46d0482cea18b7e6a22d59434fd1f1a98d7d3",
+      "bytes": 168045,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.jpg",
+      "sha256": "f561982fe2216f59bda33f2bcc91991fd97d522246ff82791d1fef8c859d3c94",
+      "bytes": 1286076,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "2af88fdb68e4f57d9475b01cdfc8dffc395672c98f97a8392cab97558567955d",
+      "bytes": 2296
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "912406872a43178b9572647e9c5f9c8493b1b4b50d36556db55f8a16aaf2267a",
+      "bytes": 2982
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619,
+      "what": "the approved player hero sprite; match only its crisp HD 2D hand-painted cel shading, controlled palette saturation, and dark outline weight"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "source_subject_bbox": [
+      495,
+      275,
+      1397,
+      1855
+    ],
+    "crop_box": [
+      489,
+      269,
+      1403,
+      1861
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.2981012658227848,
+    "offset": [
+      329.99620253164557,
+      324.0221518987342
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "box",
+    "premultiplied": true,
+    "alpha_floor_px": 10,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      255,
+      0,
+      255
+    ]
+  },
+  "route": "google-flow-nano-banana-3",
+  "provenance": {
+    "command": "prompt",
+    "run": "../prompt-v2",
+    "take": null,
+    "source_name": "raw-flow.jpg",
+    "source_sha256": "f561982fe2216f59bda33f2bcc91991fd97d522246ff82791d1fef8c859d3c94",
+    "media": null,
+    "media_cli_source": null,
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        255.0,
+        1.0,
+        254.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.8457562923431396,
+      "distance_from_declared": 1.41
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.0519092530432006,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 642005
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}
