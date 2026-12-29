@@ -785,8 +785,9 @@
     bg_temple: 'assets/bg_zone3_temple.jpg',
     bg_roots:  'assets/bg_zone4_roots.jpg',
     bg_shrine: 'assets/bg_boss_shrine.jpg',
-    bg_shrine_n: 'assets/normals/bg_boss_shrine_n.jpg',
-    bg_shrine_e: 'assets/normals/bg_boss_shrine_e.jpg',
+    bg_shrine_hd2d: 'assets/bg_shrine_hd2d.jpg',
+    bg_shrine_n: 'assets/normals/bg_shrine_hd2d_n.jpg',
+    bg_shrine_e: 'assets/normals/bg_shrine_hd2d_e.jpg',
     thornhorn_boss_atk_n: 'assets/normals/thornhorn_boss_attack_n.png',
     bg_reliquary: 'assets/bg_drowned_reliquary.jpg'
   };
@@ -1747,15 +1748,9 @@
         continue;
       }
       if (b.x === 15580) {
-        // Grand symmetrical Charnel Shrine arena colonnade framing the painted Heart-Arch wide open!
-        worldProps.push({ kind: 'shrine_pillar', x: 15628, y: b.y, h: 255, broken: false });
-        worldProps.push({ kind: 'brazier', x: 15678, y: b.y, zone: 5, p: 1.1 });
-        worldProps.push({ kind: 'shrine_pillar', x: 16812, y: b.y, h: 255, broken: false });
-        worldProps.push({ kind: 'brazier', x: 16762, y: b.y, zone: 5, p: 2.4 });
-        worldProps.push({ kind: 'crystal_spire', x: 15602, y: b.y, h: 52, col: '#ffb838' });
-        worldProps.push({ kind: 'crystal_spire', x: 16838, y: b.y, h: 52, col: '#ffb838' });
-        worldProps.push({ kind: 'moss_boulder', x: 15698, y: b.y, s: 0.78, zone: 5 });
-        worldProps.push({ kind: 'moss_boulder', x: 16742, y: b.y, s: 0.78, zone: 5 });
+        // Zone 5 HD-2D Charnel Shrine uses painted twin braziers & Heart-Arch directly — keep arena wide open!
+        worldProps.push({ kind: 'crystal_spire', x: 15602, y: b.y, h: 48, col: '#ffb838' });
+        worldProps.push({ kind: 'crystal_spire', x: 16838, y: b.y, h: 48, col: '#ffb838' });
         continue;
       }
       if (b.style === 'altar') {
@@ -1988,15 +1983,18 @@
         void main() {
           vec3 alb = texture(u_albedo, v_uv).rgb;
           vec3 n = normalize(texture(u_normal, v_uv).rgb * 2.0 - 1.0);
-          float em = texture(u_emissive, v_uv).r;
+          vec3 emData = texture(u_emissive, v_uv).rgb;
+          float em = emData.r;
+          float wet = emData.g;
           vec2 sPos = vec2(u_bgOrigin.x + v_uv.x * u_bgSize.x, u_bgOrigin.y + (1.0 - v_uv.y) * u_bgSize.y);
 
-          // Base cool moonlit canopy shadow + upper-left painted sunbeam key light
-          vec3 ambient = vec3(0.27, 0.34, 0.34) + vec3(0.05, 0.08, 0.07) * (1.0 - v_uv.y);
-          vec3 keyDir = normalize(vec3(-0.46, 0.62, 0.64));
+          // Cool moonlit indigo-cyan ambient + radiant full-moon backlight behind Heart-Arch!
+          vec3 ambient = vec3(0.26, 0.36, 0.42) + vec3(0.04, 0.08, 0.11) * (1.0 - v_uv.y);
+          float moonDist = length(v_uv - vec2(0.57, 0.80));
+          float moonKey = smoothstep(0.62, 0.05, moonDist);
+          vec3 keyDir = normalize(vec3(0.22, 0.72, 0.65));
           float keyDiff = max(dot(n, keyDir), 0.0);
-          float sunShaft = smoothstep(0.15, 0.85, 1.0 - v_uv.x * 0.55) * smoothstep(0.15, 0.95, v_uv.y + 0.15);
-          vec3 totalLight = ambient + vec3(0.76, 0.82, 0.68) * keyDiff * (0.48 + 0.30 * sunShaft);
+          vec3 totalLight = ambient + vec3(0.64, 0.86, 0.96) * keyDiff * (0.42 + 0.36 * moonKey);
           vec3 specSum = vec3(0.0);
           vec3 V = vec3(0.0, 0.0, 1.0);
 
@@ -2010,25 +2008,25 @@
             if (d2 >= r * r) continue;
             float dist = sqrt(d2);
             float t = clamp(1.0 - dist / r, 0.0, 1.0);
-            float att = t * t * (1.15 - 0.15 * t) * L4.w;
-            vec3 L = normalize(vec3(dx, dy, 105.0));
+            float att = t * t * (1.18 - 0.18 * t) * L4.w;
+            vec3 L = normalize(vec3(dx, dy, 96.0));
             float ndl = max(dot(n, L), 0.0);
-            float wrap = max((dot(n, L) + 0.32) / 1.32, 0.0);
+            float wrap = max((dot(n, L) + 0.34) / 1.34, 0.0);
             vec3 col = u_lcols[i];
-            totalLight += col * mix(wrap, ndl, 0.62) * att;
+            totalLight += col * mix(wrap, ndl, 0.64) * att;
             vec3 H = normalize(L + V);
-            float spec = pow(max(dot(n, H), 0.0), 22.0);
-            specSum += col * spec * att * 0.36;
+            float specExp = mix(20.0, 44.0, wet);
+            float spec = pow(max(dot(n, H), 0.0), specExp);
+            specSum += col * spec * att * mix(0.28, 1.15, wet);
           }
 
-          // Pulsing weeping amber veins across Vaelor's phases
-          float pulse = 0.84 + 0.16 * sin(u_time * (2.4 + u_phase * 1.4) + v_uv.x * 5.0);
-          vec3 emCol = mix(vec3(1.18, 0.80, 0.24), vec3(1.45, 0.44, 0.16), clamp((u_phase - 1.0) * 0.5, 0.0, 1.0));
-          float emPow = (0.72 + u_phase * 0.24 + u_crystalGlow * 0.45) * pulse;
-          vec3 lit = alb * totalLight + specSum * (0.35 + alb * 0.65) + emCol * em * emPow;
-          // Gentle wet-stone highlight lift near the archway floor
-          float floorWet = smoothstep(0.32, 0.0, v_uv.y);
-          lit += specSum * floorWet * 0.38;
+          // Pulsing weeping amber flames & sap veins (shifted warmer/crimson in Phase II-III!)
+          float pulse = 0.86 + 0.14 * sin(u_time * (2.8 + u_phase * 1.4) + v_uv.x * 6.0);
+          vec3 emCol = mix(vec3(1.25, 0.82, 0.28), vec3(1.52, 0.44, 0.16), clamp((u_phase - 1.0) * 0.5, 0.0, 1.0));
+          float emPow = (0.85 + u_phase * 0.26 + u_crystalGlow * 0.42) * pulse;
+          vec3 lit = alb * totalLight + specSum * (0.38 + alb * 0.62) + emCol * em * emPow;
+          // Crisp cool moonlight rim lift across wet courtyard flagstones
+          lit += vec3(0.08, 0.15, 0.19) * wet * moonKey;
           lit = lit / (1.0 + lit * 0.14);
           outColor = vec4(clamp(lit, 0.0, 1.0), 1.0);
         }`;
@@ -2162,14 +2160,14 @@
   function ensureGlTextures() {
     if (!glState.ok) return false;
     if (glState.texReady) return true;
-    const req = ['bg_shrine', 'bg_shrine_n', 'bg_shrine_e', 'thornhorn_boss_atk', 'thornhorn_boss_atk_n'];
+    const req = ['bg_shrine_hd2d', 'bg_shrine_n', 'bg_shrine_e', 'thornhorn_boss_atk', 'thornhorn_boss_atk_n'];
     for (const k of req) {
       if (!imgs[k] || !imgs[k].complete || !imgs[k].naturalWidth) return false;
     }
     try {
       const gb = glState.bg.gl;
       glState.bg.tex = {
-        albedo: createGlTex(gb, imgs.bg_shrine, true),
+        albedo: createGlTex(gb, imgs.bg_shrine_hd2d, true),
         normal: createGlTex(gb, imgs.bg_shrine_n, true),
         emissive: createGlTex(gb, imgs.bg_shrine_e, true)
       };
@@ -2199,28 +2197,34 @@
       n++;
     };
 
-    // L0: Hero weapon/aura glow (brightens dramatically on attack, dash & RIPOSTE!)
+    // L0: Hero spectral weapon/aura glow (vivid cyan on Bladewarden/RIPOSTE!, emerald/gold on others!)
     if (hero) {
       const info = CLASS_INFO[heroClass] || CLASS_INFO.base;
       const isRip = hero.empoweredT > 0;
       const acting = hero.attackT >= 0 || hero.dashT > 0;
-      const col = isRip ? [0.55, 0.96, 1.0] : hexToRgb01(info.color);
-      push(hero.x - camX, hero.y - 54, isRip ? 340 : (acting ? 290 : 210), isRip ? 2.2 : (acting ? 1.55 : 0.72), col);
+      const col = (isRip || heroClass === 'sword') ? [0.38, 0.94, 1.0] : hexToRgb01(info.color);
+      push(hero.x - camX + hero.facing * 18, hero.y - 54, isRip ? 390 : (acting ? 340 : 250), isRip ? 2.45 : (acting ? 1.85 : 1.05), col);
     }
 
     // L1: Vaelor Heart-Sap Core (shifts golden -> fiery orange -> molten crimson across P1/P2/P3)
     const boss = enemies ? enemies.find(e => e.kind === 'thornhorn_boss' && !e.dead) : null;
     if (boss) {
       const flick = 0.88 + 0.12 * Math.sin(worldTime * (boss.state === 'tell' ? 28 : 6.2));
-      const tellBoost = boss.state === 'tell' ? 1.65 : (boss.vulnerableT > 0 ? 0.55 : 1.0);
-      const col = boss.vulnerableT > 0 ? [0.46, 0.92, 0.98]
-        : boss.phase === 3 ? [1.0, 0.36, 0.18]
+      const tellBoost = boss.state === 'tell' ? 1.75 : (boss.vulnerableT > 0 ? 0.85 : 1.0);
+      const col = boss.vulnerableT > 0 ? [0.38, 0.92, 1.0]
+        : boss.phase === 3 ? [1.0, 0.34, 0.16]
         : boss.phase === 2 ? [1.0, 0.62, 0.20]
-        : [1.0, 0.80, 0.30];
-      push(boss.x - camX, boss.y - 104, boss.state === 'tell' ? 430 : 340, (bossEngaged ? 1.45 : 0.88) * flick * tellBoost, col);
+        : [1.0, 0.82, 0.28];
+      push(boss.x - camX, boss.y - 122, boss.state === 'tell' ? 430 : 340, (bossEngaged ? 1.38 : 0.92) * flick * tellBoost, col);
     }
 
-    // L2..L5: Up to 4 visible Zone 5 shrine braziers
+    // L2..L3: Twin painted HD-2D flaming braziers flanking the Heart-Arch steps (exact measured centroids!)
+    const flL = 0.88 + 0.12 * Math.sin(worldTime * 11.5) + 0.06 * Math.sin(worldTime * 23);
+    const flR = 0.88 + 0.12 * Math.sin(worldTime * 10.8 + 1.9) + 0.06 * Math.sin(worldTime * 19 + 0.7);
+    push(358, 329, 310, 1.48 * flL, [1.0, 0.62, 0.20]);
+    push(918, 329, 310, 1.48 * flR, [1.0, 0.62, 0.20]);
+
+    // L4..L5: Nearest extra visible Zone 5 braziers outside arena gate
     if (typeof worldProps !== 'undefined' && worldProps) {
       const near = [];
       for (let i = 0; i < worldProps.length; i++) {
@@ -2334,7 +2338,8 @@
   // ---- Entities & state ----
   let hero, enemies, projectiles, fxList, shockwaves, beamFxList, particles, floatTexts;
   let sparks = [], soulWisps = [], scorchDecals = [];
-  let explosions = [], ribbons = [], smearArcs = [], arenaDebris = [];
+  let explosions = [], ribbons = [], smearArcs = [], arenaDebris = [], mooncutLines = [];
+  let arenaDuelZoom = 1.0;
   let bossGhostHp = 144, actionZoomT = 0, actionZoomPeak = 1, actionZoomWX = 0, actionZoomWY = 0, timeSlowT = 0;
   let screenFlashA = 0, screenFlashCol = '#ffe07c';
   let bossCrystals = [], bossHazards = [], sapPuddles = [], worldTraps = [], worldHazards = [];
@@ -2600,7 +2605,7 @@
     beamFxList = [];
     particles = [];
     sparks = []; soulWisps = []; scorchDecals = []; screenFlashA = 0;
-    explosions = []; ribbons = []; smearArcs = []; arenaDebris = [];
+    explosions = []; ribbons = []; smearArcs = []; arenaDebris = []; mooncutLines = [];
     bossGhostHp = 144; actionZoomT = 0; actionZoomPeak = 1; timeSlowT = 0;
     floatTexts = [];
     camX = 0; camZoom = 1; targetZoom = 1; shakeT = 0; hitstopT = 0; simTicks = 0;
@@ -2626,7 +2631,7 @@
     lastSafeX = activeCheckpointX; lastSafeY = activeCheckpointY;
     projectiles = []; fxList = []; shockwaves = []; beamFxList = [];
     sparks = []; soulWisps = []; scorchDecals = []; screenFlashA = 0;
-    explosions = []; ribbons = []; smearArcs = []; arenaDebris = [];
+    explosions = []; ribbons = []; smearArcs = []; arenaDebris = []; mooncutLines = [];
     bossGhostHp = 144; actionZoomT = 0; actionZoomPeak = 1; timeSlowT = 0;
     bossCrystals = []; bossHazards = []; sapPuddles = []; worldHazards = []; arenaSealAnim = 0; sapDropTimer = 1.8;
     // Reset boss cleanly if respawning in Zone 5 — keep Waystone #4 calm until entering the Heart-Arch!
@@ -2749,6 +2754,18 @@
   }
   function spawnSmearArc(x, y, r, facing, startA, endA, colA = '#d8faff', colB = '#64d8f2', dur = 0.20) {
     smearArcs.push({ x, y, r, facing, startA, endA, colA, colB, life: dur, maxLife: dur });
+  }
+  function spawnMooncutLines(x, y, col = '#8de8f2', count = 12, radius = 125) {
+    for (let i = 0; i < count; i++) {
+      const a = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.28;
+      mooncutLines.push({
+        x, y, a, r0: radius * (0.28 + Math.random() * 0.25),
+        r1: radius * (0.85 + Math.random() * 0.65),
+        curve: (Math.random() > 0.5 ? 1 : -1) * (0.28 + Math.random() * 0.24),
+        w: 3.5 + Math.random() * 4.0, col,
+        life: 0.24 + Math.random() * 0.14, maxLife: 0.36
+      });
+    }
   }
   function spawnArenaDebris(x, y, count = 6, color = '#e89b28') {
     for (let i = 0; i < count; i++) {
@@ -3351,9 +3368,11 @@
             shockwaves.push({ x: hero.x + hero.facing * Math.round(135 * S_RATIO), y: hero.y - 8, maxR: Math.round(135 * S_RATIO), life: 0.34, maxLife: 0.34, color: '#8de8f2', accent: '#ffe07c' });
             spawnExplosion(hero.x + hero.facing * Math.round(135 * S_RATIO), hero.y - 26, 0.72, '#fff5b8', '#8de8f2', '#288ca8');
             spawnFlameRibbon(hero.x + hero.facing * Math.round(135 * S_RATIO), hero.y - 22, 3, '#c8f8ff', '#ffe07c', 220);
+            spawnMooncutLines(hero.x + hero.facing * Math.round(115 * S_RATIO), hero.y - 54, '#8de8f2', 14, 155);
             addScorch(hero.x + hero.facing * Math.round(135 * S_RATIO), hero.y - 2, 105, '#8de8f2');
             spawnParticles(hero.x + hero.facing * Math.round(135 * S_RATIO), hero.y - 6, '#9be8f2', 18, 200, 130);
           } else if (fxStyle === 'thrust') {
+            spawnMooncutLines(hero.x + hero.facing * Math.round(145 * S_RATIO), hero.y - Math.round(88 * S_RATIO), '#d6fbff', 7, 110);
             spawnParticles(hero.x + hero.facing * Math.round(185 * S_RATIO), hero.y - Math.round(102 * S_RATIO), '#c8f8ff', 10, 160, 40);
           }
           const hx = hero.facing > 0 ? hero.x + 4 : hero.x - hw - 4;
@@ -3752,6 +3771,10 @@
       smearArcs[i].life -= dt;
       if (smearArcs[i].life <= 0) smearArcs.splice(i, 1);
     }
+    for (let i = mooncutLines.length - 1; i >= 0; i--) {
+      mooncutLines[i].life -= dt;
+      if (mooncutLines[i].life <= 0) mooncutLines.splice(i, 1);
+    }
     for (let i = arenaDebris.length - 1; i >= 0; i--) {
       const db = arenaDebris[i];
       if (!db.onGround) {
@@ -3988,6 +4011,7 @@
     debugStats.phasedDodges++;
     hitstopT = 2 * STEP_DT;
     shockwaves.push({ x: hero.x, y: hero.y - Math.round(68 * S_RATIO), maxR: 56, life: 0.28, maxLife: 0.28, color: '#8de8f2', accent: '#ffe07c' });
+    spawnMooncutLines(hero.x, hero.y - 54, '#8de8f2', 10, 108);
     addText(hero.x, hero.y - HERO_HEAD_H - 22, `PHASED! +${DASH_PHASE_REFUND} · RIPOSTE!`, '#8de8f2', 15);
     sfx('arrow');
   }
@@ -4015,6 +4039,7 @@
       shake(0.38, 12); sfx('explosion');
       spawnExplosion(cr.x, cr.y, 1.15, '#fff8c8', '#ffb838', '#cf4820');
       spawnFlameRibbon(cr.x, cr.y, 5, '#ffe894', '#ff6a28', 290);
+      spawnMooncutLines(cr.x, cr.y, '#ffe894', 12, 138);
       spawnArenaDebris(cr.x, cr.y, 7, '#ffbe38');
       spawnDust(cr.x, GROUND_Y, 10, 'rgba(220, 198, 148, 0.55)', 140);
       triggerActionZoom(cr.x, cr.y - 20, 1.14, 0.36, 0.14);
@@ -4643,15 +4668,16 @@
       if (b.key === 'bg_shrine' && imgs.bg_shrine && imgs.bg_shrine.complete) {
         ctx.save();
         ctx.globalAlpha = alpha;
+        const hdSrc = (imgs.bg_shrine_hd2d && imgs.bg_shrine_hd2d.complete) ? imgs.bg_shrine_hd2d : imgs.bg_shrine;
         const dh = VIEW_H;
-        const dw = imgs.bg_shrine.naturalWidth * (dh / imgs.bg_shrine.naturalHeight);
+        const dw = hdSrc.naturalWidth * (dh / hdSrc.naturalHeight);
         const rawBx = (VIEW_W - dw) * 0.5 - (camX - BOSS_ZONE_X) * 0.14;
         const bx = Math.min(0, Math.max(VIEW_W - dw, rawBx));
         const activeBoss = enemies ? enemies.find(e => e.kind === 'thornhorn_boss' && !e.dead) : null;
         const bPhase = activeBoss ? (activeBoss.phase || 1) : 1;
         const cGlow = bossCrystals && bossCrystals.some(c => !c.broken) ? 1.0 : 0.0;
         const litBg = glEnabled ? renderGlBossBg(bx, dw, dh, bPhase, cGlow) : null;
-        ctx.drawImage(litBg || imgs.bg_shrine, bx, 0, dw, dh);
+        ctx.drawImage(litBg || hdSrc, bx, 0, dw, dh);
         ctx.restore();
       } else {
         drawParallaxBg(imgs[b.key], 0.36, alpha);
@@ -5607,35 +5633,36 @@
     ctx.globalAlpha = 1;
     for (const pl of bossPlinths) {
       ctx.save();
-      // Stepped carved stone pedestal shaft with individual masonry courses & mossy roots
-      const pg = ctx.createLinearGradient(pl.x + 12, 0, pl.x + pl.w - 12, 0);
-      pg.addColorStop(0, '#3f4335'); pg.addColorStop(0.35, '#5a5f4b'); pg.addColorStop(0.75, '#474b3c'); pg.addColorStop(1, '#2a2c22');
-      ctx.fillStyle = pg; ctx.strokeStyle = '#151610'; ctx.lineWidth = 2;
-      ctx.fillRect(pl.x + 12, pl.y + 16, pl.w - 24, pl.h - 14);
-      ctx.strokeRect(pl.x + 12, pl.y + 16, pl.w - 24, pl.h - 14);
-      // Horizontal ashlar stone block joints + varied tones
-      ctx.strokeStyle = 'rgba(18, 18, 12, 0.50)'; ctx.lineWidth = 1.4;
-      for (let ry = pl.y + 38; ry < GROUND_Y - 12; ry += 22) {
-        ctx.beginPath(); ctx.moveTo(pl.x + 12, ry); ctx.lineTo(pl.x + pl.w - 12, ry); ctx.stroke();
-        const jx = pl.x + (((ry / 22) | 0) % 2 === 0 ? 54 : 84);
-        ctx.beginPath(); ctx.moveTo(jx, ry - 22); ctx.lineTo(jx, ry); ctx.stroke();
+      // Sleek weathered moss-slate shrine altar slab hovering low over the wet flagstones (zero gray boxes!)
+      const dropG = ctx.createRadialGradient(pl.x + pl.w / 2, GROUND_Y + 4, 8, pl.x + pl.w / 2, GROUND_Y + 4, pl.w * 0.65);
+      dropG.addColorStop(0, 'rgba(6, 12, 16, 0.58)'); dropG.addColorStop(1, 'rgba(6, 12, 16, 0)');
+      ctx.fillStyle = dropG; ctx.fillRect(pl.x - 16, GROUND_Y - 12, pl.w + 32, 32);
+      // Thin ancient carved dark-slate slab + soft glowing amber rune under-trim
+      const sg = ctx.createLinearGradient(0, pl.y, 0, pl.y + 22);
+      sg.addColorStop(0, '#4f6268'); sg.addColorStop(0.55, '#2b383d'); sg.addColorStop(1, '#141c20');
+      ctx.fillStyle = sg; ctx.strokeStyle = '#0b0e14'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(pl.x - 4, pl.y + 2); ctx.lineTo(pl.x + pl.w + 4, pl.y + 2);
+      ctx.lineTo(pl.x + pl.w - 8, pl.y + 20); ctx.lineTo(pl.x + 8, pl.y + 20); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      // Soft glowing amber rune line beneath slab + moonlit moss lip along top
+      const rp = 0.55 + 0.35 * Math.sin(worldTime * 3.0 + pl.x * 0.01);
+      ctx.strokeStyle = `rgba(255, 198, 72, ${rp})`; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(pl.x + 22, pl.y + 13); ctx.lineTo(pl.x + pl.w - 22, pl.y + 13); ctx.stroke();
+      ctx.fillStyle = '#6da488'; ctx.fillRect(pl.x - 2, pl.y, pl.w + 4, 3);
+      ctx.fillStyle = 'rgba(182, 232, 224, 0.55)'; ctx.fillRect(pl.x, pl.y, pl.w, 1.5);
+      // Carved dark-slate side buttresses grounding each altar physically into the wet flagstones!
+      for (const bxOff of [18, pl.w - 30]) {
+        const bg = ctx.createLinearGradient(pl.x + bxOff, pl.y + 18, pl.x + bxOff + 12, GROUND_Y);
+        bg.addColorStop(0, '#303f44'); bg.addColorStop(0.55, '#1d272b'); bg.addColorStop(1, '#0e1418');
+        ctx.fillStyle = bg; ctx.strokeStyle = 'rgba(8, 12, 16, 0.82)'; ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(pl.x + bxOff, pl.y + 19); ctx.lineTo(pl.x + bxOff + 12, pl.y + 19);
+        ctx.lineTo(pl.x + bxOff + 15, GROUND_Y + 2); ctx.lineTo(pl.x + bxOff - 3, GROUND_Y + 2); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Wet mossy stone footpad anchored to floor
+        ctx.fillStyle = 'rgba(66, 108, 86, 0.55)'; ctx.fillRect(pl.x + bxOff - 5, GROUND_Y - 2, 22, 4);
       }
-      // Stepped base footer seated cleanly on the Shrine floor
-      ctx.fillStyle = '#434739'; ctx.strokeStyle = '#151610'; ctx.lineWidth = 1.8;
-      ctx.fillRect(pl.x + 2, GROUND_Y - 14, pl.w - 4, 15); ctx.strokeRect(pl.x + 2, GROUND_Y - 14, pl.w - 4, 15);
-      // Gnarled root + weeping amber crack gripping down the stone
-      ctx.strokeStyle = '#2d2318'; ctx.lineWidth = 4.5;
-      ctx.beginPath(); ctx.moveTo(pl.x + 28, pl.y + 16); ctx.quadraticCurveTo(pl.x + 16, pl.y + 52, pl.x + 22, GROUND_Y - 2); ctx.stroke();
-      ctx.strokeStyle = 'rgba(255, 184, 52, 0.72)'; ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.moveTo(pl.x + pl.w * 0.56, pl.y + 16); ctx.lineTo(pl.x + pl.w * 0.50, pl.y + 52); ctx.lineTo(pl.x + pl.w * 0.58, pl.y + 84); ctx.stroke();
-      // Overhanging carved mossy flagstone altar slab + ivy drapes!
-      ctx.fillStyle = '#656b56'; ctx.strokeStyle = '#151610'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.roundRect(pl.x - 6, pl.y, pl.w + 12, 17, 3); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#607a44';
-      ctx.beginPath(); ctx.moveTo(pl.x - 6, pl.y + 8);
-      for (let mx = pl.x; mx <= pl.x + pl.w + 6; mx += 18) ctx.lineTo(mx, pl.y + 6 + propHash(mx * 0.31) * 9);
-      ctx.lineTo(pl.x + pl.w + 6, pl.y - 2); ctx.lineTo(pl.x - 6, pl.y - 2); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#90aa6e'; ctx.fillRect(pl.x - 4, pl.y - 2, pl.w + 8, 3);
       ctx.restore();
     }
 
@@ -5911,10 +5938,46 @@
       drawThornPit(pit);
     }
 
-    // 2. 100% Grounded solid terrain landmasses, pillars, temple steps, roots & shrine altar!
+    // 2. 100% Grounded solid terrain (Zone 5 HD-2D arena uses the painted wet-flagstone courtyard plate directly!)
+    const useHd2dArena = !!(imgs.bg_shrine_hd2d && imgs.bg_shrine_hd2d.complete && imgs.bg_shrine_hd2d.naturalWidth);
     for (const b of terrain) {
       if (b.x + b.w < camX - 60 || b.x > camX + VIEW_W + 60) continue;
+      if (useHd2dArena && b.style === 'altar' && b.x >= ARENA_SEAL_X - 40) continue;
       drawTerrainBlock(b);
+    }
+
+    // 2a. Real-time inverted wet-puddle reflections inside Zone 5 HD-2D courtyard!
+    if (useHd2dArena && camX + VIEW_W >= ARENA_LEFT_X) {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(ARENA_SEAL_X - 10, GROUND_Y, ARENA_RIGHT_X - ARENA_SEAL_X + 260, VIEW_H - GROUND_Y); ctx.clip();
+      const wave = Math.sin(worldTime * 3.8) * 2.2;
+      // Reflect Vaelor's glowing amber silhouette & horns in the wet stones
+      const rb = enemies.find(e => e.kind === 'thornhorn_boss' && !e.dead);
+      if (rb) {
+        const rs = SPRITE_SCALE * 1.18;
+        const sm = ENEMY_STRIPS.thornhorn_boss, si = imgs.thornhorn_boss_atk;
+        if (si && si.complete && si.naturalWidth > 0) {
+          ctx.save();
+          ctx.translate(Math.round(rb.x + wave), GROUND_Y + 4);
+          ctx.scale(rb.facing === -1 ? rs : -rs, -rs * 0.42);
+          ctx.globalAlpha = 0.24;
+          ctx.drawImage(si, 3 * sm.fw, 0, sm.fw, sm.fh, -sm.ax, -sm.ay, sm.fw, sm.fh);
+          ctx.restore();
+        }
+        // Bright shimmering molten-amber chest reflection pool
+        const rg = ctx.createRadialGradient(rb.x + wave, GROUND_Y + 34, 4, rb.x + wave, GROUND_Y + 34, 72);
+        rg.addColorStop(0, rb.vulnerableT > 0 ? 'rgba(100,232,255,0.42)' : rb.phase === 3 ? 'rgba(255,82,36,0.46)' : 'rgba(255,198,72,0.42)');
+        rg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = rg; ctx.beginPath(); ctx.ellipse(rb.x + wave, GROUND_Y + 36, 74, 24, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      // Reflect Hero's spectral cyan/emerald/gold blade glow in the wet courtyard!
+      if (hero && hero.x >= ARENA_SEAL_X) {
+        const hCol = (hero.empoweredT > 0 || heroClass === 'sword') ? 'rgba(104, 232, 255, 0.46)' : heroClass === 'magic' ? 'rgba(255, 214, 96, 0.42)' : 'rgba(116, 242, 164, 0.36)';
+        const hg = ctx.createRadialGradient(hero.x - wave * 0.6, GROUND_Y + 26, 3, hero.x - wave * 0.6, GROUND_Y + 26, 48);
+        hg.addColorStop(0, hCol); hg.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = hg; ctx.beginPath(); ctx.ellipse(hero.x - wave * 0.6, GROUND_Y + 28, 44, 16, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
     }
 
     // 2b. Environmental storytelling landmarks, animated waterfalls, braziers, arches & lanterns!
@@ -6015,7 +6078,7 @@
           ctx.beginPath(); ctx.ellipse(e.x, fy + 3, e.w * 0.55 * hs, 5 * hs, 0, 0, Math.PI * 2); ctx.fill();
         }
       }
-      const scale = SPRITE_SCALE;
+      const scale = e.kind === 'thornhorn_boss' ? SPRITE_SCALE * 1.18 : SPRITE_SCALE;
       const bob = (e.state === 'idle' && atkFrame < 0 && !e.flying) ? Math.sin(e.bobP) * (e.kind === 'briar_slime' ? 3 : 2) : 0;
       ctx.translate(Math.round(e.x), Math.round(e.y));
       ctx.scale(e.facing === -1 ? e.sqX : -e.sqX, e.sqY);
@@ -6112,7 +6175,7 @@
           const label = mapI[e.attackType] || '!';
           ctx.font = '800 11.5px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
           const tw = ctx.measureText(label).width + 20;
-          const iy = e.y - e.h - 46 + Math.sin(worldTime * 28) * 2.5;
+          const iy = e.y - Math.round(ENEMY_STRIPS.thornhorn_boss.ay * SPRITE_SCALE * 1.18) - 20 + Math.sin(worldTime * 28) * 2.5;
           ctx.fillStyle = 'rgba(20, 12, 8, 0.90)';
           ctx.beginPath(); ctx.roundRect(e.x - tw / 2, iy - 13, tw, 22, 99); ctx.fill();
           ctx.strokeStyle = e.phase === 3 ? '#ff6a45' : '#ffbe48'; ctx.lineWidth = 1.6; ctx.stroke();
@@ -6177,9 +6240,30 @@
       }
     }
 
-    // Hero + Aim / Attack range indicators
+    // Hero + Aim / Attack range indicators + Spectral Weapon Flame Aura!
     drawAimGuides();
     drawHero();
+    if (hero && (heroClass !== 'base' || hero.empoweredT > 0) && hero.x >= ARENA_SEAL_X - 40) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      const isRip = hero.empoweredT > 0;
+      const wCol = (isRip || heroClass === 'sword') ? '#64e8f2' : heroClass === 'magic' ? '#ffd86b' : '#7bf0a4';
+      const wx = hero.x + hero.facing * 26;
+      const wy = hero.y - 46;
+      const ag = ctx.createRadialGradient(wx, wy, 2, wx, wy, isRip ? 44 : 28);
+      ag.addColorStop(0, '#ffffff'); ag.addColorStop(0.32, wCol); ag.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalAlpha = isRip ? 0.56 : 0.34;
+      ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(wx, wy, isRip ? 44 : 28, 0, Math.PI * 2); ctx.fill();
+      // Rising spectral flame wisps around weapon hand
+      for (let i = 0; i < 4; i++) {
+        const ph = (worldTime * 4.5 + i * 1.55) % 1.0;
+        const fy = wy - ph * (isRip ? 34 : 22);
+        const fx = wx + Math.sin(worldTime * 9 + i * 2.1) * 7;
+        ctx.globalAlpha = (1 - ph) * 0.65;
+        ctx.fillStyle = i % 2 === 0 ? '#ffffff' : wCol;
+        ctx.beginPath(); ctx.arc(fx, fy, (1 - ph) * (isRip ? 4.2 : 2.8) + 1, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
 
     // Ankle-high foreground fern clumps for rich grounded parallax depth
     for (const pr of worldProps) {
@@ -6443,18 +6527,38 @@
     }
     ctx.restore();
 
-    // Floating damage numbers (with bold pop-in bounce scale!)
+    // Mooncut radial speed-slash lines (sharp Hundred Bones burst slashes!)
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (const ml of mooncutLines) {
+      const k = Math.max(0, ml.life / ml.maxLife);
+      ctx.save(); ctx.translate(ml.x, ml.y); ctx.rotate(ml.a);
+      ctx.globalAlpha = k;
+      ctx.strokeStyle = ml.col; ctx.lineWidth = ml.w * k; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(ml.r0, 0); ctx.quadraticCurveTo((ml.r0 + ml.r1) * 0.5, ml.curve * 42, ml.r1, ml.curve * 16); ctx.stroke();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1, ml.w * 0.42 * k);
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.restore();
+
+    // Bold tilted arcade combat popups (Hundred Bones style!)
     for (const ft of floatTexts) {
       const age = ft.maxLife - ft.life;
-      const popScale = age < 0.08 ? 1 + (1 - age / 0.08) * 0.55 : 1;
+      const popScale = age < 0.09 ? 1 + (1 - age / 0.09) * 0.62 : 1;
+      const big = ft.size >= 18;
       ctx.save();
-      ctx.translate(ft.x, ft.y); ctx.scale(popScale, popScale);
+      ctx.translate(ft.x, ft.y);
+      ctx.rotate(big ? -0.10 : -0.04);
+      ctx.scale(popScale, popScale);
       ctx.globalAlpha = Math.min(1, (ft.life / ft.maxLife) * 1.6);
-      ctx.font = `900 ${ft.size}px "Segoe UI", sans-serif`;
+      ctx.font = `900 italic ${ft.size + (big ? 2 : 0)}px "Segoe UI", Impact, sans-serif`;
       ctx.textAlign = 'center';
-      ctx.strokeStyle = 'rgba(0,0,0,0.92)'; ctx.lineWidth = 4.5;
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(8, 10, 14, 0.96)'; ctx.lineWidth = big ? 6 : 4.5;
       ctx.strokeText(ft.txt, 0, 0);
-      ctx.fillStyle = ft.color;
+      const tg = ctx.createLinearGradient(0, -ft.size, 0, 4);
+      tg.addColorStop(0, '#ffffff'); tg.addColorStop(0.55, ft.color); tg.addColorStop(1, '#d88c24');
+      ctx.fillStyle = big ? tg : ft.color;
       ctx.fillText(ft.txt, 0, 0);
       ctx.restore();
     }
@@ -6943,9 +7047,23 @@
       ctx.fillRect(bx + bw * 0.66, by, 2, 18);
       ctx.fillRect(bx + bw * 0.33, by, 2, 18);
       ctx.fillStyle = boss.phase === 3 ? '#ffb098' : '#ffe6b0';
-      ctx.font = 'bold 13.5px "Segoe UI", sans-serif'; ctx.textAlign = 'center';
+      ctx.font = 'bold 14px "Segoe UI", sans-serif'; ctx.textAlign = 'left';
       const pLabel = boss.phase === 3 ? 'III · THE MARROW BREAKS' : boss.phase === 2 ? 'II · CRACKED RIBS' : 'I · THE IRON VIGIL';
-      ctx.fillText(`VAELOR · THORNHORN  —  ${pLabel}`, VIEW_W / 2, by - 10);
+      ctx.fillText(`VAELOR · THORNHORN  —  ${pLabel}`, bx, by - 11);
+      // 6 Diegetic Gothic Vow-Lantern pips beside boss title (glowing amber/crimson -> cyan when staggered!)
+      const litPips = Math.ceil((boss.hp / boss.maxHp) * 6);
+      for (let li = 0; li < 6; li++) {
+        const lx = bx + bw - 12 - (5 - li) * 24, ly = by - 16;
+        const on = li < litPips;
+        ctx.save();
+        ctx.fillStyle = on ? (boss.vulnerableT > 0 || boss.state === 'stagger' ? '#64e8f2' : boss.phase === 3 ? '#ff5432' : '#ffae32') : '#24292b';
+        ctx.strokeStyle = on ? '#fff2be' : '#4d5456'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(lx, ly - 8); ctx.lineTo(lx + 6, ly - 2); ctx.lineTo(lx + 5, ly + 6); ctx.lineTo(lx - 5, ly + 6); ctx.lineTo(lx - 6, ly - 2); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        if (on) { ctx.fillStyle = '#fff9d8'; ctx.fillRect(lx - 1.5, ly - 2, 3, 5); }
+        ctx.restore();
+      }
+      ctx.textAlign = 'center';
       if (crystalsUp || boss.state === 'stagger' || boss.vulnerableT > 0 || hero.empoweredT > 0) {
         const subTxt = crystalsUp ? 'TETHERED · BREAK DEBT-CRYSTALS ON SIDE PLINTHS!'
                      : boss.state === 'stagger' ? 'STAGGERED · 1.6× CRIT WINDOW!'
@@ -6958,7 +7076,7 @@
     }
 
     // Sleek Zone Transition Banner + Lore Epigraph when entering a new biome!
-    if (zoneBannerT > 0 && gameState === 'play') {
+    if (zoneBannerT > 0 && gameState === 'play' && !bossBarVisible) {
       const a = Math.min(1, zoneBannerT * 1.4) * Math.min(1, (3.8 - zoneBannerT) * 3.0);
       ctx.save();
       ctx.globalAlpha = Math.max(0, a);
@@ -7110,16 +7228,26 @@
       while (acc >= STEP_DT && steps < 4) { stepSim(STEP_DT); acc -= STEP_DT; steps++; }
     }
 
+    // Smooth cinematic Hundred Bones duel framing zoom inside Zone 5 boss arena!
+    const inArena = hero && hero.x >= ARENA_LEFT_X - 30 && !inspState.open && !inspectMode && targetZoom <= 1.01;
+    const duelTarget = inArena && bossEngaged ? 1.18 : 1.0;
+    arenaDuelZoom += (duelTarget - arenaDuelZoom) * (1 - Math.exp(-3.2 * dt));
+
     ctx.save();
     if (camZoom > 1.001) {
       ctx.translate(zoomFocusX, zoomFocusY);
       ctx.scale(camZoom, camZoom);
       ctx.translate(-zoomFocusX, -zoomFocusY);
-    } else if (actionZoomT > 0) {
-      const zAmt = 1 + (actionZoomPeak - 1) * Math.min(1, actionZoomT * 3.5);
-      const ax = Math.max(0, Math.min(VIEW_W, actionZoomWX - camX));
-      const ay = Math.max(0, Math.min(VIEW_H, actionZoomWY));
-      ctx.translate(ax, ay); ctx.scale(zAmt, zAmt); ctx.translate(-ax, -ay);
+    } else if (actionZoomT > 0 || arenaDuelZoom > 1.002) {
+      const aAmt = actionZoomT > 0 ? 1 + (actionZoomPeak - 1) * Math.min(1, actionZoomT * 3.5) : 1;
+      const zAmt = Math.max(arenaDuelZoom, aAmt);
+      const bossRef = enemies ? enemies.find(e => e.kind === 'thornhorn_boss' && !e.dead) : null;
+      const rawFx = actionZoomT > 0 ? (actionZoomWX - camX) : (bossRef ? ((hero.x + bossRef.x) * 0.5 - camX) : VIEW_W * 0.5);
+      const rawFy = actionZoomT > 0 ? actionZoomWY : 552;
+      const halfW = VIEW_W / (2 * zAmt), halfH = VIEW_H / (2 * zAmt);
+      const fx = Math.max(halfW, Math.min(VIEW_W - halfW, rawFx));
+      const fy = Math.max(halfH, Math.min(VIEW_H - halfH, rawFy));
+      ctx.translate(VIEW_W * 0.5, VIEW_H * 0.5); ctx.scale(zAmt, zAmt); ctx.translate(-fx, -fy);
     }
     if (shakeT > 0) {
       const m = shakeMag * Math.min(1, shakeT * 5);
