@@ -1,0 +1,37 @@
+{
+  "schema": "generate2dsprite.master_run.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "command": "prompt",
+  "created": "2026-12-29T08:11:07.430Z",
+  "name": "thorn_stalker",
+  "class": "mob",
+  "finish": "hd",
+  "facing": "left",
+  "key": "#FF00FF",
+  "prompt": {
+    "path": "prompt.txt",
+    "sha256": "005258dd1ff70cc5eb4aa6248d7f1a55ceea571efab97461305583e2ba845e49",
+    "bytes": 3089
+  },
+  "spec": {
+    "path": "spec.json",
+    "sha256": "aa416725a183b16c19642140f2de235761b70dfed0488d3043cdc2d31dac8470",
+    "bytes": 2348
+  },
+  "references": [
+    {
+      "role": "style",
+      "ordinal": "FIRST",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619
+    }
+  ],
+  "media": null,
+  "takes": [],
+  "status": "ok",
+  "warnings": []
+}

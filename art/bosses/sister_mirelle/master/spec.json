@@ -1,0 +1,36 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "sister_mirelle",
+  "subject": "Sister Mirelle, the Sunken Choir, a tall floating gothic drowned-priestess stage boss, full body",
+  "identity": "drawn as an imposing, eerie gothic dark-fantasy 2D platformer stage boss about five and a half heads tall with a slender elongated hovering silhouette built to tower one and a half times as tall as an elf hero; flowing tattered slate-teal and deep sea-moss hooded priestess vestments draped heavily in soaked dark kelp-green ribbons and oxidized bronze embroidery, frayed hem tapering into crisp opaque wet tatters above the ground; head bowed solemnly beneath a pointed arched drowned-abbess mitre-veil of cracked pale limestone-ivory cloth bound around the eyes with braided dark brown wet roots (zero visible eyes, eerie blindfold silhouette) and faint solid golden-amber tears running down her pale ash-olive cheeks; shoulders hung with heavy tarnished brass prayer-chains; NEAR hand raised holding a heavy tarnished brass iron chain suspending a large ornate CRACKED antique brass sanctuary lantern-bell oozing solid glossy molten golden-amber sap inside its vertical crack; FAR hand extended slightly behind holding a snapped iron censer chain for counterbalance; zero pink, purple, or magenta tones anywhere",
+  "pose": "solemn floating vigil stance facing left, torso gliding upright above an invisible floor line, tattered wet robes drifting slightly backward-right, NEAR arm lifted holding the heavy brass chain so the cracked amber-oozing lantern-bell hangs clear in front of her torso on the left side, FAR hand braced slightly behind one shade darker",
+  "recap": "tall hovering gothic drowned-priestess boss in soaked slate-teal and sea-moss tattered vestments with a pale limestone-ivory arched veil blindfolded by braided wet roots, golden-amber tears, tarnished brass prayer-chains, and a heavy cracked antique brass sanctuary lantern-bell oozing solid molten amber sap",
+  "facing": "left",
+  "facing_parts": "bowed veiled face, root blindfold, amber tears, forward prayer-chains and cracked lantern-bell",
+  "view": "side view (profile to slight three-quarter)",
+  "class": "boss",
+  "finish": "hd",
+  "key": "#FF00FF",
+  "genre": "a 2D platformer",
+  "pronoun": "she",
+  "identity_ref": null,
+  "style_ref": {
+    "path": "../../../master/elf/master.png",
+    "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+    "what": "the approved player hero sprite; match only its crisp HD 2D hand-painted cel shading, controlled palette saturation, and dark outline weight",
+    "do_not_copy": "the hero's smaller elf height, blonde hair, green forest tunic, or grounded boots"
+  },
+  "allowed_text": null,
+  "extra_bans": [
+    "floating detached droplets",
+    "semi-transparent ghost fade",
+    "soft glow aura",
+    "water splash",
+    "blood",
+    "ground shadow",
+    "pink",
+    "purple"
+  ],
+  "opaque_parts": "veil, root blindfold, tattered wet robes, brass chains, cracked lantern-bell, solid amber sap crack",
+  "extra": null
+}

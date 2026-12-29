@@ -1,0 +1,30 @@
+{
+  "name": "thorn_stalker",
+  "subject": "a thorny forest briar hound stalker predator, full body",
+  "identity": "drawn as a sleek, low-slung quadrupedal forest wolf-hound platformer mob (shorter in height than the elf hero, clearly longer horizontally); jagged dark ironwood-bark mane and curved woody briar thorns erupting along the arched spine and shoulders over a lean mottled ash-olive and dusty charcoal-moss hide; fierce narrow glowing golden-amber eyes, pointed torn bark-tipped wolf ears angled forward-back, snarling muzzle with sharp bone-white fangs; twisted russet-brown vine wraps around the muscular forelegs and hind hocks; sturdy dark-clawed paws planted firmly; short spiky whip-tail curved back with thorn tip; NEAR legs at normal brightness, FAR legs one shade darker behind; zero pink, purple, or magenta tones anywhere",
+  "recap": "low-slung quadrupedal forest thorn stalker hound with ash-olive hide, dark ironwood-bark mane and spine thorns, glowing amber eyes, snarling fangs, vine-wrapped legs, and thorn-tipped tail",
+  "pose": "predatory stalking crouch facing left on an invisible flat ground line, head lowered intently beneath hunched bark shoulders, NEAR foreleg stepped forward, FAR legs offset cleanly behind one shade darker, spiky tail arched slightly up for balance",
+  "facing": "left",
+  "facing_parts": "snout, fangs, glowing amber eyes, ear openings, chest and front claws",
+  "view": "side view (profile to slight three-quarter)",
+  "class": "mob",
+  "finish": "hd",
+  "key": "#FF00FF",
+  "genre": "a 2D platformer",
+  "pronoun": "it",
+  "style_ref": {
+    "path": "../master/elf/master.png",
+    "what": "the approved player hero sprite; match only its crisp HD 2D hand-painted cel shading, controlled palette saturation, and dark outline weight",
+    "do_not_copy": "the hero's humanoid elf body, upright stance, blonde hair, green robe, or boots"
+  },
+  "opaque_parts": "bark mane, spine thorns, snarling fangs, vine-wrapped legs, clawed paws, spiky tail",
+  "extra_bans": [
+    "no rider",
+    "no armor saddle",
+    "no glowing magic aura",
+    "no ground shadow",
+    "no blood",
+    "no pink",
+    "no purple"
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "created": "2026-12-29T15:12:48.982Z",
+  "name": "sister_mirelle",
+  "subject": "Sister Mirelle, the Sunken Choir, a tall floating gothic drowned-priestess stage boss, full body",
+  "identity_recap": "tall hovering gothic drowned-priestess boss in soaked slate-teal and sea-moss tattered vestments with a pale limestone-ivory arched veil blindfolded by braided wet roots, golden-amber tears, tarnished brass prayer-chains, and a heavy cracked antique brass sanctuary lantern-bell oozing solid molten amber sap",
+  "facing": "left",
+  "view": "side view (profile to slight three-quarter)",
+  "finish": "hd",
+  "class": "boss",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 728,
+    "top_margin_px": 221,
+    "lead_px": 0,
+    "preset": "boss",
+    "subject_bbox": [
+      276,
+      221,
+      748,
+      949
+    ],
+    "anchor": [
+      611.0,
+      949.0
+    ],
+    "opaque_area_px": 142633,
+    "width_limited": false
+  },
+  "key": "#FF00FF",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "55b1289ff39a9dfc2139de75f7a64e2b1b62fe3b942947124ab018fc7631cc35",
+      "bytes": 337820,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "1a15996f2a2d89934c2686bf6714dbae085704d5a269b864921452f8835d1ac9",
+      "bytes": 389379,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.jpg",
+      "sha256": "1e7ef201bc204d818ed60ff3b44a92dd00eb79cb3c3012293033b7d410e831d8",
+      "bytes": 1632773,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "4159bce8ed8d4f1ac935a45800852726f48b199a561fe97bce5e5f63901822a1",
+      "bytes": 3083
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "fc725ba68bf874a80e2e8d291b38d710d972931e7a24bfe6f771bda6882ee4af",
+      "bytes": 3619
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619,
+      "what": "the approved player hero sprite; match only its crisp HD 2D hand-painted cel shading, controlled palette saturation, and dark outline weight"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "source_subject_bbox": [
+      435,
+      109,
+      1640,
+      1968
+    ],
+    "crop_box": [
+      429,
+      103,
+      1646,
+      1974
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.3916083916083916,
+    "offset": [
+      105.7062937062937,
+      178.3146853146853
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "box",
+    "premultiplied": true,
+    "alpha_floor_px": 0,
+    "subject_parts": 3,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      255,
+      0,
+      255
+    ]
+  },
+  "route": "google-flow-nano-banana-3",
+  "provenance": {
+    "command": "prompt",
+    "run": "../prompt",
+    "take": null,
+    "source_name": "raw-flow.jpg",
+    "source_sha256": "1e7ef201bc204d818ed60ff3b44a92dd00eb79cb3c3012293033b7d410e831d8",
+    "media": null,
+    "media_cli_source": null,
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        255.0,
+        2.0,
+        253.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.7742500305175781,
+      "distance_from_declared": 2.83
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.045436183964350105,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 940704
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

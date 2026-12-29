@@ -1,0 +1,169 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "created": "2026-12-29T10:20:02.298Z",
+  "name": "thorn_stalker",
+  "subject": "a thorny forest briar hound stalker predator, full body",
+  "identity_recap": "low-slung quadrupedal forest thorn stalker hound with ash-olive hide, dark ironwood-bark mane and spine thorns, glowing amber eyes, snarling fangs, vine-wrapped legs, and thorn-tipped tail",
+  "facing": "left",
+  "view": "side view (profile to slight three-quarter)",
+  "finish": "hd",
+  "class": "mob",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 471,
+    "top_margin_px": 406,
+    "lead_px": 100,
+    "preset": "mob",
+    "subject_bbox": [
+      256,
+      406,
+      968,
+      877
+    ],
+    "anchor": [
+      692.0,
+      877.0
+    ],
+    "opaque_area_px": 139984,
+    "width_limited": false
+  },
+  "key": "#FF00FF",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "0cb611597a2ba81eaf57ca94404603097b9c1f2497e00322a9d13ba48525b915",
+      "bytes": 331350,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "e46a78d780460fb81bf4f28689d50657b34b468c73d45cd12f9964e07d9532fa",
+      "bytes": 374299,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.jpg",
+      "sha256": "b6d68e7024d5f2eabd578422cc67e10bead5210e5dc7518cc4a75690b07e62f8",
+      "bytes": 1568675,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "aa416725a183b16c19642140f2de235761b70dfed0488d3043cdc2d31dac8470",
+      "bytes": 2348
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "005258dd1ff70cc5eb4aa6248d7f1a55ceea571efab97461305583e2ba845e49",
+      "bytes": 3089
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619,
+      "what": "the approved player hero sprite; match only its crisp HD 2D hand-painted cel shading, controlled palette saturation, and dark outline weight"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      2048,
+      2048
+    ],
+    "source_subject_bbox": [
+      149,
+      448,
+      1925,
+      1625
+    ],
+    "crop_box": [
+      143,
+      442,
+      1931,
+      1631
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.4001699235344095,
+    "offset": [
+      197.02378929481733,
+      226.72387425658454
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "box",
+    "premultiplied": true,
+    "alpha_floor_px": 0,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      255,
+      0,
+      255
+    ]
+  },
+  "route": "google-flow-nano-banana-3",
+  "provenance": {
+    "command": "prompt",
+    "run": "../prompt",
+    "take": null,
+    "source_name": "raw-flow.jpg",
+    "source_sha256": "b6d68e7024d5f2eabd578422cc67e10bead5210e5dc7518cc4a75690b07e62f8",
+    "media": null,
+    "media_cli_source": null,
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        255.0,
+        2.0,
+        253.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.7876248359680176,
+      "distance_from_declared": 2.83
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.04375421463014609,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 885309
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

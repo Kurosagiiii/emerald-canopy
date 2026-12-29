@@ -1,0 +1,169 @@
+{
+  "schema": "generate2dsprite.master.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "created": "2026-12-29T08:12:34.667Z",
+  "name": "bramble_wasp",
+  "subject": "a thorny forest bramble wasp flying monster, full body",
+  "identity_recap": "compact airborne dark-bark and moss-ochre striped bramble wasp with glowing amber eyes, curved thorn stinger pointed forward-left, opaque parchment-cream leaf-veined wings, and tucked dark-brown legs",
+  "facing": "left",
+  "view": "side view (profile to slight three-quarter)",
+  "finish": "hd",
+  "class": "mob",
+  "framing": {
+    "canvas": [
+      1024,
+      1024
+    ],
+    "subject_height_px": 471,
+    "top_margin_px": 406,
+    "lead_px": 100,
+    "preset": "mob",
+    "subject_bbox": [
+      380,
+      406,
+      843,
+      877
+    ],
+    "anchor": [
+      608.0,
+      877.0
+    ],
+    "opaque_area_px": 88312,
+    "width_limited": false
+  },
+  "key": "#FF00FF",
+  "files": {
+    "master": {
+      "path": "master.png",
+      "sha256": "586ab457e1022abf49ca8ae8fa69e9b81f6683acfa931a23429bc07478dd4a35",
+      "bytes": 223714,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "cutout": {
+      "path": "master_rgba.png",
+      "sha256": "e5e4b93caf0839856c813427a0f817c5ffba2f6fca6daf980d4db6a25e7d16b1",
+      "bytes": 263526,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "source": {
+      "path": "source.jpg",
+      "sha256": "ad4814f6513abfedd151bd210c10d0ffa6f65f53cfb62f5ef7d73df6588a2879",
+      "bytes": 456350,
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "spec": {
+      "path": "spec.json",
+      "sha256": "a6f36e7ce1bde98c04cdd555b8d3ff1860fafbbb2a3274784c5daf84325be310",
+      "bytes": 2347
+    },
+    "prompt": {
+      "path": "prompt.txt",
+      "sha256": "1d2a62f117ad2f8e05ee656d0bc0e45ba49c5b7e2240ec194a4639c36a703ec0",
+      "bytes": 3075
+    }
+  },
+  "references": [
+    {
+      "role": "style",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619,
+      "what": "the approved player hero sprite; match only its crisp HD 2D hand-painted cel shading, controlled palette saturation, and dark outline weight"
+    }
+  ],
+  "transform": {
+    "mapping": "master = scale * source + offset (continuous pixel coordinates: pixel i spans [i, i + 1))",
+    "source_size": [
+      1024,
+      1024
+    ],
+    "source_subject_bbox": [
+      174,
+      139,
+      870,
+      848
+    ],
+    "crop_box": [
+      168,
+      133,
+      876,
+      854
+    ],
+    "crop_margin_px": 6,
+    "scale": 0.6643159379407616,
+    "offset": [
+      265.22708039492244,
+      313.66008462623415
+    ],
+    "canvas": [
+      1024,
+      1024
+    ],
+    "resampler": "lanczos",
+    "premultiplied": true,
+    "alpha_floor_px": 3288,
+    "subject_parts": 1,
+    "ignored_parts": 0,
+    "ignored_px": 0,
+    "source_touches": [],
+    "key_rgb": [
+      255,
+      0,
+      255
+    ]
+  },
+  "route": "antigravity-image-generator-nano-banana-3",
+  "provenance": {
+    "command": "prompt",
+    "run": "../prompt",
+    "take": null,
+    "source_name": "raw-gen.jpg",
+    "source_sha256": "ad4814f6513abfedd151bd210c10d0ffa6f65f53cfb62f5ef7d73df6588a2879",
+    "media": null,
+    "media_cli_source": null,
+    "edit": null
+  },
+  "matte": {
+    "requested": "soft",
+    "key_estimate": {
+      "key": [
+        255.0,
+        0.0,
+        252.0
+      ],
+      "source": "border_median",
+      "valid": true,
+      "ring_share": 1.0,
+      "coverage": 0.8038396835327148,
+      "distance_from_declared": 3.0
+    },
+    "quality": "soft",
+    "interior_despill": true,
+    "qa": {
+      "opaque_key_px": 0,
+      "outer_ring_spill_fraction": 0.0,
+      "semitransparent_fraction": 0.07308713990405626,
+      "enclosed_key_pockets": 0,
+      "key_hued_px": 0,
+      "visible_px": 203661
+    },
+    "key_choice": {
+      "status": "ok",
+      "overlap_share": 0.0,
+      "rule": "reject a key when more than 0.5% of subject pixels have key dominance >= 40; first acceptable candidate wins"
+    }
+  },
+  "warnings": []
+}

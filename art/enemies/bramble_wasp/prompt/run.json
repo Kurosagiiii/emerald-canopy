@@ -1,0 +1,37 @@
+{
+  "schema": "generate2dsprite.master_run.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "command": "prompt",
+  "created": "2026-12-29T08:11:07.185Z",
+  "name": "bramble_wasp",
+  "class": "mob",
+  "finish": "hd",
+  "facing": "left",
+  "key": "#FF00FF",
+  "prompt": {
+    "path": "prompt.txt",
+    "sha256": "1d2a62f117ad2f8e05ee656d0bc0e45ba49c5b7e2240ec194a4639c36a703ec0",
+    "bytes": 3075
+  },
+  "spec": {
+    "path": "spec.json",
+    "sha256": "a6f36e7ce1bde98c04cdd555b8d3ff1860fafbbb2a3274784c5daf84325be310",
+    "bytes": 2347
+  },
+  "references": [
+    {
+      "role": "style",
+      "ordinal": "FIRST",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619
+    }
+  ],
+  "media": null,
+  "takes": [],
+  "status": "ok",
+  "warnings": []
+}

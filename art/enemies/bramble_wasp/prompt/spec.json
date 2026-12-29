@@ -1,0 +1,36 @@
+{
+  "schema": "generate2dsprite.master_spec.v1",
+  "name": "bramble_wasp",
+  "subject": "a thorny forest bramble wasp flying monster, full body",
+  "identity": "drawn as a compact, fierce airborne platformer mob (smaller than the elf hero, buzzing horizontally in mid-air); armored dark-bark chitin thorax and segmented russet-ochre and deep moss-green striped abdomen ending in a curved jagged dark-ironwood thorn stinger pointing forward-left beneath the body; fierce narrow glowing golden-amber eyes, short hooked antennae angled back, two pairs of crisp opaque parchment-cream and pale-olive leaf-veined insect wings raised behind the thorax with dark outline veins; three pairs of slender dark-brown bark legs tucked cleanly beneath the thorax; twisted olive leaf collar ruff around the neck; zero pink, purple, or magenta tones anywhere",
+  "pose": "hovering menacingly in mid-air facing left, wings raised at a readable 45-degree beat angle clearly separated from the body, abdomen curled slightly forward with the curved thorn stinger aimed left and down, legs tucked beneath",
+  "recap": "compact airborne dark-bark and moss-ochre striped bramble wasp with glowing amber eyes, curved thorn stinger pointed forward-left, opaque parchment-cream leaf-veined wings, and tucked dark-brown legs",
+  "facing": "left",
+  "facing_parts": "eyes, mandibles, antennae tilt, thorax chest and curved thorn stinger",
+  "view": "side view (profile to slight three-quarter)",
+  "class": "mob",
+  "finish": "hd",
+  "key": "#FF00FF",
+  "genre": "a 2D platformer",
+  "pronoun": "it",
+  "identity_ref": null,
+  "style_ref": {
+    "path": "../../../master/elf/master.png",
+    "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+    "what": "the approved player hero sprite; match only its crisp HD 2D hand-painted cel shading, controlled palette saturation, and dark outline weight",
+    "do_not_copy": "the hero's humanoid elf body, height, face, ears, hair, robe, or boots"
+  },
+  "allowed_text": null,
+  "extra_bans": [
+    "semi-transparent wings",
+    "motion blur",
+    "buzz lines or speed streaks",
+    "detached particles",
+    "ground shadow",
+    "human limbs",
+    "pink",
+    "purple"
+  ],
+  "opaque_parts": "leaf-veined wings, dark bark thorax, striped abdomen, thorn stinger, antennae, tucked legs",
+  "extra": null
+}

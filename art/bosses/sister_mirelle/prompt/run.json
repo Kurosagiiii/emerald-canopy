@@ -1,0 +1,37 @@
+{
+  "schema": "generate2dsprite.master_run.v1",
+  "tool": {
+    "name": "master_still",
+    "version": "1.1.2"
+  },
+  "command": "prompt",
+  "created": "2026-12-29T15:10:05.154Z",
+  "name": "sister_mirelle",
+  "class": "boss",
+  "finish": "hd",
+  "facing": "left",
+  "key": "#FF00FF",
+  "prompt": {
+    "path": "prompt.txt",
+    "sha256": "fc725ba68bf874a80e2e8d291b38d710d972931e7a24bfe6f771bda6882ee4af",
+    "bytes": 3619
+  },
+  "spec": {
+    "path": "spec.json",
+    "sha256": "4159bce8ed8d4f1ac935a45800852726f48b199a561fe97bce5e5f63901822a1",
+    "bytes": 3083
+  },
+  "references": [
+    {
+      "role": "style",
+      "ordinal": "FIRST",
+      "path": "../../../master/elf/master.png",
+      "sha256": "40e062d23cf28764681d9ea119050ecd749818bc373ea4d4d4defb8475217b26",
+      "bytes": 264619
+    }
+  ],
+  "media": null,
+  "takes": [],
+  "status": "ok",
+  "warnings": []
+}

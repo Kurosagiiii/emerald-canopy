@@ -1,6 +1,7 @@
-# Emerald Canopy — Mob & Boss Design Bible
+# THORNVOW: The Amber Debt — Mob & Boss Design Bible
 
-> **Status:** Specs & validated `master_still.py` prompts complete (`prompt-v2/`). **No enemy images generated yet** — Antigravity `image-generator` (`gemini-nano-banana-3`) is on quota reset (~4h from 2026-12-28T16:28Z) and `GEMINI_API_KEY` has `limit: 0` for `gemini-3.1-flash-image`.
+> **Canon:** Aligned with [LORE_BIBLE.md](../LORE_BIBLE.md) (**0% → 100% Amber Debt Blight Gradient**). Clean **emerald/cyan/bone** marks uncorrupted life; glowing **molten amber/ochre** marks Gilded Marrow corruption.
+> **Status:** All **6 mob types + Thornhorn boss** (`briar_slime`, `bark_goblin`, `thorn_archer`, `moss_golem`, `bramble_wasp`, `thorn_stalker` *Marrow-Hound*) + **Zone 6 *The Drowned Reliquary* 2K concept BG** are live in `demo/assets/` (Google Flow `Nano Banana 3`, 2K, 0 credits). Next optional Flow asset: `bramble_wasp` 4-frame attack strip (drag `bramble_wasp/master/master.png` into Flow).
 
 ## Reference Hero
 - **Elf Hero:** [master.png](../master/elf/master.png) — `hero` preset (`788 px` gen, **`256 px` in-game = `1.00×`**), facing **RIGHT**, ~4.5 heads tall.
@@ -14,7 +15,9 @@
 | **Bark Goblin** | Melee skirmisher | `mob` (`left`) | 3.0 heads | `150×184 px` | `0.72×` | Olive-ash skin, russet leather, dark bark, rusted iron | [bark_goblin.json](../specs/bark_goblin.json) · [prompt.txt](bark_goblin/prompt-v2/prompt.txt) |
 | **Thorn Archer** | Ranged perch mob | `mob` (`left`) | 3.5 heads | `145×210 px` | `0.82×` | Charred bark, ochre leaf cowl, olive cloak, pale-gold eyes | [thorn_archer.json](../specs/thorn_archer.json) · [prompt.txt](thorn_archer/prompt-v2/prompt.txt) |
 | **Moss Golem** | Heavy tank / bruiser | `mob` (`left`) | 3.0 heads | `228×248 px` | `0.97×` | Slate-grey granite, lush olive moss, dark roots, amber rune | [moss_golem.json](../specs/moss_golem.json) · [prompt.txt](moss_golem/prompt-v2/prompt.txt) |
-| **Thornhorn** | Stage Boss | `boss` (`left`) | 5.5 heads | `370×512 px` | `2.00×` | Ironwood black-grey bark, birch-bone skull, moss, molten amber core | [thornhorn_boss.json](../specs/thornhorn_boss.json) · [prompt.txt](thornhorn_boss/prompt-v2/prompt.txt) |
+| **Bramble Wasp** *(Live)* | Aerial ravine gatekeeper | `mob` (`left`) | Compact wing-span | `150×152 px` | `0.58×` | Dark-bark chitin, russet-ochre & moss stripes, parchment leaf wings, amber eyes | [bramble_wasp.json](../specs/bramble_wasp.json) · [master_rgba.png](bramble_wasp/master/master_rgba.png) |
+| **Thorn Stalker** *(Live — Flow 2K!)* | Zone 4 bridge leaper (*Marrow-Hound*) | `mob` (`left`) | Low-slung hound | `224×148 px` | `0.58×` | Ash-olive hide, ironwood-bark mane & spine thorns oozing amber sap, vine wraps, amber eyes | [thorn_stalker.json](../specs/thorn_stalker.json) · [thorn_stalker_attack.png](../../demo/assets/thorn_stalker_attack.png) |
+| **Thornhorn** *(Caelorn)* | 3-Phase Soulslike Boss | `boss` (`left`) | 5.5 heads | `370×512 px` | `2.00×` | Ironwood black-grey bark, birch-bone skull, moss, molten Heart-Sap core | [thornhorn_boss.json](../specs/thornhorn_boss.json) · [prompt.txt](thornhorn_boss/prompt-v2/prompt.txt) |
 
 Scale chart: [enemy_roster_scale.png](enemy_roster_scale.png)
 
