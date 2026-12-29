@@ -12,6 +12,18 @@ python -m http.server 8765 --bind 127.0.0.1 --directory demo
 
 *(Opening `demo/index.html` directly over `file://` may block canvas pixel inspection in some browsers; use a local static server.)*
 
+### GitHub Pages
+A root [`index.html`](index.html) launcher and `.nojekyll` marker are included so enabling **Settings → Pages → Deploy from branch (`main`, `/ (root)`)** serves the playable game directly.
+
+### Automated Verification
+Run the same sanity checks that GitHub Actions runs on every push and Pull Request:
+
+```bash
+python scripts/verify_demo.py
+```
+
+This checks `node --check` JS syntax, verifies zero undefined bare function calls, ensures all referenced `demo/assets/*` files exist on disk, enforces a `< 50 MB` file size cap, and scans for accidental API key patterns.
+
 ## Features
 
 - **5 Unique Painted 2K Biomes (`8400px` Stage)**
@@ -48,8 +60,11 @@ python -m http.server 8765 --bind 127.0.0.1 --directory demo
 ## Repository Structure
 
 ```text
+index.html             Root GitHub Pages launcher (redirects to demo/index.html)
 demo/                  Playable HTML5 game (index.html, runtime strips, 5x 2K biomes, hd/ masters)
 art/                   Source masters, raw 2K sheets, QC JSON reports, showcases, specs, asset-index.json
+scripts/               verify_demo.py CI & pre-push sanity check
+.github/               GitHub Actions CI workflow & PR template
 project handover/      Session handover notes
 ```
 

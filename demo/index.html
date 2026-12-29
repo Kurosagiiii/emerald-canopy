@@ -384,7 +384,12 @@
     overflow-x: auto;
     touch-action: pan-x;
     scrollbar-width: thin;
+    scrollbar-color: rgba(123, 240, 164, 0.45) rgba(8, 17, 16, 0.9);
   }
+  .insp-gallery::-webkit-scrollbar { height: 6px; }
+  .insp-gallery::-webkit-scrollbar-track { background: rgba(8, 17, 16, 0.9); }
+  .insp-gallery::-webkit-scrollbar-thumb { background: rgba(123, 240, 164, 0.42); border-radius: 99px; }
+  .insp-gallery::-webkit-scrollbar-thumb:hover { background: rgba(158, 242, 141, 0.72); }
   .insp-chip {
     flex: 0 0 auto;
     padding: 4px 10px;
@@ -1032,6 +1037,12 @@
   function buildInspGallery() {
     const host = document.getElementById('inspGallery');
     if (!host || host.children.length) return;
+    host.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        host.scrollLeft += e.deltaY;
+        e.preventDefault();
+      }
+    }, { passive: false });
     GALLERY_ITEMS.forEach(item => {
       const b = document.createElement('button');
       b.className = 'insp-chip';
@@ -1055,7 +1066,11 @@
     document.getElementById('inspSub').textContent = target.sub;
     document.getElementById('inspZoomSlider').value = String(target.zoom);
     document.getElementById('inspZoomLabel').textContent = `${target.zoom.toFixed(1)}×`;
-    document.querySelectorAll('.insp-chip').forEach(ch => ch.classList.toggle('active', ch.dataset.key === target.key));
+    document.querySelectorAll('.insp-chip').forEach(ch => {
+      const active = ch.dataset.key === target.key;
+      ch.classList.toggle('active', active);
+      if (active) ch.scrollIntoView({ inline: 'center', block: 'nearest' });
+    });
     document.getElementById('artInspector').classList.add('open');
     getHdImage(target.key);
     renderInspector();
@@ -1595,6 +1610,7 @@
     particles = [];
     floatTexts = [];
     camX = 0; camZoom = 1; targetZoom = 1; shakeT = 0; hitstopT = 0; simTicks = 0;
+    lastZoneIdx = -1; zoneBannerT = 0;
     document.getElementById('btnZoomReset').classList.remove('visible');
     gameState = 'play'; bossEngaged = false;
   }
