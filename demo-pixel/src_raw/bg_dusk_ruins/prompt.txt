@@ -1,0 +1,9 @@
+Flat lineless 2D side-scrolling forest-ruin parallax background illustration for a gothic dark-fantasy platformer, designed as clean layered vector-like color blocks with AT MOST 3 flat tones per material, crisp hard silhouettes, NO outlines, NO text, NO characters, NO UI, NO ground platform edge along the bottom.
+
+Scene composition (16:9 wide frame, distant to midground depth planes):
+- Deep midnight-teal and indigo sky fading to cool misty blue-green behind tall ancient forest trunks.
+- Far background layer: towering dark slate-teal cypress and ancient oak silhouettes in atmospheric fog.
+- Midground layer: crumbling mossy elven stone archways, weathered broken columns, hanging thick canopy vines, and distant ruined temple spire silhouetted in cool blue-green stone tones.
+- Dramatic diagonal golden-amber sunset/canopy sunbeams piercing from upper-left through the arches, illuminating small clusters of glowing warm amber sap crystals nestled softly in the distant arch roots.
+- Lower 25% of the frame stays open misty dark-teal forest floor Haze so foreground game terrain tiles can sit cleanly in front of it.
+- Palette harmony: cool midnight indigo-teal shadows, sage-emerald moss, muted slate limestone, restrained warm golden-amber light shafts. Clean solid flat color shapes without tiny noisy brushstrokes or film grain. Do NOT draw pixel art; draw clean smooth flat shapes.

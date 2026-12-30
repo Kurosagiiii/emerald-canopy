@@ -1,0 +1,11 @@
+Clean flat lineless 2D side-scrolling game asset kit on a pure solid bright magenta background (#FF00FF), strictly NO shadows on the magenta backdrop, NO text, NO labels, NO outlines, NO overlapping items, generous spacing between every object. Designed as crisp hard-edged flat shapes with AT MOST 3 clean color tones per material so they convert cleanly into 16x16 and 32x32 pixel art. Do NOT draw pixel art; draw clean smooth flat shapes.
+
+Exact 3-column by 2-row grid of 6 clearly separated side-view objects:
+- Top-left cell: A sturdy seamless side-view chunk of mossy forest cliff terrain — rounded scalloped emerald moss cap overhanging dark warm-brown layered earth packed with 3 chunky beveled slate-gray cobblestones and two gnarled roots.
+- Top-middle cell: A sturdy seamless side-view chunk of ancient weathered elven ruin stone wall — staggered carved cool-slate limestone ashlar blocks with subtle moss tuft draping the upper corner and one thin golden amber rune crack glowing inside a seam.
+- Top-right cell: A tall gothic dark-ironwood & stone lantern post with a small crossbeam holding a warm glowing molten-amber glass lantern cage (bright pale yellow flame core inside golden glass).
+- Bottom-left cell: A short weathered rustic wooden fence section (two vertical split-wood posts and two horizontal slightly uneven rails with a tiny tuft of emerald moss at the base).
+- Bottom-middle cell: A charming chunked mossy forest boulder with three crisp angular stone planes (cool blue-slate shadow side, muted sage top, emerald moss cap draped across the left ridge) plus a tiny wooden carved directional signpost leaning beside its right edge (blank wood arrow, no text).
+- Bottom-right cell: An ancient cracked stone Waystone Shrine monolith wrapped in tiny emerald vines with a glowing diamond amber-gold rune socket carved into its upper chest and a wide mossy stepped base.
+
+Palette across all 6 assets: cool midnight-slate shadows, weathered gray-green stone, rich emerald-moss greens, warm dark bark browns, glowing molten-amber lantern/rune accents. Completely flat pure #FF00FF magenta everywhere around and between the 6 items.

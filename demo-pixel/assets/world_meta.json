@@ -1,0 +1,78 @@
+{
+  "tile_earth": {
+    "file": "assets/tile_earth.png",
+    "normal": "assets/tile_earth_n.png",
+    "emissive": "assets/tile_earth_e.png",
+    "size": 32
+  },
+  "tile_earth_b": {
+    "file": "assets/tile_earth_b.png",
+    "normal": "assets/tile_earth_b_n.png",
+    "emissive": "assets/tile_earth_b_e.png",
+    "size": 32
+  },
+  "tile_earth_fill": {
+    "file": "assets/tile_earth_fill.png",
+    "normal": "assets/tile_earth_fill_n.png",
+    "emissive": "assets/tile_earth_fill_e.png",
+    "size": 32
+  },
+  "tile_ruin": {
+    "file": "assets/tile_ruin.png",
+    "normal": "assets/tile_ruin_n.png",
+    "emissive": "assets/tile_ruin_e.png",
+    "size": 32
+  },
+  "tile_ruin_crack": {
+    "file": "assets/tile_ruin_crack.png",
+    "normal": "assets/tile_ruin_crack_n.png",
+    "emissive": "assets/tile_ruin_crack_e.png",
+    "size": 32
+  },
+  "tile_ruin_fill": {
+    "file": "assets/tile_ruin_fill.png",
+    "normal": "assets/tile_ruin_fill_n.png",
+    "emissive": "assets/tile_ruin_fill_e.png",
+    "size": 32
+  },
+  "prop_lantern": {
+    "file": "assets/prop_lantern.png",
+    "normal": "assets/prop_lantern_n.png",
+    "emissive": "assets/prop_lantern_e.png",
+    "w": 43,
+    "h": 66,
+    "ax": 21,
+    "ay": 63,
+    "lightX": 32,
+    "lightY": 28
+  },
+  "prop_fence": {
+    "file": "assets/prop_fence.png",
+    "normal": "assets/prop_fence_n.png",
+    "emissive": "assets/prop_fence_e.png",
+    "w": 49,
+    "h": 32,
+    "ax": 24,
+    "ay": 29
+  },
+  "prop_boulder_sign": {
+    "file": "assets/prop_boulder_sign.png",
+    "normal": "assets/prop_boulder_sign_n.png",
+    "emissive": "assets/prop_boulder_sign_e.png",
+    "w": 54,
+    "h": 38,
+    "ax": 27,
+    "ay": 35
+  },
+  "prop_shrine": {
+    "file": "assets/prop_shrine.png",
+    "normal": "assets/prop_shrine_n.png",
+    "emissive": "assets/prop_shrine_e.png",
+    "w": 66,
+    "h": 68,
+    "ax": 33,
+    "ay": 65,
+    "lightX": 32,
+    "lightY": 25
+  }
+}
