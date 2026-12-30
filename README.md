@@ -73,10 +73,17 @@ project handover/      Session handover notes
 
 *(Note: the third-party `agent-sprite-forge` clone, `.context-library/`, and `.forge/` are intentionally excluded via `.gitignore`.)*
 
-## Asset Provenance & Known QA Notes
+## Asset Provenance, Credits & Known QA Notes
 
 - **Base Elf core actions & slash FX:** `host-image_gen` (`master.png`, `idle`, `jump`, `hurt`, `attack`, `elf-slash-fx`).
-- **Enemies, backgrounds, ninja run, evolved class masters, weapon attack/run/combo/air strips, and Zone 2–4 biomes:** `google-flow-nano-banana-3` (Image mode, 2K).
+- **HD-2D biome plates (Z1–Z5) & Z1/Z4 terrain strips:** Antigravity `image-generator` (`bg_z1..z4_hd2d.jpg`, `bg_shrine_hd2d.jpg`); Z2/Z3/Z5 terrain strips derived via `scripts/bake_world_hd2d.py`.
+- **Soundtrack (6 instrumental biome/boss loops):** Generated in **Google Flow Music (Lyria 4)**, loudness-normalized (`-16.5` to `-14.0 LUFS`), and loop-faded into `demo/assets/audio/*.mp3`.
+- **Bundled Combat VFX Sprite Strips (`demo/assets/vfx/`, via `scripts/pack_itch_vfx.py`):**
+  - *Super Pixel Effects Gigapack (Free Version)* by unTied Games (`untiedgames.com`) — explosions, looping brazier fire, cyan/gold impact bursts.
+  - *PixelHolyEffectsPack01* by Sentient Dream Studio (`sentient-dream-studio.itch.io`) — Heaven's Fury sky beam, Nova ring, Heal sparkles.
+  - *SlashFX Combos* & *Smoke FX Lite* — cyan combo slashes and dust/dash smoke puffs.
+  - *(Raw downloaded archives live in `Itch.io zips/`, excluded via `.gitignore`; `ExplosionFXFree` is a Godot 3D CC0 pack not used in the 2D HTML5 build.)*
+- **Enemies, backgrounds, ninja run, evolved class masters, weapon attack/run/combo/air strips:** `google-flow-nano-banana-3` (Image mode, 2K).
 - **Known QC advisories:**
   - `ninja_run` uses the 4 distinct frames from row 1 only.
   - Evolved weapon run sheets (`elf_*_run`) carry raw `leg_alternation` advisories in `sheet_qc.py` (`qc-frames/sheet-qc.json`), with head/torso-X re-registration applied for runtime strips.

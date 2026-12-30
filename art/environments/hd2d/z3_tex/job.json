@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 2,
+  "provider": "gemini",
+  "kind": "image",
+  "route": "rest",
+  "apiBase": "https://generativelanguage.googleapis.com/v1beta",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-image:generateContent",
+  "requestedModel": "gemini-3.1-flash-image",
+  "options": {
+    "model": "gemini-3.1-flash-image",
+    "generationConfig": {
+      "responseModalities": [
+        "IMAGE"
+      ],
+      "imageConfig": {
+        "aspectRatio": "3:2",
+        "imageSize": "2K"
+      }
+    }
+  },
+  "promptSha256": "cf221f99c04c5c1e978bdd300db4bc44d0389156a434a4b2107c676ba0cc9d1b",
+  "references": [
+    {
+      "path": "C:\\Users\\Tempest\\.gemini\\antigravity\\brain\\08df2c5f-aa76-4c66-af0e-00476a7dd93d\\zone1_terrain_wall_strip_1798578014993.jpg",
+      "sha256": "e8e10495898a92ab8167a086274a9cc80ec2cad18ce35f8f9a0d7910a195ad74",
+      "size": [
+        1344,
+        756
+      ],
+      "mime": "image/jpeg",
+      "bytes": 778317
+    },
+    {
+      "path": "F:\\Game Dev\\demo\\assets\\bg_shrine_hd2d.jpg",
+      "sha256": "3039ba81bfbd3cb7252328d76660726ee5de3a9c0e8793e01ac54a3026b0cf78",
+      "size": [
+        1600,
+        900
+      ],
+      "mime": "image/jpeg",
+      "bytes": 339476
+    }
+  ],
+  "lastFrame": null,
+  "keyEnv": "GOOGLE_API_KEY or GEMINI_API_KEY",
+  "paidRequests": 1,
+  "automaticPostRetries": 0,
+  "outDir": "F:\\Game Dev\\art\\environments\\hd2d\\z3_tex",
+  "execution": "execute",
+  "capability": {
+    "verifiedAt": "2026-10-06",
+    "docs": [
+      "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-image"
+    ],
+    "async": false
+  },
+  "pricing": {
+    "unit": "output_image",
+    "quantity": 1,
+    "qualifiers": {
+      "resolution": "2K"
+    },
+    "inputs": null,
+    "note": "thinking and text tokens are not included; input image tokens are not included"
+  },
+  "fingerprint": "360a792b7e8b815083669bd5d167d5e260e291b02d08bbb1c4b1a493a6c8c03d",
+  "estimate": {
+    "usd": 0.101,
+    "currency": "USD",
+    "basis": "1 output_image x 0.101 = 0.101 USD list price (verified 2026-10-06); excludes tax and rejected attempts; thinking and text tokens are not included; input image tokens are not included",
+    "pricesVersion": "2026-12-27",
+    "items": [
+      {
+        "unit": "output_image",
+        "quantity": 1,
+        "usdEach": 0.101,
+        "usd": 0.101,
+        "source": "https://ai.google.dev/gemini-api/docs/pricing",
+        "verifiedAt": "2026-10-06",
+        "resolution": "2K"
+      }
+    ]
+  },
+  "consent": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-image",
+    "calls": 1,
+    "estimateUsd": 0.101,
+    "apiHost": "generativelanguage.googleapis.com"
+  },
+  "status": "failed",
+  "clientRequestId": "63f5e77220c54771b77bfaaffca81fc7",
+  "receipt": {
+    "startedAt": "2026-12-29T21:01:11.274Z",
+    "submittedAt": "2026-12-29T21:01:11.306Z",
+    "completedAt": "2026-12-29T21:01:12.030Z",
+    "wallMs": 757,
+    "providerMs": 724,
+    "attempt": 1,
+    "purpose": "route_media image",
+    "toolVersion": "generate_media/1.1.2",
+    "outcomeCode": "quota"
+  },
+  "ledger": {
+    "projectDir": "F:\\Game Dev",
+    "reservationId": "6d5d32e09493468496aa8013dec25322",
+    "status": "failed"
+  },
+  "error": {
+    "httpStatus": 429,
+    "code": "429",
+    "type": "RESOURCE_EXHAUSTED",
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: [url] To monitor your current usage, head to: [url] * Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-3."
+  },
+  "errorType": "MediaError"
+}

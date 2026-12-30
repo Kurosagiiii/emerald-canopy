@@ -1,9 +1,11 @@
 # Nested third-party repo (contains a 149 MB .git packfile; exceeds GitHub's 100 MB file limit)
 agent-sprite-forge/
 
-# Local workspace / tool state
+# Local workspace / tool state & raw third-party downloads
 .context-library/
 .forge/
+Itch.io zips/
+art/audio/raw/
 *.log
 *.tmp
 
